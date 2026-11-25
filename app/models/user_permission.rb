@@ -4,19 +4,30 @@
 #
 # Table name: user_permissions
 #
-#  id          :integer          not null, primary key
-#  user_id     :integer
-#  user_role   :integer          default("user"), not null
-#  permissions :jsonb
-#  created_at  :datetime         not null
-#  updated_at  :datetime         not null
+#  id              :integer          not null, primary key
+#  user_id         :integer
+#  user_role       :integer          default("user"), not null
+#  permissions     :jsonb
+#  created_at      :datetime         not null
+#  updated_at      :datetime         not null
+#  permission_sets :string           default([]), not null, is an Array
 #
 
 class UserPermission < ApplicationRecord
+  PERMISSION_SETS = %w[observations_qa private_sector content].freeze
+
   enum :user_role, {user: 0, operator: 1, ngo: 2, ngo_manager: 4,
-                    bo_manager: 5, admin: 3, government: 6, holding: 7}.freeze
+                    staff: 5, admin: 3, government: 6, holding: 7}.freeze
 
   belongs_to :user
+
+  before_validation :normalize_permission_sets
+
+  validate :permission_sets_must_be_known
+
+  def self.human_permission_set(set)
+    I18n.t("activerecord.enums.user_permission.permission_sets.#{set}")
+  end
 
   def permissions
     hash = JSON.parse(role_permissions.to_json)
@@ -86,7 +97,7 @@ class UserPermission < ApplicationRecord
         file_data_import: {manage: {}},
         quality_controls: {cru: {reviewable_id: user.quality_controlable_observations.pluck(:id), reviewable_type: "Observation"}}
       }
-    when "bo_manager"
+    when "staff"
       {
         user: {manage: {id: user.id}},
         observation: {manage: {}},
@@ -114,5 +125,16 @@ class UserPermission < ApplicationRecord
     else
       {user: {current: {id: user.id}, read: {id: user.id}}, observations: {read: {}}}
     end
+  end
+
+  private
+
+  def normalize_permission_sets
+    self.permission_sets = staff? ? Array(permission_sets).compact_blank.uniq : []
+  end
+
+  def permission_sets_must_be_known
+    unknown = permission_sets - PERMISSION_SETS
+    errors.add(:permission_sets, :inclusion) if unknown.any?
   end
 end

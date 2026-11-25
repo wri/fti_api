@@ -1114,6 +1114,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_110000) do
     t.jsonb "permissions", default: {}
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
+    t.string "permission_sets", default: [], null: false, array: true
   end
 
   create_table "users", id: :serial, force: :cascade do |t|

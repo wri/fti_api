@@ -43,7 +43,7 @@ class ApplicationController < ActionController::Base
   private
 
   def backoffice_user?
-    current_user.is_active && %w[admin bo_manager].include?(current_user.user_permission.user_role)
+    current_user.is_active && %w[admin staff].include?(current_user.user_permission.user_role)
   rescue => e
     Sentry.capture_exception(e)
     raise SecurityError

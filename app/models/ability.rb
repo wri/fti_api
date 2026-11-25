@@ -22,7 +22,7 @@ class Ability
         cannot [:activate, :deactivate, :destroy], User, id: user.id
         cannot [:edit, :update], UserPermission, user_id: user.id
 
-        if user.user_permission.user_role == "bo_manager"
+        if user.user_permission.user_role == "staff"
           can [:read, :change_language], ActiveAdmin::Page, name: "Dashboard"
           can :read, ActiveAdmin::Comment
           can :create, ActiveAdmin::Comment

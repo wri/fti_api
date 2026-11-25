@@ -2,12 +2,13 @@
 #
 # Table name: user_permissions
 #
-#  id          :integer          not null, primary key
-#  user_id     :integer
-#  user_role   :integer          default("user"), not null
-#  permissions :jsonb
-#  created_at  :datetime         not null
-#  updated_at  :datetime         not null
+#  id              :integer          not null, primary key
+#  user_id         :integer
+#  user_role       :integer          default("user"), not null
+#  permissions     :jsonb
+#  created_at      :datetime         not null
+#  updated_at      :datetime         not null
+#  permission_sets :string           default([]), not null, is an Array
 #
 
 require "rails_helper"
@@ -18,6 +19,32 @@ RSpec.describe UserPermission, type: :model do
 
   it "is valid with valid attributes" do
     expect(user_permission).to be_valid
+  end
+
+  describe "permission sets" do
+    it "keeps known sets for staff, without blanks and duplicates" do
+      user_permission.user_role = "staff"
+      user_permission.permission_sets = ["", "content", "observations_qa", "content"]
+
+      expect(user_permission).to be_valid
+      expect(user_permission.permission_sets).to eq(%w[content observations_qa])
+    end
+
+    it "rejects unknown sets" do
+      user_permission.user_role = "staff"
+      user_permission.permission_sets = %w[everything]
+
+      expect(user_permission).not_to be_valid
+      expect(user_permission.errors[:permission_sets]).to be_present
+    end
+
+    it "clears sets for roles other than staff" do
+      user_permission.user_role = "admin"
+      user_permission.permission_sets = %w[content]
+
+      expect(user_permission).to be_valid
+      expect(user_permission.permission_sets).to be_empty
+    end
   end
 
   # TODO: Add more tests for permissions
@@ -34,8 +61,8 @@ RSpec.describe UserPermission, type: :model do
       @observation2 = create(:observation, observation_report: report2)
     end
 
-    describe "bo_manager" do
-      let(:user) { create(:bo_manager, qc1_observers: [@observer1]) }
+    describe "staff" do
+      let(:user) { create(:staff, qc1_observers: [@observer1]) }
 
       it { is_expected.to be_able_to(:manage, user) }
 

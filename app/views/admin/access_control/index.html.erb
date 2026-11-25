@@ -1,7 +1,7 @@
 <%=
   Arbre::Context.new({}, self) do
     table_for(
-      User.joins(:user_permission).where(user_permissions: {user_role: :bo_manager}),
+      User.joins(:user_permission).where(user_permissions: {user_role: :staff}),
       sortable: true,
       class: 'index_table'
     ) do

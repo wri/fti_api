@@ -8,7 +8,6 @@ module Roleable
 
     after_create :set_permissions, unless: :user_permission
 
-    scope :filter_admins, -> { joins(:user_permission).where(user_permissions: {user_role: "admin"}) }
     scope :filter_ngos, -> { joins(:user_permission).where(user_permissions: {user_role: "ngo"}) }
     scope :filter_operators, -> { joins(:user_permission).where(user_permissions: {user_role: "operator"}) }
     scope :filter_users, -> { joins(:user_permission).where(user_permissions: {user_role: "user"}) }
@@ -17,8 +16,8 @@ module Roleable
       user_permission.user_role.in?("admin")
     end
 
-    def bo_manager?
-      user_permission.user_role.in?("bo_manager")
+    def staff?
+      user_permission.user_role.in?("staff")
     end
 
     def holding?

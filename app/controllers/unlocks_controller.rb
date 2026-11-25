@@ -14,7 +14,7 @@ class UnlocksController < ApplicationController
   private
 
   def after_unlock_url(user)
-    if user.admin? || user.bo_manager?
+    if user.admin? || user.staff?
       new_user_session_path
     elsif user.observation_tool_user?
       ENV.fetch("OBSERVATIONS_TOOL_URL") + "?message=user_unlocked"

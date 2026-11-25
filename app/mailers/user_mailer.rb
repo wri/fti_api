@@ -46,7 +46,7 @@ class UserMailer < ApplicationMailer
   end
 
   def generate_app_url(user)
-    if user.admin? || user.bo_manager?
+    if user.admin? || user.staff?
       admin_root_url
     elsif user.observation_tool_user?
       ENV["OBSERVATIONS_TOOL_URL"]
