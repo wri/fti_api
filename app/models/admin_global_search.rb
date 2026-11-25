@@ -1,0 +1,164 @@
+# frozen_string_literal: true
+
+class AdminGlobalSearch
+  Result = Data.define(:title, :details, :path)
+  Group = Data.define(:title, :results)
+
+  LIMIT = 5
+  MIN_TEXT_LENGTH = 2
+  ID_QUERY = /\A#?(\d{1,9})\z/
+
+  SOURCES = [
+    {
+      model: Operator,
+      menu: "private_sector.producers",
+      includes: {country: :translations},
+      search: ->(scope, s) { s.column_match(scope, "operators.name", extra: "operators.fa_id ILIKE :exact") },
+      title: ->(operator) { operator.name },
+      details: ->(operator) { [operator.country&.name, operator.fa_id.presence && "FA #{operator.fa_id}"] }
+    },
+    {
+      model: Observation,
+      menu: "independent_monitoring.observations",
+      includes: [{country: :translations}, {subcategory: :translations}, :operator],
+      title: ->(observation) { "##{observation.id}" },
+      details: ->(observation) { [observation.operator&.name, observation.subcategory&.name, observation.country&.name] }
+    },
+    {
+      model: OperatorDocument,
+      menu: "private_sector.producer_documents.producer_documents",
+      includes: [:operator, :fmu, :required_operator_document],
+      title: ->(document) { "##{document.id} #{document.required_operator_document&.name}" },
+      details: ->(document) { [document.operator&.name, document.fmu&.name, document.status&.humanize] }
+    },
+    {
+      model: Fmu,
+      menu: "private_sector.settings.fmus",
+      includes: {country: :translations},
+      search: ->(scope, s) { s.column_match(scope, "fmus.name") },
+      title: ->(fmu) { fmu.name },
+      details: ->(fmu) { [fmu.country&.name] }
+    },
+    {
+      model: Observer,
+      menu: "independent_monitoring.monitors",
+      search: ->(scope, s) { s.column_match(scope, "observers.name") },
+      title: ->(observer) { observer.name },
+      details: ->(observer) { [observer.observer_type] }
+    },
+    {
+      model: User,
+      menu: "user_management.users",
+      includes: :user_permission,
+      search: ->(scope, s) { s.column_match(scope, "CONCAT_WS(' ', users.first_name, users.last_name)", extra: "users.name ILIKE :pattern OR users.email ILIKE :pattern") },
+      title: ->(user) { user.name },
+      details: ->(user) { [user.email, user.user_permission&.user_role] }
+    },
+    {
+      model: ObservationReport,
+      menu: "independent_monitoring.reports",
+      search: ->(scope, s) { s.column_match(scope, "observation_reports.title") },
+      title: ->(report) { report.title },
+      details: ->(report) { [report.publication_date&.to_date] }
+    },
+    {
+      model: Country,
+      menu: "private_sector.settings.countries",
+      includes: :translations,
+      search: ->(scope, s) { s.translation_match(scope, Country, :name, extra: "countries.iso ILIKE :exact") },
+      title: ->(country) { country.name },
+      details: ->(country) { [country.iso] }
+    },
+    {
+      model: Government,
+      menu: "independent_monitoring.settings.government_entities",
+      includes: [:translations, {country: :translations}],
+      search: ->(scope, s) { s.translation_match(scope, Government, :government_entity) },
+      title: ->(government) { government.government_entity },
+      details: ->(government) { [government.country&.name] }
+    }
+  ].freeze
+
+  def initialize(query, ability:)
+    @query = query.to_s.strip
+    @ability = ability
+  end
+
+  def groups
+    return [] unless id_query? || text_query?
+
+    SOURCES.filter_map do |source|
+      next unless @ability.can?(:read, source[:model])
+
+      records = find_records(source)
+      next if records.empty?
+
+      Group.new(
+        title: I18n.t("active_admin.menu.#{source[:menu]}"),
+        results: records.map { |record| build_result(source, record) }
+      )
+    end
+  end
+
+  def column_match(scope, column, extra: nil)
+    condition = ["#{column} ILIKE :pattern", extra].compact.join(" OR ")
+    scope
+      .where(condition, pattern:, exact: @query)
+      .order(Arel.sql(ActiveRecord::Base.sanitize_sql_array(["#{column} ILIKE ? DESC, #{column}", prefix_pattern])))
+  end
+
+  def translation_match(scope, model, attribute, extra: nil)
+    translations = model.translation_class
+    matching_ids = translations
+      .where("#{translations.table_name}.#{attribute} ILIKE ?", pattern)
+      .select(translations.reflect_on_association(:globalized_model).foreign_key)
+    matching = scope.where(id: matching_ids)
+    matching = matching.or(scope.where(extra, exact: @query)) if extra
+    matching.order(:id)
+  end
+
+  private
+
+  def find_records(source)
+    scope = base_scope(source[:model]).includes(source[:includes] || [])
+    records = id_query? ? scope.where(id: queried_id).to_a : []
+    records += source[:search].call(scope, self).limit(LIMIT).to_a if text_query? && source[:search]
+    records.uniq.first(LIMIT)
+  end
+
+  def base_scope(model)
+    model.accessible_by(@ability, :read)
+  end
+
+  def build_result(source, record)
+    Result.new(
+      title: source[:title].call(record).presence || "##{record.id}",
+      details: Array(source[:details].call(record)).compact_blank.join(" · "),
+      path: admin_resource(source[:model]).route_instance_path(record)
+    )
+  end
+
+  def admin_resource(model)
+    ActiveAdmin.application.namespaces[:admin].resource_for(model)
+  end
+
+  def id_query?
+    ID_QUERY.match?(@query)
+  end
+
+  def queried_id
+    @query[ID_QUERY, 1].to_i
+  end
+
+  def text_query?
+    @query.length >= MIN_TEXT_LENGTH
+  end
+
+  def pattern
+    "%#{ActiveRecord::Base.sanitize_sql_like(@query)}%"
+  end
+
+  def prefix_pattern
+    "#{ActiveRecord::Base.sanitize_sql_like(@query)}%"
+  end
+end

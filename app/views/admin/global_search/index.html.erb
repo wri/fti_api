@@ -1,0 +1,13 @@
+<% @groups.each do |group| %>
+  <section class="global-search__group">
+    <h3 class="global-search__group-title"><%= group.title %></h3>
+    <% group.results.each do |result| %>
+      <a class="global-search__result" href="<%= result.path %>">
+        <span class="global-search__result-title"><%= result.title %></span>
+        <% if result.details.present? %>
+          <span class="global-search__result-details"><%= result.details %></span>
+        <% end %>
+      </a>
+    <% end %>
+  </section>
+<% end %>

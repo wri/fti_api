@@ -328,6 +328,12 @@ es:
       auto_translated_from: 'Traducido automáticamente desde el idioma %{translated_from}'
       uploaded_file: 'Archivo subido: %{file_name}'
       quality_control: "Control de calidad"
+    global_search:
+      button: 'Buscar'
+      placeholder: 'Buscar productores, UFA, usuarios o un ID…'
+      pages: 'Páginas'
+      no_results: 'Sin resultados'
+      help: '↑ ↓ para moverse · Intro para abrir · Ctrl+Intro en una pestaña nueva · Esc para cerrar'
     menu:
       dashboard:
         dashboard: 'Tablero'
