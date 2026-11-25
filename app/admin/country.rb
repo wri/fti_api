@@ -51,7 +51,7 @@ ActiveAdmin.register Country do
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
     f.inputs I18n.t("active_admin.shared.country_details") do
-      f.input :responsible_admins, collection: User.filter_actives.filter_admins.order(:name)
+      f.input :responsible_admins, collection: User.filter_actives.with_roles([:admin, :staff]).order(:name)
       f.translated_inputs "Translations", switch_locale: false do |t|
         t.input :name
         t.input :overview, as: :html_editor

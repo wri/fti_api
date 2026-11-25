@@ -606,6 +606,7 @@ fr:
       confirm_deactivate: "Voulez-vous vraiment DÉSACTIVER l'utilisateur %{name} ?"
       qc_observers_hint: "La personne actuellement responsable du CQ est indiquée entre parenthèses. La sélection d'une nouvelle personne responsable du CQ remplace celle qui est actuellement sélectionnée."
       responsible_for_countries_hint: "Les administrateurs responsables d'un pays recevront des notifications à propos des documents du secteur privé pour ce pays."
+      permission_sets_hint: "Domaines du back-office pour le personnel. Le secteur privé est limité aux pays dont l’utilisateur est responsable, le contrôle qualité des observations aux moniteurs assignés au contrôle qualité."
     cms:
       position_hint: "Laisser vide pour le placer en dernier"
       about_code_hint: "Doit être « partners » pour la section Partenaires et « donors » pour la section Bailleurs"
@@ -1457,12 +1458,18 @@ fr:
           operator: "Exploitant"
           ngo: "ONG"
           ngo_manager: "Responsable ONG"
-          bo_manager: "Responsable backoffice"
+          staff: "Personnel"
           admin: "Administrateur"
           government: "Administration"
           holding: "Holding"
+        permission_sets: "Ensembles d’autorisations"
 
     enums:
+      user_permission:
+        permission_sets:
+          observations_qa: "Contrôle qualité des observations"
+          private_sector: "Secteur privé (documents des producteurs, producteurs et UFA)"
+          content: "Contenu (CMS)"
       observation_report:
         mission_types:
           mandated: "Mandatée"

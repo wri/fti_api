@@ -15,7 +15,7 @@ ActiveAdmin.register User do
        responsible_for_country_ids: []}]
     next permitted if params[:id].present? && params[:id].to_s == current_user.id.to_s
 
-    permitted + [:is_active, {user_permission_attributes: [:id, :user_role]}]
+    permitted + [:is_active, {user_permission_attributes: [:id, :user_role, {permission_sets: []}]}]
   end
 
   filter :country, as: :select, collection: -> { Country.joins(:users).by_name_asc.distinct }
@@ -120,13 +120,18 @@ ActiveAdmin.register User do
       row I18n.t("shared.role") do |user|
         user.user_permission&.user_role
       end
+      if resource.staff?
+        row UserPermission.human_attribute_name(:permission_sets) do |user|
+          user.user_permission.permission_sets.map { UserPermission.human_permission_set(it) }.join(", ")
+        end
+      end
       row :holding if resource.holding?
       row :operator if resource.operator?
-      row :responsible_for_countries if resource.admin?
+      row :responsible_for_countries if resource.admin? || resource.staff?
       row :observer if resource.ngo? || resource.ngo_manager?
       # row :managed_observers if resource.ngo? || resource.ngo_manager? || resource.admin?
-      row :qc1_observers if resource.admin? || resource.ngo_manager?
-      row :qc2_observers if resource.admin? || resource.ngo_manager?
+      row :qc1_observers if resource.admin? || resource.staff? || resource.ngo_manager?
+      row :qc2_observers if resource.admin? || resource.staff? || resource.ngo_manager?
       row :is_active
       row I18n.t("active_admin.shared.locked") do |user|
         status_tag user.access_locked?
@@ -147,13 +152,16 @@ ActiveAdmin.register User do
 
     f.semantic_errors(*f.object.errors.attribute_names)
     f.inputs do
-      if can_change_access
+      if editor_is_admin
         f.object.build_user_permission if f.object.user_permission.nil?
         f.semantic_fields_for :user_permission do |p|
-          p.input :user_role, as: :select, collection: UserPermission.human_enum_options(:user_role), include_blank: false
+          p.input :user_role, as: :select, collection: UserPermission.human_enum_options(:user_role), include_blank: false,
+            input_html: {disabled: !can_change_access}
+          p.input :permission_sets, as: :check_boxes,
+            collection: UserPermission::PERMISSION_SETS.map { [UserPermission.human_permission_set(it), it] },
+            hint: I18n.t("active_admin.users_page.permission_sets_hint"),
+            disabled: can_change_access ? [] : UserPermission::PERMISSION_SETS
         end
-      end
-      if editor_is_admin
         f.input :observer
         # TODO: remove if removing managed_observers
         # f.input :managed_observers

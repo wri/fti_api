@@ -97,9 +97,9 @@ FactoryBot.define do
       user_role { "holding" }
     end
 
-    factory :bo_manager do
-      sequence(:email) { |n| "bo_manager#{n}@example.com" }
-      user_role { "bo_manager" }
+    factory :staff do
+      sequence(:email) { |n| "staff#{n}@example.com" }
+      user_role { "staff" }
     end
 
     factory :government_user do

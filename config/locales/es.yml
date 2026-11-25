@@ -584,6 +584,7 @@ es:
       confirm_activate: "¿Seguro que quieres ACTIVAR al usuario %{name}?"
       confirm_deactivate: "¿Seguro que quieres DESACTIVAR al usuario %{name}?"
       qc_observers_hint: "La persona de QC actual aparece entre paréntesis. Asignar una nueva persona de QC reemplaza a la actual."
+      permission_sets_hint: "Áreas del back-office para el personal. El sector privado se limita a los países de los que el usuario es responsable, el control de calidad de observaciones a los monitores asignados para el control de calidad."
     quality_control_page:
       performed_qc: 'Control de Calidad realizado con decisión: %{decision}'
       title: "Control de Calidad para %{reviewable_type} #%{reviewable_id}"
@@ -1551,12 +1552,18 @@ es:
           operator: "Productor"
           ngo: "ONG"
           ngo_manager: "Gestor de ONG"
-          bo_manager: "Gestor de backoffice"
+          staff: "Personal"
           admin: "Administrador"
           government: "Gobierno"
           holding: "Holding"
+        permission_sets: "Conjuntos de permisos"
 
     enums:
+      user_permission:
+        permission_sets:
+          observations_qa: "Control de calidad de observaciones"
+          private_sector: "Sector privado (documentos de productores, productores y UGF)"
+          content: "Contenido (CMS)"
       observation_report:
         mission_types:
           mandated: Mandatado

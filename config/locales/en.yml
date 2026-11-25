@@ -522,6 +522,7 @@ en:
       confirm_activate: "Are you sure you want to ACTIVATE user %{name}?"
       confirm_deactivate: "Are you sure you want to DEACTIVATE user %{name}?"
       qc_observers_hint: "The current QC person is shown in parentheses. Setting a new QC person replaces the current one."
+      permission_sets_hint: "Backoffice areas for staff. Private sector is limited to the responsible countries, observations QA to the monitors assigned for QC."
     quality_control_page:
       title: "Quality Control for %{reviewable_type} #%{reviewable_id}"
       reviewable_not_in_qc: "Reviewed entity is not in QC in progress status"
@@ -1452,11 +1453,17 @@ en:
           operator: "Producer"
           ngo: "NGO"
           ngo_manager: "NGO manager"
-          bo_manager: "Backoffice manager"
+          staff: "Staff"
           admin: "Admin"
           government: "Government"
           holding: "Holding"
+        permission_sets: "Permission sets"
     enums:
+      user_permission:
+        permission_sets:
+          observations_qa: "Observations QA"
+          private_sector: "Private sector (producer documents, producers and FMUs)"
+          content: "Content (CMS)"
       observation_report:
         mission_types:
           mandated: Mandated

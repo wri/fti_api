@@ -53,11 +53,11 @@ RSpec.describe Admin::ObservationsController, type: :controller do
         end
 
         context "when observation is not published and user is not admin" do
-          let(:bo_manager) { create(:bo_manager) }
+          let(:staff) { create(:staff) }
           let(:observation) { create(:observation, force_status: "Created") }
 
           before do
-            sign_in bo_manager
+            sign_in staff
             get :reject, params: {id: observation.id}, xhr: true, format: :js
           end
 
