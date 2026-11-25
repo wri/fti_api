@@ -210,6 +210,12 @@ fr:
       translating_entity: "L’entité est en cours de traduction. Veuillez recharger la page dans quelques minutes."
       auto_translated_from: 'Traduit automatiquement à partir de la locale %{translated_from}'
       uploaded_file: 'Fichier téléchargé : %{file_name}'
+    global_search:
+      button: 'Rechercher'
+      placeholder: 'Rechercher des producteurs, UFA, utilisateurs ou un ID…'
+      pages: 'Pages'
+      no_results: 'Aucun résultat'
+      help: '↑ ↓ pour naviguer · Entrée pour ouvrir · Ctrl+Entrée dans un nouvel onglet · Échap pour fermer'
     menu:
       dashboard:
         dashboard: 'Tableau de bord'
