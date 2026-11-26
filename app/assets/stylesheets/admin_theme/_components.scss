@@ -677,6 +677,76 @@ a.table_tools_button,
   }
 }
 
+// "More" dropdown for scopes that don't fit on one line (scope_overflow.js)
+.table_tools_segmented_control .scope-more {
+  position: relative;
+
+  .scope-more__toggle {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: $radius-sm;
+    box-shadow: none;
+    color: $gray-600;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 12.5px;
+    font-weight: 500;
+    gap: 6px;
+    line-height: 20px;
+    margin: 0;
+    padding: 4px 10px;
+
+    &::after {
+      border-bottom: 1.5px solid currentColor;
+      border-right: 1.5px solid currentColor;
+      content: "";
+      height: 5px;
+      transform: translateY(-2px) rotate(45deg);
+      width: 5px;
+    }
+
+    &:not(.disabled):hover,
+    &[aria-expanded="true"] {
+      background: rgba(255, 255, 255, 0.6);
+      color: $gray-900;
+    }
+
+    &:focus-visible {
+      box-shadow: $focus-ring;
+      outline: none;
+    }
+  }
+
+  .scope-more__menu {
+    background: $surface;
+    border: 1px solid $border-color;
+    border-radius: 10px;
+    box-shadow: $shadow-lg;
+    left: 0;
+    list-style: none;
+    margin: 0;
+    min-width: 200px;
+    padding: 6px;
+    position: absolute;
+    top: calc(100% + 6px);
+    z-index: 950;
+
+    li a.table_tools_button {
+      align-items: baseline;
+      border-radius: $radius-sm;
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 10px;
+      white-space: nowrap;
+
+      &:hover {
+        background: $gray-100;
+      }
+    }
+  }
+}
+
 // ---------------------------------------------------------------- Column picker
 
 // Scopes take the space between batch actions and the picker and wrap inside it; below 300px they get their own row

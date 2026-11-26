@@ -7,6 +7,7 @@
 //= require batch_action_modal
 //= require toasts
 //= require header_nav
+//= require scope_overflow
 //= require users
 //= require rod
 //= require fmu
