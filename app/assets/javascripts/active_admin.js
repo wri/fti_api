@@ -15,7 +15,7 @@
 //= require index-filters
 //= require active_admin_sidebar
 //= require table_cells
-//= require visibility
+//= require column_picker
 //= require dependent_filters
 //= require sentry
 //= require quality_controls

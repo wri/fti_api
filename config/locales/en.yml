@@ -155,6 +155,12 @@ en:
       show_old_new: 'Old/New'
     shared:
       close: "Close"
+      column_picker:
+        columns: "Columns"
+        search: "Search columns…"
+        show_all: "Show all"
+        hide_all: "Hide all"
+        reset: "Reset"
       translated_fields: 'Translated Fields'
       monitor_details: 'Monitor Details'
       edit_report: 'Edit Report'
