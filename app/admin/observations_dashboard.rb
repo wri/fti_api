@@ -123,32 +123,14 @@ ActiveAdmin.register ObservationStatistic, as: "Observations Dashboard" do
         published_all: hidden)
     }
 
-    panel "Visible columns" do
-      render partial: "fields", locals: {
+    div class: "column-picker-container" do
+      render partial: "column_picker", locals: {
         page: "observations_dashboard",
-        attributes: [
-          ["date", OperatorDocumentStatistic.human_attribute_name(:date), :checked],
-          ["country", OperatorDocumentStatistic.human_attribute_name(:country), :checked],
-          ["observation_type", Observation.human_attribute_name(:observation_type)],
-          ["operator", I18n.t("activerecord.models.operator")],
-          ["fmu_forest_type", ObservationHistory.human_attribute_name(:fmu_forest_type)],
-          ["severity_level", Severity.human_attribute_name(:level)],
-          ["category", I18n.t("activerecord.models.category.one")],
-          ["subcategory", I18n.t("activerecord.models.subcategory")],
-          ["is_active", Observation.human_attribute_name(:is_active), :checked],
-          ["hidden", Observation.human_attribute_name(:hidden), :checked],
-          ["created", ObservationStatistic.human_attribute_name(:created)],
-          ["ready_for_qc", ObservationStatistic.human_attribute_name(:ready_for_qc)],
-          ["qc_in_progress", ObservationStatistic.human_attribute_name(:qc_in_progress)],
-          ["approved", ObservationStatistic.human_attribute_name(:approved)],
-          ["rejected", ObservationStatistic.human_attribute_name(:rejected)],
-          ["needs_revision", ObservationStatistic.human_attribute_name(:needs_revision)],
-          ["ready_for_publication", ObservationStatistic.human_attribute_name(:ready_for_publication)],
-          ["published_no_comments", ObservationStatistic.human_attribute_name(:published_no_comments)],
-          ["published_modified", ObservationStatistic.human_attribute_name(:published_modified)],
-          ["published_not_modified", ObservationStatistic.human_attribute_name(:published_not_modified)],
-          ["published_all", ObservationStatistic.human_attribute_name(:published_all), :checked],
-          ["total_count", ObservationStatistic.human_attribute_name(:total_count)]
+        hidden: %w[
+          observation_type operator fmu_forest_type severity_level category
+          subcategory created ready_for_qc qc_in_progress approved
+          rejected needs_revision ready_for_publication published_no_comments published_modified
+          published_not_modified total_count
         ]
       }
     end
