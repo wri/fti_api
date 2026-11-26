@@ -169,6 +169,7 @@ es:
       before_history: "Antes del historial registrado"
       before_history_hint: "Como estaba antes del cambio registrado más antiguo (%{date})"
     shared:
+      close: "Cerrar"
       translated_fields: 'Campos traducidos'
       monitor_details: 'Detalles del monitor'
       edit_report: 'Editar informe'

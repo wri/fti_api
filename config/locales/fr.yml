@@ -164,6 +164,7 @@ fr:
       before_history: "Avant l'historique enregistré"
       before_history_hint: "Tel qu'il était avant la plus ancienne modification enregistrée (%{date})"
     shared:
+      close: "Fermer"
       translated_fields: 'Champs traduits'
       monitor_details: 'Détails de l’observateur'
       edit_report: 'Modifier le rapport'
