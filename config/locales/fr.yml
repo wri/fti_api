@@ -257,6 +257,12 @@ fr:
     shared:
       close: "Fermer"
       menu: "Menu"
+      column_picker:
+        columns: "Colonnes"
+        search: "Rechercher des colonnes…"
+        show_all: "Tout afficher"
+        hide_all: "Tout masquer"
+        reset: "Réinitialiser"
       translated_fields: 'Champs traduits'
       monitor_details: 'Détails de l’observateur'
       edit_report: 'Modifier le rapport'

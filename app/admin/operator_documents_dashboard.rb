@@ -75,22 +75,12 @@ ActiveAdmin.register OperatorDocumentStatistic, as: "Producer Documents Dashboar
         not_required_count: hidden)
     }
 
-    panel I18n.t("active_admin.producer_documents_dashboard_page.visible_columns") do
-      render partial: "fields", locals: {
+    div class: "column-picker-container" do
+      render partial: "column_picker", locals: {
         page: "producer_documents_dashboard",
-        attributes: [
-          ["date", OperatorDocumentStatistic.human_attribute_name(:date), :checked],
-          ["country", OperatorDocumentStatistic.human_attribute_name(:country), :checked],
-          ["required_operator_document_group", I18n.t("activerecord.models.required_operator_document_group.one")],
-          ["fmu_forest_type", Fmu.human_attribute_name(:forest_type)],
-          ["document_type", RequiredGovDocument.human_attribute_name(:document_type)],
-          ["valid_and_expired_count", OperatorDocumentStatistic.human_attribute_name(:valid_and_expired_count), :checked],
-          ["valid_count", OperatorDocumentStatistic.human_attribute_name(:valid_count), :checked],
-          ["expired_count", OperatorDocumentStatistic.human_attribute_name(:expired_count), :checked],
-          ["invalid_count", OperatorDocumentStatistic.human_attribute_name(:invalid_count)],
-          ["pending_count", OperatorDocumentStatistic.human_attribute_name(:pending_count)],
-          ["not_provided_count", OperatorDocumentStatistic.human_attribute_name(:not_provided_count)],
-          ["not_required_count", OperatorDocumentStatistic.human_attribute_name(:not_required_count)]
+        hidden: %w[
+          required_operator_document_group fmu_forest_type document_type invalid_count
+          pending_count not_provided_count not_required_count
         ]
       }
     end

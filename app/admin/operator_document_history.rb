@@ -76,10 +76,10 @@ ActiveAdmin.register OperatorDocumentHistory do
       end
     end
     column :operator_document_updated_at
-    column I18n.t("activerecord.models.country.one") do |od|
+    column I18n.t("activerecord.models.country.one"), class: "col-country" do |od|
       od.required_operator_document&.country
     end
-    column I18n.t("activerecord.models.required_operator_document"), :required_operator_document, sortable: "required_operator_document_id" do |od|
+    column I18n.t("activerecord.models.required_operator_document"), :required_operator_document, sortable: "required_operator_document_id", class: "col-required_operator_document" do |od|
       if od.required_operator_document.present?
         link_to od.required_operator_document.name, admin_required_operator_document_path(od.required_operator_document)
       else
@@ -89,7 +89,7 @@ ActiveAdmin.register OperatorDocumentHistory do
     column(:type, sortable: false) { |od| OperatorDocumentHistory.type_label(od.type) }
     column :operator, sortable: false
     column :fmu, sortable: false
-    column I18n.t("active_admin.operator_documents_page.legal_category") do |od|
+    column I18n.t("active_admin.operator_documents_page.legal_category"), class: "col-legal_category" do |od|
       if od.required_operator_document.present?
         od.required_operator_document.required_operator_document_group.name
       else
@@ -103,12 +103,12 @@ ActiveAdmin.register OperatorDocumentHistory do
     column :deleted_at
     column :uploaded_by
     column :source
-    column I18n.t("active_admin.operator_documents_page.attachment") do |od|
+    column I18n.t("active_admin.operator_documents_page.attachment"), class: "col-attachment" do |od|
       if od&.document_file&.attachment
         link_to od.document_file.attachment.identifier, od.document_file.attachment.url
       end
     end
-    column I18n.t("active_admin.operator_documents_page.annexes") do |od|
+    column I18n.t("active_admin.operator_documents_page.annexes"), class: "col-annexes" do |od|
       links = []
       od.operator_document_annexes.each { |a| links << link_to(a.id, admin_operator_document_annex_path(a)) }
       safe_join(links, ", ")
@@ -116,6 +116,10 @@ ActiveAdmin.register OperatorDocumentHistory do
     column :reason
     column :response_date
     actions
+
+    div class: "column-picker-container" do
+      render partial: "column_picker"
+    end
   end
 
   filter :public

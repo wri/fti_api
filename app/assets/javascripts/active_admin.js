@@ -18,7 +18,7 @@
 //= require sidebar_sections
 //= require table_cells
 //= require sticky_scrollbar
-//= require visibility
+//= require column_picker
 //= require dependent_filters
 //= require sentry
 //= require quality_controls

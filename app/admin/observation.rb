@@ -301,7 +301,7 @@ ActiveAdmin.register Observation do
     column :id
     column :is_active
     column :hidden
-    tag_column I18n.t("shared.status"), :validation_status, sortable: "validation_status"
+    tag_column I18n.t("shared.status"), :validation_status, class: "col-status", sortable: "validation_status"
     column :country, sortable: false
     column :fmu, sortable: false
     column :location_information, sortable: false
@@ -331,7 +331,7 @@ ActiveAdmin.register Observation do
     column :subcategory, sortable: false
 
     column(Law.human_attribute_name(:written_infraction), class: "col-written_infraction", sortable: false) { |o| o.law&.written_infraction }
-    column(Law.human_attribute_name(:infraction), class: "col-infration", sortable: false) { |o| o.law&.infraction }
+    column(Law.human_attribute_name(:infraction), class: "col-infraction", sortable: false) { |o| o.law&.infraction }
     column(Law.human_attribute_name(:sanctions), class: "col-sanctions", sortable: false) { |o| o.law&.sanctions }
     column(Law.human_attribute_name(:min_fine), class: "col-minimum_fine", sortable: false) { |o| o.law&.min_fine }
     column(Law.human_attribute_name(:max_fine), class: "col-maximum_fine", sortable: false) { |o| o.law&.max_fine }
@@ -381,7 +381,7 @@ ActiveAdmin.register Observation do
     column :updated_at
     column :deleted_at
     unless params[:scope] == "archived"
-      column(I18n.t("active_admin.shared.actions")) do |observation|
+      column(I18n.t("active_admin.shared.actions"), class: "col-actions") do |observation|
         if (observation.validation_status == "Ready for QC1" && observation.responsible_for_qc1.include?(current_user)) || (observation.validation_status == "Ready for QC2" && observation.responsible_for_qc2.include?(current_user))
           a I18n.t("active_admin.shared.start_qc"), href: start_qc_admin_observation_path(observation), "data-method": :put
         end
@@ -392,57 +392,8 @@ ActiveAdmin.register Observation do
     end
     actions
 
-    panel I18n.t("active_admin.producer_documents_dashboard_page.visible_columns") do
-      # TODO Translate this
-      render partial: "fields",
-        locals: {
-          page: "observations",
-          attributes: [
-            ["is_active", Observation.human_attribute_name(:is_active), :checked],
-            ["hidden", Observation.human_attribute_name(:hidden), :checked],
-            ["status", I18n.t("shared.status"), :checked],
-            ["country", Observation.human_attribute_name(:country), :checked],
-            ["fmu", Observation.human_attribute_name(:fmu), :checked],
-            ["location_information", Observation.human_attribute_name(:location_information), :checked],
-            ["monitors", I18n.t("observers.observers"), :checked],
-            ["observation_type", Observation.human_attribute_name(:observation_type), :checked],
-            ["operator", Observation.human_attribute_name(:operator), :checked],
-            ["governments", Observation.human_attribute_name(:governments), :checked],
-            ["relevant_operators", Observation.human_attribute_name(:relevant_operators), :checked],
-            ["subcategory", Observation.human_attribute_name(:subcategory), :checked],
-            ["written_infraction", Law.human_attribute_name(:written_infraction), :checked],
-            ["infraction", Law.human_attribute_name(:infraction), :checked],
-            ["sanctions", Law.human_attribute_name(:sanctions), :checked],
-            ["minimum_fine", Law.human_attribute_name(:min_fine), :checked],
-            ["maximum_fine", Law.human_attribute_name(:max_fine), :checked],
-            ["currency", Law.human_attribute_name(:currency), :checked],
-            ["penal_servitude", Law.human_attribute_name(:penal_servitude), :checked],
-            ["other_penalties", Law.human_attribute_name(:other_penalties), :checked],
-            ["indicator_apv", Law.human_attribute_name(:apv), :checked],
-            ["severity", I18n.t("activerecord.models.severity"), :checked],
-            ["publication_date", Observation.human_attribute_name(:publication_date), :checked],
-            ["actions_taken", Observation.human_attribute_name(:actions_taken), :checked],
-            ["details", Observation.human_attribute_name(:details), :checked],
-            ["evidence_type", Observation.human_attribute_name(:evidence_type), :checked],
-            ["evidence", I18n.t("active_admin.menu.independent_monitoring.evidence"), :checked],
-            ["evidence_on_report", Observation.human_attribute_name(:evidence_on_report), :checked],
-            ["concern_opinion", Observation.human_attribute_name(:concern_opinion), :checked],
-            ["pv", Observation.human_attribute_name(:pv), :checked],
-            ["location_accuracy", Observation.human_attribute_name(:location_accuracy), :checked],
-            ["lat", Observation.human_attribute_name(:lat), :checked],
-            ["lng", Observation.human_attribute_name(:lng), :checked],
-            ["is_physical_place", Observation.human_attribute_name(:is_physical_place), :checked],
-            ["litigation_status", Observation.human_attribute_name(:litigation_status), :checked],
-            ["report", I18n.t("document_types.Report"), :checked],
-            ["monitor_comment", Observation.human_attribute_name(:monitor_comment), :checked],
-            ["user", Observation.human_attribute_name(:user), :checked],
-            ["modified_user", Observation.human_attribute_name(:modified_user), :checked],
-            ["modified_user_language", I18n.t("active_admin.observations_page.modified_user_language"), :checked],
-            ["created_at", Observation.human_attribute_name(:created_at), :checked],
-            ["updated_at", Observation.human_attribute_name(:updated_at), :checked],
-            ["deleted_at", Observation.human_attribute_name(:deleted_at), :checked]
-          ]
-        }
+    div class: "column-picker-container" do
+      render partial: "column_picker"
     end
   end
 
