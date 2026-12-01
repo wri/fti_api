@@ -143,11 +143,11 @@ ActiveAdmin.register User do
 
   form do |f|
     editor_is_admin = current_user.admin?
-    own_record = f.object.persisted? && f.object.id == current_user.id
+    can_change_access = editor_is_admin && f.object != current_user
 
     f.semantic_errors(*f.object.errors.attribute_names)
     f.inputs do
-      if editor_is_admin && !own_record
+      if can_change_access
         f.object.build_user_permission if f.object.user_permission.nil?
         f.semantic_fields_for :user_permission do |p|
           p.input :user_role, as: :select, collection: UserPermission.user_roles.keys, include_blank: false
@@ -178,7 +178,7 @@ ActiveAdmin.register User do
       f.input :email
       f.input :password
       f.input :password_confirmation
-      f.input :is_active if editor_is_admin && !own_record
+      f.input :is_active if can_change_access
     end
     f.actions
   end
