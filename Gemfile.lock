@@ -535,7 +535,7 @@ GEM
     prism (2.1.0-x86_64-linux-gnu)
     pstore (0.3.0)
     public_suffix (7.0.5)
-    puma (8.0.2)
+    puma (8.1.2)
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.8)
@@ -774,10 +774,10 @@ GEM
       addressable (>= 2.8.0)
       crack (>= 0.3.2)
       hashdiff (>= 0.4.0, < 2.0.0)
-    websocket-driver (0.8.2)
+    websocket-driver (0.9.1)
       base64
-      websocket-extensions (>= 0.1.0)
-    websocket-extensions (0.1.5)
+      websocket-extensions (>= 0.2.0)
+    websocket-extensions (0.3.0)
     whenever (1.1.4)
       chronic (>= 0.6.3)
     xdan-datetimepicker-rails (2.5.4)
@@ -887,7 +887,7 @@ DEPENDENCIES
   whenever
 
 RUBY VERSION
-  ruby 4.0.5
+  ruby 4.0.10
 
 BUNDLED WITH
   4.0.9
