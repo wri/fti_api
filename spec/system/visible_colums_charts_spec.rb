@@ -50,7 +50,7 @@ RSpec.describe "Admin: Visible Columns and Charts", type: :system do
     chart_y = page.evaluate_script("document.getElementById('chart-1').getBoundingClientRect().y")
     legend_item_valid_x = chart_x + legend_item_valid_hitbox["left"] + 10
     legend_item_valid_y = chart_y + legend_item_valid_hitbox["top"] + 3
-    page.driver.click(legend_item_valid_x, legend_item_valid_y)
+    page.driver.browser.mouse.click(x: legend_item_valid_x, y: legend_item_valid_y)
     expect(page).to have_checked_field("valid_count")
     expect(page).to have_selector("th.col-valid_count", visible: true)
     expect(get_legend_item("Valid")["hidden"]).to eq(false)
