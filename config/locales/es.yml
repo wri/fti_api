@@ -170,6 +170,7 @@ es:
       before_history_hint: "Como estaba antes del cambio registrado más antiguo (%{date})"
     shared:
       close: "Cerrar"
+      menu: "Menú"
       translated_fields: 'Campos traducidos'
       monitor_details: 'Detalles del monitor'
       edit_report: 'Editar informe'

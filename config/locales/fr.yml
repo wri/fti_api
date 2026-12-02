@@ -165,6 +165,7 @@ fr:
       before_history_hint: "Tel qu'il était avant la plus ancienne modification enregistrée (%{date})"
     shared:
       close: "Fermer"
+      menu: "Menu"
       translated_fields: 'Champs traduits'
       monitor_details: 'Détails de l’observateur'
       edit_report: 'Modifier le rapport'

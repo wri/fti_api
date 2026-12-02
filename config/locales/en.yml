@@ -157,6 +157,7 @@ en:
       before_history_hint: "As it was before the oldest recorded change (%{date})"
     shared:
       close: "Close"
+      menu: "Menu"
       translated_fields: 'Translated Fields'
       monitor_details: 'Monitor Details'
       edit_report: 'Edit Report'
