@@ -15,6 +15,7 @@
 //= require index-filters
 //= require active_admin_sidebar
 //= require table_cells
+//= require sticky_scrollbar
 //= require visibility
 //= require dependent_filters
 //= require sentry
