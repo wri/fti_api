@@ -1452,6 +1452,63 @@ form {
   overflow: hidden;
 }
 
+// Narrow screens: labels stack above full-width inputs instead of the 20% / 80% columns
+$form-stack-breakpoint: 768px;
+
+@media (max-width: $form-stack-breakpoint) {
+  body.active_admin form fieldset > ol > li {
+    > label,
+    > fieldset.choices > legend label {
+      float: none;
+      margin-bottom: 6px;
+      padding-top: 0;
+      width: auto;
+    }
+
+    input[type=text],
+    input[type=password],
+    input[type=email],
+    input[type=number],
+    input[type=url],
+    input[type=tel],
+    input[type=date],
+    input[type=time],
+    textarea,
+    select {
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    // select2 sets width: 80% inline
+    .select2-container {
+      width: 100% !important;
+    }
+
+    [data-aa-quill-editor] {
+      display: block;
+      width: auto;
+    }
+
+    // date/time fragments, check box and radio groups
+    > fieldset:not(.inputs) ol {
+      float: none;
+      padding-left: 0;
+      width: auto;
+    }
+
+    &.boolean label {
+      margin-left: 0;
+    }
+
+    p.inline-hints,
+    p.inline-errors,
+    ul.errors,
+    .form-input-hint {
+      margin-left: 0;
+    }
+  }
+}
+
 // ---------------------------------------------------------------- Tabs
 
 .active_admin .activeadmin-translations {
