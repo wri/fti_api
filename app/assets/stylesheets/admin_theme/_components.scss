@@ -582,6 +582,53 @@ a.table_tools_button,
 
 .index_as_table {
   overflow-x: auto;
+  // An opaque background lets Chrome scroll it on the compositor instead of repainting the table
+  background: $page-bg;
+
+  // Its scrollbar is replaced by .sticky-scrollbar (sticky_scrollbar.js)
+  &.has-sticky-scrollbar {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+.sticky-scrollbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: -12px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: $page-bg;
+
+  > div {
+    height: 1px;
+  }
+
+  // Styled so it stays visible where the OS uses overlay scrollbars (macOS)
+  &::-webkit-scrollbar {
+    height: 12px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $gray-300;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 999px;
+
+    &:hover {
+      background-color: $gray-400;
+    }
+  }
+
+  // Firefox ignores ::-webkit-scrollbar (LibSass can't parse @supports selector())
+  @supports (-moz-appearance: none) {
+    scrollbar-color: $gray-300 transparent;
+  }
 }
 
 table.index_table {
