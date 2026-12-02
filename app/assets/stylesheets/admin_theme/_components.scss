@@ -580,13 +580,15 @@ a.table_tools_button,
 
 // ---------------------------------------------------------------- Column picker
 
+// Scopes take the space between batch actions and the picker and wrap inside it; below 300px they get their own row
 .table_tools:has(.column-picker) .scopes {
-  flex-basis: 100%;
-  order: 1;
+  flex: 1 1 300px;
+  min-width: 0;
 }
 
 .column-picker {
   margin-left: auto;
+  order: 1;
   position: relative;
 
   &[open] .column-picker__toggle {
