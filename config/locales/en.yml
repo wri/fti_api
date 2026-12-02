@@ -155,6 +155,7 @@ en:
       show_old_new: 'Old/New'
     shared:
       close: "Close"
+      menu: "Menu"
       translated_fields: 'Translated Fields'
       monitor_details: 'Monitor Details'
       edit_report: 'Edit Report'
