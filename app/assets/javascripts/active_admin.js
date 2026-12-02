@@ -6,6 +6,7 @@
 //= require confirm_dialog
 //= require batch_action_modal
 //= require toasts
+//= require header_nav
 //= require users
 //= require rod
 //= require fmu
