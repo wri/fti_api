@@ -332,6 +332,80 @@ body.active_admin #active_admin_content.collapsible_sidebar.left_sidebar {
   }
 }
 
+// Narrow screens: the sidebar stacks above the content and its sections open on tap (sidebar_sections.js)
+$sidebar-stack-breakpoint: 900px;
+
+@media (max-width: $sidebar-stack-breakpoint) {
+  body.active_admin #active_admin_content {
+    padding: 16px;
+  }
+
+  body.active_admin #active_admin_content.left_sidebar,
+  body.active_admin #active_admin_content.collapsible_sidebar.left_sidebar,
+  body.active_admin #active_admin_content.collapsible_sidebar.collapsed_sidebar.left_sidebar {
+    #sidebar {
+      float: none;
+      margin: 0 0 16px;
+      width: auto;
+
+      .sidebar_section {
+        margin-bottom: 8px;
+
+        > h3 {
+          align-items: center;
+          cursor: pointer;
+          display: flex;
+          justify-content: space-between;
+          user-select: none;
+
+          &::after {
+            border-bottom: 2px solid $gray-400;
+            border-right: 2px solid $gray-400;
+            content: "";
+            height: 6px;
+            transform: translateY(-2px) rotate(45deg);
+            transition: transform 0.15s;
+            width: 6px;
+          }
+        }
+
+        &:not(.is-open) {
+          > h3 {
+            border-bottom: 0;
+            border-radius: $radius - 1px;
+          }
+
+          > .panel_contents {
+            display: none;
+          }
+        }
+
+        &.is-open > h3::after {
+          transform: translateY(1px) rotate(-135deg);
+        }
+      }
+
+      > .sidebar_section:first-of-type,
+      > .sidebar_section:first-of-type > h3 {
+        border-top-right-radius: $radius - 1px;
+      }
+    }
+
+    .sidebar_toggle_btn {
+      display: none;
+    }
+
+    #main_content_wrapper {
+      margin-left: 0;
+    }
+  }
+
+  // The collapsed desktop state hides the sections; stacked, they are always listed
+  body.active_admin #active_admin_content.collapsible_sidebar.collapsed_sidebar.left_sidebar #sidebar .sidebar_section:not(#dependent_filters_sidebar_section) {
+    display: block;
+  }
+}
+
 // Filters
 form.filter_form {
   .filter_form_field {
@@ -381,9 +455,15 @@ form.filter_form {
       }
     }
 
+    // select2 writes its measured pixel width inline, which is near zero for a section that starts hidden
+    &.filter_select > .select2-container {
+      width: 100% !important;
+    }
+
     &.select_and_search {
-      select {
-        width: 40%;
+      select,
+      > .select2-container {
+        width: 40% !important;
       }
 
       input[type=text] {
