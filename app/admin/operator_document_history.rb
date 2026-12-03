@@ -63,6 +63,8 @@ ActiveAdmin.register OperatorDocumentHistory do
     column :response_date
   end
 
+  column_picker
+
   index do
     column :public
     tag_column :status, &:detailed_status
@@ -116,10 +118,6 @@ ActiveAdmin.register OperatorDocumentHistory do
     column :reason
     column :response_date
     actions
-
-    div class: "column-picker-container" do
-      render partial: "column_picker"
-    end
   end
 
   filter :public

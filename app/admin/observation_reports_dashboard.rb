@@ -31,6 +31,14 @@ ActiveAdmin.register ObservationReportStatistic, as: "Observation Reports Dashbo
     }
   end
 
+  # the table is paged, the chart shows all filtered rows
+  index_chart do
+    render partial: "score_evolution", locals: {
+      scores: score_evolution_scores(collection.except(:limit, :offset, :includes),
+        {total_count: {name: I18n.t("active_admin.observation_reports_dashboard_page.reports")}})
+    }
+  end
+
   index title: proc { I18n.t("active_admin.observation_reports_dashboard_page.name") } do
     column :date, sortable: false do |resource|
       resource.date.to_date
@@ -48,11 +56,6 @@ ActiveAdmin.register ObservationReportStatistic, as: "Observation Reports Dashbo
         res.send("o_#{o.id}") || "0"
       end
     end
-    # the table is paged, the chart shows all filtered rows
-    render partial: "score_evolution", locals: {
-      scores: score_evolution_scores(collection.except(:limit, :offset, :includes),
-        {total_count: {name: I18n.t("active_admin.observation_reports_dashboard_page.reports")}})
-    }
   end
 
   csv do

@@ -43,6 +43,20 @@ ActiveAdmin.register ObservationStatistic, as: "Observations Dashboard" do
     }
   end
 
+  default_columns = %w[date country is_active hidden published_all]
+
+  # the table is paged, the chart shows all filtered rows
+  index_chart do
+    render partial: "score_evolution", locals: {
+      scores: score_evolution_scores(dashboard_rows, %i[
+        created ready_for_qc qc_in_progress approved rejected needs_revision ready_for_publication
+        published_no_comments published_not_modified published_modified published_all
+      ], visible: default_columns)
+    }
+  end
+
+  column_picker page: "observations_dashboard", default_columns: default_columns
+
   index title: proc { I18n.t("active_admin.observations_dashboard_page.name") } do
     column :date, sortable: false do |resource|
       resource.date.to_date
@@ -106,18 +120,6 @@ ActiveAdmin.register ObservationStatistic, as: "Observations Dashboard" do
     column :published_modified
     column :published_all
     column :total_count, sortable: false
-    default_columns = %w[date country is_active hidden published_all]
-    # the table is paged, the chart shows all filtered rows
-    render partial: "score_evolution", locals: {
-      scores: score_evolution_scores(dashboard_rows, %i[
-        created ready_for_qc qc_in_progress approved rejected needs_revision ready_for_publication
-        published_no_comments published_not_modified published_modified published_all
-      ], visible: default_columns)
-    }
-
-    div class: "column-picker-container" do
-      render partial: "column_picker", locals: {page: "observations_dashboard", default_columns: default_columns}
-    end
   end
 
   csv do
