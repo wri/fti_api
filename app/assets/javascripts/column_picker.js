@@ -4,7 +4,8 @@ $(document).ready(function() {
   if ($picker.length === 0 || $table.length === 0) return;
 
   const localStorageKey = `${$picker.data('page')}-columns`;
-  const defaultHidden = $picker.data('hidden') || [];
+  // columns shown until the user changes them; null shows all
+  const defaultColumns = $picker.data('defaultColumns');
   const $list = $picker.find('.column-picker__list');
 
   const columns = [];
@@ -24,7 +25,7 @@ $(document).ready(function() {
 
   const defaults = {};
   columns.forEach(({ id, label }) => {
-    defaults[id] = !defaultHidden.includes(id);
+    defaults[id] = !defaultColumns || defaultColumns.includes(id);
     const $checkbox = $('<input>', { type: 'checkbox', id: `column-picker-${id}`, 'data-column': id });
     $('<label>', { class: 'column-picker__item' }).append($checkbox, $('<span>').text(label)).appendTo($list);
   });

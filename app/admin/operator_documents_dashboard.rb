@@ -65,27 +65,16 @@ ActiveAdmin.register OperatorDocumentStatistic, as: "Producer Documents Dashboar
     column :not_required_count, sortable: false
     column :not_provided_count, sortable: false
 
-    hidden = ScoreEvolutionHelper::HIDDEN_SCORE
+    default_columns = %w[date country valid_and_expired_count valid_count expired_count]
     # the table is paged, the chart shows all filtered rows
     render partial: "score_evolution", locals: {
-      scores: score_evolution_scores(collection.except(:limit, :offset, :includes),
-        not_provided_count: hidden,
-        pending_count: hidden,
-        invalid_count: hidden,
-        valid_and_expired_count: {},
-        valid_count: {},
-        expired_count: {},
-        not_required_count: hidden)
+      scores: score_evolution_scores(collection.except(:limit, :offset, :includes), %i[
+        not_provided_count pending_count invalid_count valid_and_expired_count valid_count expired_count not_required_count
+      ], visible: default_columns)
     }
 
     div class: "column-picker-container" do
-      render partial: "column_picker", locals: {
-        page: "producer_documents_dashboard",
-        hidden: %w[
-          required_operator_document_group fmu_forest_type document_type invalid_count
-          pending_count not_provided_count not_required_count
-        ]
-      }
+      render partial: "column_picker", locals: {page: "producer_documents_dashboard", default_columns: default_columns}
     end
   end
 

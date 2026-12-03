@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 module ScoreEvolutionHelper
-  HIDDEN_SCORE = {dataset: {hidden: true}}.freeze
-
   # Same colors as the matching status tags in active_admin.scss; too-light tag colors are darkened
   SCORE_COLORS = {
     not_provided_count: "#98a2b3",
@@ -52,18 +50,23 @@ module ScoreEvolutionHelper
   }.freeze
 
   # Builds line chart series of the dashboard statistic collection, one point per date.
-  # Scores is a hash of a count column to its chartkick options, :name overrides
-  # the humanized column name.
+  # Scores is a list of count columns, or a hash of a count column to its chartkick options,
+  # :name overrides the humanized column name.
+  # Visible lists the columns shown by default (same as the column picker's default_columns);
+  # without it all series are shown.
   # example
-  # score_evolution_scores(collection, total_count: {name: "Reports"}, valid_count: HIDDEN_SCORE)
-  def score_evolution_scores(collection, scores)
+  # score_evolution_scores(collection, {total_count: {name: "Reports"}})
+  # score_evolution_scores(collection, %i[valid_count expired_count], visible: %w[date valid_count])
+  def score_evolution_scores(collection, scores, visible: nil)
     rows_by_date = score_evolution_rows_by_date(collection)
+    scores = scores.index_with({}) if scores.is_a?(Array)
 
     scores.map do |column, options|
+      hidden = (true if visible&.exclude?(column.to_s))
       {
         name: options[:name] || active_admin_config.resource_class.human_attribute_name(column),
         data: rows_by_date.transform_values { |row| row.public_send(column) },
-        **{color: SCORE_COLORS[column], dataset: {id: column.to_s, backgroundColor: SCORE_COLORS[column]}.compact}.compact.deep_merge(options.except(:name))
+        **{color: SCORE_COLORS[column], dataset: {id: column.to_s, backgroundColor: SCORE_COLORS[column], hidden: hidden}.compact}.compact.deep_merge(options.except(:name))
       }
     end
   end

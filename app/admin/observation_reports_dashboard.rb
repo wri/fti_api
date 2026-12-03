@@ -51,7 +51,7 @@ ActiveAdmin.register ObservationReportStatistic, as: "Observation Reports Dashbo
     # the table is paged, the chart shows all filtered rows
     render partial: "score_evolution", locals: {
       scores: score_evolution_scores(collection.except(:limit, :offset, :includes),
-        total_count: {name: I18n.t("active_admin.observation_reports_dashboard_page.reports")})
+        {total_count: {name: I18n.t("active_admin.observation_reports_dashboard_page.reports")}})
     }
   end
 
