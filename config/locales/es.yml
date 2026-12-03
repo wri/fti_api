@@ -167,6 +167,8 @@ es:
       show_diff: 'Diff'
       show_old_new: 'Antiguo/Nuevo'
     shared:
+      close: "Cerrar"
+      menu: "Menú"
       translated_fields: 'Campos traducidos'
       monitor_details: 'Detalles del monitor'
       edit_report: 'Editar informe'

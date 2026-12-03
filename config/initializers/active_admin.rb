@@ -6,7 +6,7 @@ ActiveAdmin.setup do |config|
   # Set the title that is displayed on the main layout
   # for each of the active admin pages.
   #
-  config.site_title = "Fti API"
+  config.site_title = "OTP Backoffice"
 
   # Set the link url for the title. For example, to take
   # users to your main site. Defaults to no link.
@@ -362,6 +362,10 @@ ActiveAdmin.before_load do |app|
   ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::Paranoia::IndexTableForExtension
   ActiveAdmin::Views::AttributesTable.prepend ActiveAdmin::Translations::TranslatedRowExtension
   ActiveAdmin::Views::ActiveFiltersSidebarContent.prepend ActiveAdmin::ActiveFiltersSidebarExtension
+  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FontPreloadExtension
+  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FlashToastsExtension
+  ActiveAdmin::Filters::ViewHelper.prepend ActiveAdmin::JumpToPageExtension
+  ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::CellClampExtension
 end
 
 ActiveAdmin.after_load do |app|
