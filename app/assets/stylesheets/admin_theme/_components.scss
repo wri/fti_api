@@ -677,6 +677,153 @@ a.table_tools_button,
   }
 }
 
+// ---------------------------------------------------------------- Column picker
+
+// Scopes take the space between batch actions and the picker and wrap inside it; below 300px they get their own row
+.table_tools:has(.column-picker) .scopes {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.column-picker {
+  margin-left: auto;
+  position: relative;
+
+  &[open] .column-picker__toggle {
+    background: $gray-50;
+    border-color: $gray-400;
+  }
+}
+
+.column-picker__toggle {
+  @include light-button;
+  align-items: center;
+  display: inline-flex;
+  font-size: 12.5px;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 5px 10px 5px 12px;
+  user-select: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  svg {
+    color: $gray-500;
+  }
+}
+
+.column-picker__count {
+  background: $gray-100;
+  border-radius: 999px;
+  color: $gray-600;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 16px;
+  padding: 0 6px;
+}
+
+.column-picker__menu {
+  background: $surface;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  box-shadow: $shadow-lg;
+  margin-top: 6px;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  max-width: calc(100vw - 48px);
+  width: 640px;
+  z-index: 100;
+}
+
+.column-picker__header {
+  align-items: center;
+  border-bottom: 1px solid $border-color;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 10px 12px;
+
+  input.column-picker__search {
+    border: 1px solid $gray-300;
+    border-radius: $radius-sm;
+    box-sizing: border-box;
+    flex: 1 1 200px;
+    font: inherit;
+    height: 32px;
+    padding: 4px 10px;
+
+    &:focus {
+      border-color: $brand;
+      box-shadow: $focus-ring;
+      outline: none;
+    }
+  }
+}
+
+.column-picker__actions {
+  display: flex;
+  gap: 2px;
+
+  button,
+  button:not(.disabled):hover,
+  button:not(.disabled):active {
+    background: transparent;
+    border: 0;
+    border-radius: $radius-sm;
+    box-shadow: none;
+    color: $brand;
+    font-size: 12.5px;
+    font-weight: 500;
+    margin: 0;
+    padding: 5px 8px;
+  }
+
+  button:not(.disabled):hover {
+    background: $brand-50;
+    color: $brand-700;
+  }
+}
+
+.column-picker__list {
+  display: grid;
+  gap: 0 8px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.column-picker__item {
+  align-items: center;
+  border-radius: $radius-sm;
+  color: $gray-700;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  line-height: 18px;
+  padding: 5px 8px;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover {
+    background: $gray-50;
+  }
+
+  input[type=checkbox] {
+    flex-shrink: 0;
+    height: 15px;
+    margin: 0;
+    width: 15px;
+  }
+}
+
 // ---------------------------------------------------------------- Index table
 
 .index_as_table {

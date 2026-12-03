@@ -43,6 +43,20 @@ ActiveAdmin.register ObservationStatistic, as: "Observations Dashboard" do
     }
   end
 
+  default_columns = %w[date country is_active hidden published_all]
+
+  # the table is paged, the chart shows all filtered rows
+  index_chart do
+    render partial: "score_evolution", locals: {
+      scores: score_evolution_scores(dashboard_rows, %i[
+        created ready_for_qc qc_in_progress approved rejected needs_revision ready_for_publication
+        published_no_comments published_not_modified published_modified published_all
+      ], visible: default_columns)
+    }
+  end
+
+  column_picker page: "observations_dashboard", default_columns: default_columns
+
   index title: proc { I18n.t("active_admin.observations_dashboard_page.name") } do
     column :date, sortable: false do |resource|
       resource.date.to_date
@@ -106,52 +120,6 @@ ActiveAdmin.register ObservationStatistic, as: "Observations Dashboard" do
     column :published_modified
     column :published_all
     column :total_count, sortable: false
-    hidden = ScoreEvolutionHelper::HIDDEN_SCORE
-    # the table is paged, the chart shows all filtered rows
-    render partial: "score_evolution", locals: {
-      scores: score_evolution_scores(dashboard_rows,
-        created: hidden,
-        ready_for_qc: hidden,
-        qc_in_progress: hidden,
-        approved: hidden,
-        rejected: hidden,
-        needs_revision: hidden,
-        ready_for_publication: hidden,
-        published_no_comments: hidden,
-        published_not_modified: hidden,
-        published_modified: hidden,
-        published_all: hidden)
-    }
-
-    panel "Visible columns" do
-      render partial: "fields", locals: {
-        page: "observations_dashboard",
-        attributes: [
-          ["date", OperatorDocumentStatistic.human_attribute_name(:date), :checked],
-          ["country", OperatorDocumentStatistic.human_attribute_name(:country), :checked],
-          ["observation_type", Observation.human_attribute_name(:observation_type)],
-          ["operator", I18n.t("activerecord.models.operator")],
-          ["fmu_forest_type", ObservationHistory.human_attribute_name(:fmu_forest_type)],
-          ["severity_level", Severity.human_attribute_name(:level)],
-          ["category", I18n.t("activerecord.models.category.one")],
-          ["subcategory", I18n.t("activerecord.models.subcategory")],
-          ["is_active", Observation.human_attribute_name(:is_active), :checked],
-          ["hidden", Observation.human_attribute_name(:hidden), :checked],
-          ["created", ObservationStatistic.human_attribute_name(:created)],
-          ["ready_for_qc", ObservationStatistic.human_attribute_name(:ready_for_qc)],
-          ["qc_in_progress", ObservationStatistic.human_attribute_name(:qc_in_progress)],
-          ["approved", ObservationStatistic.human_attribute_name(:approved)],
-          ["rejected", ObservationStatistic.human_attribute_name(:rejected)],
-          ["needs_revision", ObservationStatistic.human_attribute_name(:needs_revision)],
-          ["ready_for_publication", ObservationStatistic.human_attribute_name(:ready_for_publication)],
-          ["published_no_comments", ObservationStatistic.human_attribute_name(:published_no_comments)],
-          ["published_modified", ObservationStatistic.human_attribute_name(:published_modified)],
-          ["published_not_modified", ObservationStatistic.human_attribute_name(:published_not_modified)],
-          ["published_all", ObservationStatistic.human_attribute_name(:published_all), :checked],
-          ["total_count", ObservationStatistic.human_attribute_name(:total_count)]
-        ]
-      }
-    end
   end
 
   csv do
