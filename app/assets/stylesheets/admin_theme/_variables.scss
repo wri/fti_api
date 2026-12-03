@@ -64,6 +64,9 @@ $form-label-color: $gray-700;
 $secondary-gradient-start: $gray-50;
 $secondary-gradient-stop: $gray-50;
 
+// 8x5 #888 down triangle, same as the select2 arrow (url-encoded SVG)
+$select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23888'/%3E%3C/svg%3E");
+
 // Kept for existing custom styles
 $skinActiveColor: $brand;
 $skinHeaderBck: $brand;
