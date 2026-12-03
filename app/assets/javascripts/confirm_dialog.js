@@ -2,23 +2,19 @@
 // Returning false from jquery_ujs's "confirm" event stops the action; after "OK" it is replayed
 // without data-confirm.
 (function() {
-  const escape = text => $('<div>').text(text).html();
-
+  // markup comes from app/views/active_admin/_confirm_dialog.html.erb
   function buildDialog(destructive) {
-    const labels = $('#admin-js-i18n').data() || {};
-    const okLabel = destructive ? (labels.delete || 'Delete') : (labels.ok || 'OK');
+    const template = document.getElementById('confirm-dialog-template');
+    const dialog = template.content.firstElementChild.cloneNode(true);
 
-    return $(`
-      <dialog class="confirm-dialog">
-        <form method="dialog">
-          <p class="confirm-dialog__message"></p>
-          <div class="confirm-dialog__actions">
-            <button value="cancel" class="confirm-dialog__cancel">${escape(labels.cancel || 'Cancel')}</button>
-            <button value="ok" class="confirm-dialog__ok ${destructive ? 'danger' : ''}">${escape(okLabel)}</button>
-          </div>
-        </form>
-      </dialog>
-    `).appendTo('body')[0];
+    if (destructive) {
+      const ok = dialog.querySelector('.confirm-dialog__ok');
+      ok.textContent = ok.dataset.deleteLabel;
+      ok.classList.add('danger');
+    }
+
+    document.body.appendChild(dialog);
+    return dialog;
   }
 
   function replay($element) {

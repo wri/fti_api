@@ -127,7 +127,7 @@ a.table_tools_button:hover,
 
 // ---------------------------------------------------------------- Flash
 
-// Flash messages as toasts in the top-right corner (toasts.js adds close buttons and auto-dismiss).
+// Flash messages as toasts in the top-right corner (markup: active_admin/_flash_messages, dismissing: toasts.js).
 // Positioned in CSS so the page never reserves space for them.
 body.logged_in .flashes {
   display: flex;
