@@ -19,7 +19,7 @@ module ActiveAdmin
         super || !active_admin_config.try(:column_picker).nil?
       end
 
-      def build_batch_actions_selector
+      def build_scopes
         super
         options = active_admin_config.try(:column_picker)
         text_node helpers.render("active_admin/resource/column_picker", **options) if options
