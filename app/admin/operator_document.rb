@@ -159,6 +159,8 @@ ActiveAdmin.register OperatorDocument do
     column :response_date
   end
 
+  column_picker
+
   index do
     selectable_column
     column :public
@@ -228,10 +230,6 @@ ActiveAdmin.register OperatorDocument do
       end
     end
     actions
-
-    div class: "column-picker-container" do
-      render partial: "column_picker"
-    end
   end
 
   filter :public

@@ -127,7 +127,7 @@ a.table_tools_button:hover,
 
 // ---------------------------------------------------------------- Flash
 
-// Flash messages as toasts in the top-right corner (toasts.js adds close buttons and auto-dismiss).
+// Flash messages as toasts in the top-right corner (markup: active_admin/_flash_messages, dismissing: toasts.js).
 // Positioned in CSS so the page never reserves space for them.
 body.logged_in .flashes {
   display: flex;
@@ -455,6 +455,25 @@ form.filter_form {
       }
     }
 
+    // Until select2 replaces them on page load, selects look like its box instead of showing "Any" or a tall list
+    select:not(.select2-hidden-accessible):not(.default-select) {
+      appearance: none;
+      background: $surface $select-arrow no-repeat right 10px center;
+      padding-right: 26px;
+
+      &[multiple] {
+        background-image: none;
+        height: 38px;
+        overflow: hidden;
+        vertical-align: middle;
+      }
+
+      &[multiple],
+      &:has(option:checked[value=""]) {
+        color: transparent;
+      }
+    }
+
     // select2 writes its measured pixel width inline, which is near zero for a section that starts hidden
     &.filter_select > .select2-container {
       width: 100% !important;
@@ -668,7 +687,6 @@ a.table_tools_button,
 
 .column-picker {
   margin-left: auto;
-  order: 1;
   position: relative;
 
   &[open] .column-picker__toggle {

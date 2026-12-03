@@ -25,6 +25,19 @@ ActiveAdmin.register OperatorDocumentStatistic, as: "Producer Documents Dashboar
   filter :fmu_forest_type_eq, label: proc { Fmu.human_attribute_name(:forest_type) }, as: :select, collection: -> { ForestType.select_collection }
   filter :date
 
+  default_columns = %w[date country valid_and_expired_count valid_count expired_count]
+
+  # the table is paged, the chart shows all filtered rows
+  index_chart do
+    render partial: "score_evolution", locals: {
+      scores: score_evolution_scores(collection.except(:limit, :offset, :includes), %i[
+        not_provided_count pending_count invalid_count valid_and_expired_count valid_count expired_count not_required_count
+      ], visible: default_columns)
+    }
+  end
+
+  column_picker page: "producer_documents_dashboard", default_columns: default_columns
+
   index title: proc { I18n.t("active_admin.producer_documents_dashboard_page.name") }, pagination_total: false do
     column :date do |resource|
       resource.date.to_date
@@ -64,29 +77,6 @@ ActiveAdmin.register OperatorDocumentStatistic, as: "Producer Documents Dashboar
     column :invalid_count, sortable: false
     column :not_required_count, sortable: false
     column :not_provided_count, sortable: false
-
-    hidden = ScoreEvolutionHelper::HIDDEN_SCORE
-    # the table is paged, the chart shows all filtered rows
-    render partial: "score_evolution", locals: {
-      scores: score_evolution_scores(collection.except(:limit, :offset, :includes),
-        not_provided_count: hidden,
-        pending_count: hidden,
-        invalid_count: hidden,
-        valid_and_expired_count: {},
-        valid_count: {},
-        expired_count: {},
-        not_required_count: hidden)
-    }
-
-    div class: "column-picker-container" do
-      render partial: "column_picker", locals: {
-        page: "producer_documents_dashboard",
-        hidden: %w[
-          required_operator_document_group fmu_forest_type document_type invalid_count
-          pending_count not_provided_count not_required_count
-        ]
-      }
-    end
   end
 
   csv do
