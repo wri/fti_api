@@ -3,78 +3,49 @@ $(document).ready(function() {
   const $table = $('table.index_table').first();
   if ($picker.length === 0 || $table.length === 0) return;
 
-  const localStorageKey = `${$picker.data('page')}-columns`;
+  const picker = $picker[0];
+  const storageKey = `${$picker.data('page')}-columns`;
   // columns shown until the user changes them; null shows all
   const defaultColumns = $picker.data('defaultColumns');
   const $list = $picker.find('.column-picker__list');
+  const chart = window.Chartkick && Chartkick.charts['chart-1'] && Chartkick.charts['chart-1'].chart;
 
-  const columns = [];
+  const columns = new Map();
   $table.find('thead th').each((_idx, th) => {
-    const match = th.className.match(/(?:^|\s)col-(\S+)/);
-    const label = $(th).text().trim();
-    if (!match || label === '' || ['selectable', 'actions'].includes(match[1])) return;
-    if (columns.some(column => column.id === match[1])) return;
-    columns.push({ id: match[1], label: label });
+    const id = (th.className.match(/(?:^|\s)col-(\S+)/) || [])[1];
+    const label = th.textContent.trim();
+    if (id && label && !['selectable', 'actions'].includes(id) && !columns.has(id)) columns.set(id, label);
   });
+  if (columns.size === 0) return $picker.remove();
 
-  if (columns.length === 0) {
-    $picker.remove();
-    return;
-  }
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (_e) {}
+  const isDefault = id => !defaultColumns || defaultColumns.includes(id);
 
-  const defaults = {};
-  columns.forEach(({ id, label }) => {
-    defaults[id] = !defaultColumns || defaultColumns.includes(id);
+  columns.forEach((label, id) => {
     const $checkbox = $('<input>', { type: 'checkbox', id: `column-picker-${id}`, 'data-column': id });
+    $checkbox.prop('checked', typeof saved[id] === 'boolean' ? saved[id] : isDefault(id));
     $('<label>', { class: 'column-picker__item' }).append($checkbox, $('<span>').text(label)).appendTo($list);
   });
+  const $checkboxes = $list.find('input');
 
-  const $checkboxes = $list.find('input[type=checkbox]');
-  const checkboxFor = id => $checkboxes.filter(`[data-column="${id}"]`);
-
-  function readSaved() {
-    try {
-      return JSON.parse(localStorage.getItem(localStorageKey) || '{}');
-    } catch (_e) {
-      return {};
-    }
-  }
-
-  function save(id, checked) {
-    try {
-      localStorage.setItem(localStorageKey, JSON.stringify({ ...readSaved(), [id]: checked }));
-    } catch (_e) {}
-  }
-
-  function chart() {
-    return window.Chartkick && Chartkick.charts['chart-1'] && Chartkick.charts['chart-1'].chart;
-  }
-
-  function updateChart(id, checked) {
-    const c = chart();
-    if (!c) return;
-
-    const datasetIndex = c.data.datasets.findIndex(dataset => dataset.id === id);
-    if (datasetIndex === -1) return;
-
-    const legendItem = c.legend.legendItems.find(item => item.datasetIndex === datasetIndex);
-    if (legendItem) legendItem.hidden = !checked;
-    checked ? c.show(datasetIndex) : c.hide(datasetIndex);
+  // table column and chart series; the chart redraws on update()
+  function applyColumn(checkbox) {
+    const id = $(checkbox).data('column');
+    $table.find(`.col-${id}`).toggleClass('hide', !checkbox.checked);
+    const datasetIndex = chart ? chart.data.datasets.findIndex(dataset => dataset.id === id) : -1;
+    if (datasetIndex !== -1) chart.setDatasetVisibility(datasetIndex, checkbox.checked);
   }
 
   function updateCount() {
     $picker.find('.column-picker__count').text(`${$checkboxes.filter(':checked').length}/${$checkboxes.length}`);
   }
 
-  function applyColumn(id, checked) {
-    $table.find(`.col-${id}`).toggleClass('hide', !checked);
-  }
-
   $checkboxes.on('change', function() {
-    const id = $(this).data('column');
-    applyColumn(id, this.checked);
-    save(id, this.checked);
-    updateChart(id, this.checked);
+    applyColumn(this);
+    if (chart) chart.update();
+    saved[$(this).data('column')] = this.checked;
+    try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_e) {}
     updateCount();
   });
 
@@ -86,14 +57,15 @@ $(document).ready(function() {
   }
 
   $picker.on('click', '[data-column-picker]', function() {
-    const $visible = $checkboxes.filter((_idx, elem) => !elem.closest('.column-picker__item').hidden);
+    const $visible = $checkboxes.filter((_idx, elem) => !elem.parentElement.hidden);
 
     switch ($(this).data('columnPicker')) {
       case 'show_all': setChecked($visible, () => true); break;
       case 'hide_all': setChecked($visible, () => false); break;
       case 'reset':
-        setChecked($checkboxes, elem => defaults[$(elem).data('column')]);
-        try { localStorage.removeItem(localStorageKey); } catch (_e) {}
+        setChecked($checkboxes, elem => isDefault($(elem).data('column')));
+        saved = {};
+        try { localStorage.removeItem(storageKey); } catch (_e) {}
         break;
     }
   });
@@ -102,52 +74,35 @@ $(document).ready(function() {
     .on('input', function() {
       const query = this.value.trim().toLowerCase();
       $list.children().each((_idx, elem) => {
-        elem.hidden = query !== '' && !elem.textContent.toLowerCase().includes(query);
+        elem.hidden = !elem.textContent.toLowerCase().includes(query);
       });
     })
-    .on('keydown', function(event) {
-      if (event.key === 'Enter') event.preventDefault();
-    });
+    .on('keydown', event => { if (event.key === 'Enter') event.preventDefault(); });
 
-  $picker.on('toggle', function() {
-    if (this.open) $picker.find('.column-picker__search').trigger('focus');
-  });
+  $picker.on('toggle', () => { if (picker.open) $picker.find('.column-picker__search').trigger('focus'); });
 
-  $(document).on('click', function(event) {
-    if ($picker.prop('open') && !$picker[0].contains(event.target)) $picker.prop('open', false);
-  });
-
-  $(document).on('keydown', function(event) {
-    if (event.key === 'Escape' && $picker.prop('open')) {
-      $picker.prop('open', false);
+  $(document).on('click keydown', event => {
+    if (!picker.open) return;
+    if (event.type === 'click' && !picker.contains(event.target)) picker.open = false;
+    if (event.key === 'Escape') {
+      picker.open = false;
       $picker.find('summary').trigger('focus');
     }
   });
 
-  const saved = readSaved();
-  $checkboxes.each((_idx, elem) => {
-    const id = $(elem).data('column');
-    const checked = typeof saved[id] === 'boolean' ? saved[id] : defaults[$(elem).data('column')];
-    elem.checked = checked;
-    applyColumn(id, checked);
-    updateChart(id, checked);
-  });
-  updateCount();
+  // legend clicks toggle the matching checkbox, which shows or hides the column and the series
+  if (chart) {
+    chart.options.plugins.legend.onClick = (_event, legendItem) => {
+      const id = chart.data.datasets[legendItem.datasetIndex].id;
+      const $checkbox = $checkboxes.filter(`[data-column="${id}"]`);
+      if ($checkbox.length) return $checkbox.prop('checked', legendItem.hidden).trigger('change');
 
-  setTimeout(function() {
-    const c = chart();
-    if (!c) return;
-
-    const oldOnClick = c.legend.options.onClick;
-    c.legend.options.onClick = function(e, legendItem, legend) {
-      const id = c.data.datasets[legendItem.datasetIndex].id;
-      const checked = legendItem.hidden;
-
-      checkboxFor(id).prop('checked', checked);
-      applyColumn(id, checked);
-      save(id, checked);
-      updateCount();
-      oldOnClick.apply(this, [e, legendItem, legend]);
+      chart.setDatasetVisibility(legendItem.datasetIndex, legendItem.hidden);
+      chart.update();
     };
-  }, 1000);
+  }
+
+  $checkboxes.each((_idx, elem) => applyColumn(elem));
+  if (chart) chart.update();
+  updateCount();
 });
