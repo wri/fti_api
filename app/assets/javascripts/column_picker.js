@@ -19,7 +19,6 @@ $(document).ready(function() {
 
   if (columns.length === 0) {
     $picker.remove();
-    $('.column-picker-container').remove();
     return;
   }
 
@@ -32,13 +31,6 @@ $(document).ready(function() {
 
   const $checkboxes = $list.find('input[type=checkbox]');
   const checkboxFor = id => $checkboxes.filter(`[data-column="${id}"]`);
-
-  const $tableTools = $('.table_tools').first();
-  if ($tableTools.length) {
-    const $batchActions = $tableTools.children('.batch_actions_selector');
-    $batchActions.length ? $picker.insertAfter($batchActions) : $picker.prependTo($tableTools);
-    $('.column-picker-container').remove();
-  }
 
   function readSaved() {
     try {

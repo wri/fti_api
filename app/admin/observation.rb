@@ -294,6 +294,8 @@ ActiveAdmin.register Observation do
     column :deleted_at
   end
 
+  column_picker
+
   index do
     selectable_column
     column :id
@@ -389,10 +391,6 @@ ActiveAdmin.register Observation do
       end
     end
     actions
-
-    div class: "column-picker-container" do
-      render partial: "column_picker"
-    end
   end
 
   form do |f|
