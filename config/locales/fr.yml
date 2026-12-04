@@ -9,6 +9,79 @@ fr:
     position: 'Position'
     created_at: 'Créé le'
     updated_at: 'Mis à jour le'
+    id: "ID"
+    title: "Titre"
+    body: "Contenu"
+    attachment: "Pièce jointe"
+    date: "Date"
+    country: "Pays"
+    operator: "Opérateur"
+    admin_comment: "Commentaire de l'administrateur"
+    map: "Carte"
+    properties: "Propriétés"
+    esri_shapefiles_zip: "Fichiers de formes Esri (zip)"
+    deleted_at: "Supprimé le"
+    user: "Utilisateur"
+    comment: "Commentaire"
+    level: "Niveau"
+    locale: "Langue"
+    password: "Mot de passe"
+    password_confirmation: "Confirmation du mot de passe"
+    first_name: "Prénom"
+    last_name: "Nom"
+    document_type: "Type de document"
+    observation_report: "Rapport d'observation"
+    short_description: "Description courte"
+    available_in_languages: "Disponible dans les langues"
+    answer: "Réponse"
+    total_count: "Nombre total"
+    details_translated_from: "Détails traduits depuis"
+    title_translated_from: "Titre traduit depuis"
+    short_description_translated_from: "Description courte traduite depuis"
+    concern_opinion_translated_from: "Avis de préoccupation traduit depuis"
+    litigation_status_translated_from: "Statut du litige traduit depuis"
+    evidence_on_report_translated_from: "Preuve sur le rapport traduite depuis"
+    evidence_on_report: "Preuve sur le rapport"
+    concern_opinion: "Avis de préoccupation"
+    reviewer: "Réviseur"
+    decision: "Décision"
+    passed?: "Validé ?"
+    performed_at: "Effectué le"
+    responsible_admins: "Administrateurs responsables"
+    overview: "Aperçu"
+    vpa_overview: "Aperçu VPA"
+    responsible_qc1: "Responsable CQ1"
+    responsible_qc2: "Responsable CQ2"
+    qc1_observers: "Moniteurs CQ1"
+    qc2_observers: "Moniteurs CQ2"
+    organization_account: "Compte d'organisation"
+    web_url: "Site web"
+    cites_id: "Identifiant CITES"
+    fa_id: "ID FA"
+    obs_per_visit: "Observations par visite"
+    percentage_valid_documents_all: "Documents valides (%)"
+    score_absolute: "Score absolu"
+    total_documents: "Total des documents"
+    percentage_by_type: "Pourcentage par type"
+    modified_user: "Modifié par"
+    modified_user_language: "Langue de la dernière modification"
+    admin_comment_deprecated: "Commentaire de l'administrateur (obsolète)"
+    qc1_needed?: "CQ1 nécessaire ?"
+    severity_level: "Niveau de gravité"
+    subcategory_category_id: "Catégorie"
+    category_id: "Catégorie"
+    country_id: "Pays"
+    fmu_id: "FMU"
+    operator_id: "Opérateur"
+    severity_id: "Gravité"
+    subcategory_id: "Sous-catégorie"
+    mission_type: "Type de mission"
+    observation_documents: "Preuves"
+    operator_document_history: "Historique du document de l'opérateur"
+    required_operator_document: "Document opérateur requis"
+    required_gov_document: "Document gouvernemental requis"
+    public_summary_diff: "Évolution du résumé public"
+    private_summary_diff: "Évolution du résumé privé"
   active_admin_paranoia:
     batch_actions:
       restore_confirmation: "Voulez-vous vraiment restaurer ces %{plural_model}?"
@@ -81,6 +154,22 @@ fr:
       filters: "Filtres"
       search_status: "Statut de la recherche"
       certification: "Certification"
+      fmus: "FMUs"
+      observations: "Observations"
+      sawmills: "Scieries"
+      valid_documents: "Documents valides"
+      pending_documents: "Documents en attente"
+      invalid_documents: "Documents invalides"
+      documents: "Documents"
+      version_info: "Informations de version"
+      dependent_filters: "Filtres dépendants"
+      required_gov_documents: "Documents gouvernementaux requis"
+      required_operator_documents: "Documents opérateur requis"
+      producers: "Producteurs"
+      subcategories: "Sous-catégories"
+      laws: "Lois"
+      severities: "Gravités"
+      shapefiles: "Fichiers de formes"
     pagination:
       empty: "Aucun %{model} trouvé"
       one: "Affichage de <b>1</b> %{model}"
@@ -161,6 +250,8 @@ fr:
       view_mode: 'Mode d''affichage:'
       show_diff: 'Diff'
       show_old_new: 'Ancien/Nouveau'
+      error: "Erreur"
+      display_error: "Un problème empêche l'affichage de cette version."
     shared:
       close: "Fermer"
       menu: "Menu"
@@ -211,6 +302,7 @@ fr:
       translating_entity: "L’entité est en cours de traduction. Veuillez recharger la page dans quelques minutes."
       auto_translated_from: 'Traduit automatiquement à partir de la locale %{translated_from}'
       uploaded_file: 'Fichier téléchargé : %{file_name}'
+      quality_control: "Contrôle qualité"
     menu:
       dashboard:
         dashboard: 'Tableau de bord'
@@ -268,6 +360,7 @@ fr:
           tools: 'Outils'
           tutorials: 'Tutoriels'
           uploaded_documents: 'Documents téléchargés'
+        pages: "Pages"
       user_management:
         user_management: 'Gestion des utilisateurs'
         users: 'Utilisateurs'
@@ -318,6 +411,9 @@ fr:
       pending_observations: '20 premières observations en attente sur %{count}'
       pending_documents: '20 premiers documents en attente sur %{count}'
       recently_updated_content: 'Contenu récemment mis à jour'
+      email_tools: "Outils e-mail"
+      email_previews: "Voir les aperçus des e-mails"
+      sent_emails: "Afficher tous les e-mails envoyés"
     producer_documents_dashboard_page:
       name: 'Tableau de bord des documents des producteurs'
       visible_columns: 'Colonnes visibles'
@@ -402,6 +498,7 @@ fr:
       reason_label: "Le document a été mis comme non applicable avec l'explication suivante"
       non_applicable: "Non applicable"
       approve_confirmation: 'Êtes-vous sûr de vouloir approuver le document %{name}?'
+      history_timeline: "Chronologie de l'historique du document"
     operator_document_annexes_page:
       approved: 'Annexe approuvée'
       not_approved: "L'annexe n'a pas pu être approuvée"
@@ -411,6 +508,8 @@ fr:
       orphaned: 'Orphelin'
       details: "Détails de l'annexe du document de l'opérateur"
       comment: ‘Raison du rejet’
+      history_annexes: "Annexes de l'historique"
+      history_version: "Version de l'historique"
     observations_page:
       not_modified: 'Observation NON modifiée'
       moved_ready: 'Observation déplacée vers Prêt pour publication'
@@ -446,6 +545,8 @@ fr:
       observation_cannot_be_rejected: 'L’observation ne peut pas être rejetée'
       rejected_hint: 'L’observation sera rejetée et le moniteur en sera informé. Le moniteur peut ensuite modifier l’observation et la soumettre à nouveau pour le contrôle de qualité.'
       needs_revision_hint: 'Le moniteur sera informé que l’observation nécessite une révision avec des suggestions proposées. Le moniteur peut toujours publier l’observation ou la soumettre à nouveau pour le contrôle de qualité.'
+      quality_controls: "Contrôles qualité"
+      no_quality_controls: "Aucun contrôle qualité effectué pour cette observation"
     quality_control_page:
       performed_qc: 'Contrôle de qualité effectué avec la décision : %{decision}'
       title: "Contrôle de Qualité pour %{reviewable_type} #%{reviewable_id}"
@@ -481,8 +582,24 @@ fr:
         ko: 'Coréen'
         vi: 'Vietnamien'
         pt: 'Portugais'
+        es: "Espagnol"
     js:
       jump_to_page: 'Aller à la page'
+    sawmills_page:
+      confirm_activate: "Voulez-vous vraiment ACTIVER la scierie %{name} ?"
+    users_page:
+      activation: "Activation"
+      confirm_activate: "Voulez-vous vraiment ACTIVER l'utilisateur %{name} ?"
+      confirm_deactivate: "Voulez-vous vraiment DÉSACTIVER l'utilisateur %{name} ?"
+      qc_observers_hint: "La personne CQ actuelle est indiquée entre parenthèses. Définir une nouvelle personne CQ remplace l'actuelle."
+      responsible_for_countries_hint: "Les administrateurs responsables de pays recevront les notifications concernant le secteur privé de ces pays."
+    cms:
+      position_hint: "Laisser vide pour le placer en dernier"
+      about_code_hint: "Doit être « partners » pour la section Partenaires et « donors » pour la section Donateurs"
+      no_component: "Aucun"
+      section_code_hint: "Affiche un composant du portail après le texte de la section. Le titre et le contenu sont alors facultatifs"
+      protected_slug_hint: "Le portail renvoie vers cette page, le slug ne peut pas être modifié"
+      available_in_languages_hint: "Laisser vide pour rendre la page disponible dans toutes les langues"
   activerecord:
     models:
       about_page_entry:
@@ -579,6 +696,24 @@ fr:
       user: Utilisateur  #g
       user_permission: Autorisation utilisateur  #g
       quality_control: Contrôle de qualité
+      evidence:
+        one: "Preuve"
+        other: "Preuves"
+      monitor:
+        one: "Moniteur"
+        other: "Moniteurs"
+      producer:
+        one: "Producteur"
+        other: "Producteurs"
+      page:
+        one: "Page"
+        other: "Pages"
+      page_section:
+        one: "Section"
+        other: "Sections"
+      newsletter:
+        one: "Newsletter"
+        other: "Newsletters"
     attributes:
       about_page_entry:
         code: 'Code'
@@ -590,6 +725,9 @@ fr:
 
       category:
         category_type: 'Type de catégorie'
+        category_types:
+          operator: "Producteur"
+          government: "Gouvernement"
 
       contributor:
         website: 'site Internet'
@@ -634,10 +772,18 @@ fr:
 
       fmu:
         country: 'Pays'
-        geojson: 'Geojson'
+        geojson: "GeoJSON"
         forest_type: 'Type de forêt'
         geometry: 'Géométrie'
         operator: 'Opérateur'
+        certification_fsc: "Forest Stewardship Council (FSC)"
+        certification_fsc_cw: "Forest Stewardship Council - Controlled Wood (FSC-CW)"
+        certification_ls: "LegalSource (LS)"
+        certification_olb: "Origin and Legality of Wood (OLB)"
+        certification_pafc: "Pan African Forest Certification (PAFC)"
+        certification_pbn: "Preferred by Nature Certification Regulatory Scope (PbN)"
+        certification_pefc: "Programme for the Endorsement of Forest Certification (PEFC)"
+        certification_tlv: "Timber Legality Verification (TLV)"
 
       fmu_operator:
         current: 'Courant'
@@ -653,10 +799,14 @@ fr:
         deleted_at: Supprimé le  #g
         current: 'Courant'
         uploaded_by: 'Téléchargé par'
-        link: 'Lien'
+        link: "Lien source"
         value: 'Valeur'
         units: 'Unités'
         user: 'Utilisateur'
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          government: "Gouvernement"
+          admin: "Administrateur"
 
       gov_file:
         attachment: Pièce jointe  #g
@@ -729,9 +879,9 @@ fr:
         hidden: Invisible  #g
         is_active: Actif ? #g
         is_physical_place: Est un lieu physique  #g
-        lat: Lat  #g
+        lat: "Latitude"
         law: :activerecord.models.law  #g
-        lng: Lng  #g
+        lng: "Longitude"
         location_accuracy: Précision de localisation  #g
         location_information: Information de Lieu  #g
         modified_user: :activerecord.models.modified_user  #g
@@ -744,7 +894,7 @@ fr:
         observers: Observateurs  #g
         operator: :activerecord.models.operator  #g
         publication_date: Date de publication  #g
-        pv: Pv  #g
+        pv: "PV"
         relevant_operators: Opérateurs concernés  #g
         severity: :activerecord.models.severity  #g
         species: Espèces  #g
@@ -754,6 +904,15 @@ fr:
         validation_status: Statut #g
         concern_opinion: Avis de préoccupation  #g
         litigation_status: Statut du litige  #g
+        validation_statuses: :activerecord.enums.observation.statuses
+        evidence_types:
+          "No evidence": "Aucune preuve"
+          "Uploaded documents": "Documents téléversés"
+          "Evidence presented in the report": "Preuves présentées dans le rapport"
+        location_accuracies:
+          "Estimated location": "Emplacement estimé"
+          "GPS coordinates extracted from photo": "Coordonnées GPS extraites de la photo"
+          "Accurate GPS coordinates": "Coordonnées GPS précises"
 
       observation/translation:
        concern_opinion: :activerecord.attributes.observation.concern_opinion
@@ -764,6 +923,13 @@ fr:
         deleted_at: Supprimé à  #g
         observation: :activerecord.models.observation  #g
         user: :activerecord.models.user  #g
+        document_types:
+          "Government Documents": "Documents gouvernementaux"
+          "Company Documents": "Documents de l'entreprise"
+          Photos: "Photos"
+          "Testimony from local communities": "Témoignages des communautés locales"
+          Other: "Autre"
+          Maps: "Cartes"
 
       observation_history:
         category: :activerecord.models.category.one
@@ -871,7 +1037,7 @@ fr:
         country_operators: Opérateurs nationaux  #g
         details: 'Détails'
         fmu_operators: Opérateurs Fmu  #g
-        fmus: Fmus  #g
+        fmus: "FMUs"
         holding: :activerecord.models.holding  #g
         is_active: Actif ? #g
         logo: Logo  #g
@@ -911,6 +1077,16 @@ fr:
         status: Statut  #g
         uploaded_by: Telechargé par  #g
         user: :activerecord.models.user  #g
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Producteur"
+          monitor: "Moniteur"
+          admin: "Administrateur"
+          other: "Autre"
+        sources:
+          company: "Entreprise"
+          forest_atlas: "Forest Atlas"
+          other_source: "Autre source"
 
       operator_document_annex:
         annex_document: :activerecord.models.annex_document  #g
@@ -925,6 +1101,12 @@ fr:
         status: Statut  #g
         uploaded_by: Telechargé par  #g
         user: :activerecord.models.user  #g
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Producteur"
+          monitor: "Moniteur"
+          admin: "Administrateur"
+          other: "Autre"
 
       operator_document_country:
         annex_documents: Annexes  #g
@@ -1033,6 +1215,16 @@ fr:
         status: Statut  #g
         uploaded_by: Telechargé par  #g
         user: :activerecord.models.user  #g
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Producteur"
+          monitor: "Moniteur"
+          admin: "Administrateur"
+          other: "Autre"
+        sources:
+          company: "Entreprise"
+          forest_atlas: "Forest Atlas"
+          other_source: "Autre source"
 
       operator_document_statistic:
         country: :activerecord.models.country  #g
@@ -1067,7 +1259,7 @@ fr:
         country: :activerecord.models.country  #g
         geojson: Géojson  #g
         geometry: Géométrie  #g
-        wdpa_pid: WDPA pid  #g
+        wdpa_pid: "Identifiant WDPA"
 
       required_gov_document:
         country: :activerecord.models.country  #g
@@ -1075,8 +1267,12 @@ fr:
         document_type: Type de document  #g
         gov_documents: Documents gouvernementaux  #g
         required_gov_document_group: :activerecord.models.required_gov_document_group  #g
-        valid_period: Période de validité  #g
+        valid_period: "Validité (jours)"
         explanation: Explication  #g
+        document_types:
+          file: "Fichier"
+          link: "Lien"
+          stats: "Statistiques"
 
       required_gov_document/translation:
         explanation: :activerecord.attributes.required_gov_document.explanation  #g
@@ -1140,8 +1336,8 @@ fr:
       sawmill:
         geojson: Géojson  #g
         is_active: Actif ? #g
-        lat: Lat  #g
-        lng: Lng  #g
+        lat: "Latitude"
+        lng: "Longitude"
         operator: :activerecord.models.operator  #g
 
       score_operator_document:
@@ -1149,7 +1345,7 @@ fr:
         country: Pays  #g
         current: Courant  #g
         date: Date  #g
-        fmu: Fmu  #g
+        fmu: "FMU"
         operator: :activerecord.models.operator  #g
         summary_private: Résumé privé  #g
         summary_public: Résumé public  #g
@@ -1202,6 +1398,9 @@ fr:
         observations: Observations  #g
         severities: Gravités  #g
         subcategory_type: Type de sous-catégorie  #g
+        subcategory_types:
+          operator: "Producteur"
+          government: "Gouvernement"
 
       uploaded_document:
         author: Auteur  #g
@@ -1239,6 +1438,15 @@ fr:
         permissions: Autorisations  #g
         user: :activerecord.models.user  #g
         user_role: Rôle de l’utilisateur  #g
+        user_roles:
+          user: "Utilisateur"
+          operator: "Producteur"
+          ngo: "ONG"
+          ngo_manager: "Gestionnaire ONG"
+          bo_manager: "Gestionnaire backoffice"
+          admin: "Administrateur"
+          government: "Gouvernement"
+          holding: "Holding"
 
     enums:
       observation_report:
@@ -1248,23 +1456,35 @@ fr:
           external: "Externe"
       observation:
         statuses:
-          Created: "Crée"
+          Created: "Créé"
           Ready for QC1: "Prêt pour le CQ1"
           QC1 in progress: "CQ1 en cours"
           Ready for QC2: "Prêt pour le CQ2"
           QC2 in progress: "CQ2 en cours"
           Approved: "Approuvé"
           Rejected: "Rejeté"
-          Needs revision: "Necesite une revision"
-          Ready for publication: "Prêt pour le revision"
+          "Needs revision": "Nécessite une révision"
+          "Ready for publication": "Prêt pour publication"
           Published (no comments): "Publié (sans commentaire)"
           Published (not modified): "Publié (sans modification)"
           Published (modified): "Publié (modifié)"
       operator_document:
+        statuses:
+          doc_not_provided: "Non fourni"
+          doc_pending: "En attente"
+          doc_invalid: "Invalide"
+          doc_valid: "Valide"
+          doc_expired: "Expiré"
+          doc_not_required: "Non requis"
+          doc_pending_non_applicable: "En attente (non applicable)"
         types:
           name: 'Type de document'
           fmu: 'FMU'
           country: 'Pays'
+      required_operator_document:
+        types:
+          country: "Spécifique au pays"
+          fmu: "Spécifique à la FMU"
       category:
         category_type:
           operator: 'Opérateur'
@@ -1610,6 +1830,13 @@ fr:
     : "Huile de palme"
     ? "Trader"
     : "Commerçant"
+    "Logging company": "Entreprise forestière"
+    "Community forest": "Forêt communautaire"
+    Estate: "Plantation"
+    "Industrial agriculture": "Agriculture industrielle"
+    "Mining company": "Entreprise minière"
+    Other: "Autre"
+    Unknown: "Inconnu"
 
   operator_documents:
     qc_form:
@@ -1663,3 +1890,16 @@ fr:
     ja: 'Japonais'
     ko: 'Coréen'
     vi: 'Vietnamien'
+  views:
+    pagination:
+      first: "&laquo; Première"
+      last: "Dernière &raquo;"
+      previous: "&lsaquo; Précédente"
+      next: "Suivante &rsaquo;"
+      truncate: "&hellip;"
+  organization_types:
+    NGO: "ONG"
+    Academic: "Universitaire"
+    "Research Institute": "Institut de recherche"
+    "Private Company": "Entreprise privée"
+    Other: "Autre"

@@ -41,7 +41,7 @@ ActiveAdmin.register Observer, as: "Monitor" do
       end
       safe_join(links, ", ")
     end
-    column :observer_type, sortable: true
+    column(:observer_type, sortable: true) { |o| Observer.translated_type(o.observer_type) }
     column :name
     column :responsible_qc1
     column :responsible_qc2
@@ -53,7 +53,7 @@ ActiveAdmin.register Observer, as: "Monitor" do
   filter :is_active
   filter :countries,
     as: :select,
-    label: I18n.t("activerecord.models.country.one"),
+    label: proc { I18n.t("activerecord.models.country.one") },
     collection: -> { Country.joins(:observers).by_name_asc.distinct }
   filter :name_eq,
     as: :select,
@@ -75,8 +75,8 @@ ActiveAdmin.register Observer, as: "Monitor" do
     attributes_table do
       row :is_active
       row :public_info
-      row :observer_type
-      row :organization_type
+      row(:observer_type) { |o| Observer.translated_type(o.observer_type) }
+      row(:organization_type) { |o| Observer.translated_organization_type(o.organization_type) }
       row :responsible_qc1
       row :responsible_qc2
       row :countries do |observer|
@@ -104,11 +104,11 @@ ActiveAdmin.register Observer, as: "Monitor" do
       f.input :name
       f.input :is_active
       f.input :countries, collection: Country.with_translations(I18n.locale).by_name_asc
-      f.input :observer_type, as: :select, collection: %w[Mandated SemiMandated External Government]
-      f.input :organization_type, as: :select, collection: ["NGO", "Academic", "Research Institute", "Private Company", "Other"]
+      f.input :observer_type, as: :select, collection: Observer.translated_types
+      f.input :organization_type, as: :select, collection: Observer.translated_organization_types
     end
     unless f.object.new_record?
-      f.inputs "Quality Control" do
+      f.inputs I18n.t("active_admin.shared.quality_control") do
         f.input :responsible_qc1, as: :select, collection: User.with_roles([:admin, :ngo_manager]).filter_actives
         f.input :responsible_qc2, as: :select, collection: User.with_roles([:admin, :ngo_manager]).filter_actives
       end
