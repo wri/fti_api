@@ -174,12 +174,8 @@ ActiveAdmin.register OperatorDocument do
         RequiredOperatorDocument.unscoped.find(od.required_operator_document_id).name
       end
     end
-    column :Type, sortable: false do |od|
-      if od.required_operator_document.present?
-        (od.required_operator_document.type == "RequiredOperatorDocumentFmu") ? "Fmu" : "Operator"
-      else
-        RequiredOperatorDocument.unscoped.find(od.required_operator_document_id).type
-      end
+    column OperatorDocument.human_attribute_name(:type), sortable: false do |od|
+      RequiredOperatorDocument.type_label((od.required_operator_document || RequiredOperatorDocument.unscoped.find(od.required_operator_document_id)).type)
     end
     column :operator, sortable: "operator_id"
     column :fmu, sortable: "fmu_id" do |od|
@@ -240,9 +236,9 @@ ActiveAdmin.register OperatorDocument do
     collection: -> { RequiredOperatorDocument.with_generic.includes(country: :translations).order(:country_id, :name).map { |r| [r.name_with_country, r.id] } }
   filter :operator, as: :select, collection: -> { Operator.by_name_asc }
   filter :fmu, as: :select, label: -> { I18n.t("activerecord.models.fmu.other") }, collection: -> { Fmu.by_name_asc }
-  filter :status, as: :select, collection: -> { OperatorDocument.statuses.transform_keys(&:humanize) }
+  filter :status, as: :select, collection: -> { OperatorDocument.human_enum_options(:status, database_values: true) }
   filter :type, as: :select
-  filter :source, as: :select, collection: -> { OperatorDocument.sources.transform_keys(&:humanize) }
+  filter :source, as: :select, collection: -> { OperatorDocument.human_enum_options(:source, database_values: true) }
   filter :updated_at
 
   dependent_filters do
@@ -265,10 +261,10 @@ ActiveAdmin.register OperatorDocument do
       f.input :required_operator_document, input_html: {disabled: true}
       f.input :operator, input_html: {disabled: true}
       f.input :type, input_html: {disabled: true}
-      f.input :uploaded_by, default: OperatorDocument.uploaded_bies[:admin]
-      f.input :source
+      f.input :uploaded_by, default: OperatorDocument.uploaded_bies[:admin], collection: OperatorDocument.human_enum_options(:uploaded_by)
+      f.input :source, collection: OperatorDocument.human_enum_options(:source)
       f.input :source_info
-      f.input :status, include_blank: false
+      f.input :status, include_blank: false, collection: OperatorDocument.human_enum_options(:status)
       f.input :admin_comment
       f.input :public
       f.inputs for: [:document_file_attributes, f.object.document_file || DocumentFile.new] do |df|

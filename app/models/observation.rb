@@ -212,7 +212,7 @@ class Observation < ApplicationRecord
 
   class << self
     def translated_types
-      observation_types.map { |t| [I18n.t("observation_types.#{t.first}", default: t.first), t.first.camelize] }
+      observation_types.keys.map { |key| [I18n.t("observation_types.#{key}", default: key), key] }
     end
   end
 

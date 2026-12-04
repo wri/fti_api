@@ -144,9 +144,9 @@ ActiveAdmin.register OperatorDocumentHistory do
     collection: -> { Operator.order(:name) }
   filter :fmu, label: proc { I18n.t("activerecord.models.fmu.other") },
     as: :select, collection: -> { Fmu.order(:name) }
-  filter :status, as: :select, collection: OperatorDocument.statuses
+  filter :status, as: :select, collection: -> { OperatorDocumentHistory.human_enum_options(:status, database_values: true) }
   filter :type, as: :select
-  filter :source, as: :select, collection: OperatorDocument.sources
+  filter :source, as: :select, collection: -> { OperatorDocumentHistory.human_enum_options(:source, database_values: true) }
   filter :operator_document_updated_at
 
   dependent_filters do
