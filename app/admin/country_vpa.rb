@@ -31,7 +31,7 @@ ActiveAdmin.register CountryVpa do
 
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
-    f.inputs "Country Vpas Details" do
+    f.inputs I18n.t("active_admin.details", model: f.object.class.model_name.human) do
       f.input :country
       f.input :active
       f.input :position

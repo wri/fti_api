@@ -87,7 +87,7 @@ ActiveAdmin.register GovDocument do
     label: proc { I18n.t("activerecord.models.country.one") },
     as: :select,
     collection: -> { Country.with_translations(I18n.locale).joins(:required_gov_documents).by_name_asc.distinct }
-  filter :status, as: :select, collection: -> { GovDocument.statuses }
+  filter :status, as: :select, collection: -> { GovDocument.human_enum_options(:status, database_values: true) }
   filter :required_gov_document_document_type,
     label: proc { RequiredGovDocument.human_attribute_name(:document_type) },
     as: :select, collection: -> { RequiredGovDocument.document_types }
@@ -109,7 +109,7 @@ ActiveAdmin.register GovDocument do
       if resource.required_gov_document.document_type == "stats"
         f.input :value
         f.input :units
-        f.input :link, label: "Source link"
+        f.input :link
       end
       if resource.required_gov_document.document_type == "file"
         f.input :attachment, as: :file, hint: preview_file_tag(f.object.attachment)

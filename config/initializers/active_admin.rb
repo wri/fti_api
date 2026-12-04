@@ -372,6 +372,8 @@ ActiveAdmin.before_load do |app|
   ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FlashToastsExtension
   ActiveAdmin::Filters::ViewHelper.prepend ActiveAdmin::JumpToPageExtension
   ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::CellClampExtension
+  ActiveAdmin::ViewHelpers::DisplayHelper.prepend ActiveAdmin::EnumFormatExtension
+  ActiveAdminAddons::TagBuilder.prepend ActiveAdmin::TagLabelExtension
 end
 
 ActiveAdmin.after_load do |app|

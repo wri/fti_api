@@ -13,7 +13,7 @@ ActiveAdmin.register Notification do
   filter :notification_group
   filter :operator_document_operator_id,
     as: :select,
-    label: "Operator",
+    label: proc { Operator.model_name.human },
     collection: -> { Operator.order(:name) }
   filter :user
   filter :last_displayed_at
