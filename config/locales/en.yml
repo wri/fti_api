@@ -9,6 +9,41 @@ en:
     position: Position
     created_at: Created at
     updated_at: Updated at
+    id: "ID"
+    title: "Title"
+    body: "Body"
+    admin_comment: "Admin comment"
+    esri_shapefiles_zip: "Esri shapefiles (zip)"
+    locale: "Language"
+    fmu: "FMU"
+    fmus: "FMUs"
+    total_count: "Total count"
+    passed?: "Passed?"
+    performed_at: "Performed at"
+    vpa_overview: "VPA overview"
+    responsible_qc1: "Responsible QC1"
+    responsible_qc2: "Responsible QC2"
+    qc1_observers: "QC1 monitors"
+    qc2_observers: "QC2 monitors"
+    web_url: "Website"
+    cites_id: "CITES ID"
+    fa_id: "FA ID"
+    obs_per_visit: "Observations per visit"
+    percentage_valid_documents_all: "Valid documents (%)"
+    modified_user: "Modified by"
+    modified_user_language: "Language of the last modification"
+    admin_comment_deprecated: "Admin comment (deprecated)"
+    qc1_needed?: "QC1 needed?"
+    subcategory_category_id: "Category"
+    category_id: "Category"
+    country_id: "Country"
+    fmu_id: "FMU"
+    operator_id: "Operator"
+    severity_id: "Severity"
+    subcategory_id: "Subcategory"
+    observation_documents: "Evidence"
+    public_summary_diff: "Public summary change"
+    private_summary_diff: "Private summary change"
   active_admin:
     true: 'True'
     false: 'False'
@@ -71,6 +106,21 @@ en:
       search_status: "Search Status"
       certification: "Certification"
       shapefiles: "Shapefiles"
+      fmus: "FMUs"
+      observations: "Observations"
+      sawmills: "Sawmills"
+      valid_documents: "Valid documents"
+      pending_documents: "Pending documents"
+      invalid_documents: "Invalid documents"
+      documents: "Documents"
+      version_info: "Version info"
+      dependent_filters: "Dependent filters"
+      required_gov_documents: "Required government documents"
+      required_operator_documents: "Required operator documents"
+      producers: "Producers"
+      subcategories: "Subcategories"
+      laws: "Laws"
+      severities: "Severities"
     pagination:
       empty: "No %{model} found"
       one: "Displaying <b>1</b> %{model}"
@@ -155,6 +205,8 @@ en:
       show_old_new: 'Old/New'
       before_history: "Before recorded history"
       before_history_hint: "As it was before the oldest recorded change (%{date})"
+      error: "Error"
+      display_error: "There is a problem with displaying this version."
     shared:
       close: "Close"
       menu: "Menu"
@@ -205,6 +257,7 @@ en:
       translating_entity: 'The entity is being translated. Please reload the page in a few minutes.'
       auto_translated_from: 'Auto translated from %{translated_from} locale'
       uploaded_file: 'Uploaded file: %{file_name}'
+      quality_control: "Quality control"
     menu:
       dashboard:
         dashboard: 'Dashboard'
@@ -313,6 +366,9 @@ en:
       pending_observations: 'First 20 Pending Observations out of %{count}'
       pending_documents:  'First 20 Pending documents out of %{count}'
       recently_updated_content: 'Recently updated content'
+      email_tools: "Email tools"
+      email_previews: "Check email previews"
+      sent_emails: "Display all sent emails"
     producer_documents_dashboard_page:
       name: 'Producer Documents Dashboard'
       visible_columns: 'Visible Columns'
@@ -397,6 +453,7 @@ en:
       reason_label: "Reason for putting document as “non applicable”"
       non_applicable: "Non applicable"
       approve_confirmation: 'Are you sure you want to approve document %{name}?'
+      history_timeline: "Document history timeline"
     operator_document_annexes_page:
       approved: 'Annex approved'
       not_approved: 'Annex could not be approved'
@@ -443,8 +500,14 @@ en:
       observation_cannot_be_rejected: 'Observation cannot be rejected'
       rejected_hint: 'The observation will be rejected and the monitor will be notified. The monitor can then edit the observation and submit it for QC again.'
       needs_revision_hint: 'The monitor will be notified that the observation needs revision with proposed suggestions. The monitor can still publish the observation or submit it for QC again.'
+      quality_controls: "Quality controls"
+      no_quality_controls: "No quality controls performed for this observation"
     users_page:
       responsible_for_countries_hint: Admin responsible for countries will get notifications concerning the private sector in these countries.
+      activation: "Activation"
+      confirm_activate: "Are you sure you want to ACTIVATE user %{name}?"
+      confirm_deactivate: "Are you sure you want to DEACTIVATE user %{name}?"
+      qc_observers_hint: "The current QC person is shown in parentheses. Setting a new QC person replaces the current one."
     quality_control_page:
       title: "Quality Control for %{reviewable_type} #%{reviewable_id}"
       reviewable_not_in_qc: "Reviewed entity is not in QC in progress status"
@@ -472,6 +535,15 @@ en:
       .prj — projection description, using a well-known text representation of coordinate reference systems {content-type: text/plain OR application/text}"
     js:
       jump_to_page: 'Jump to page'
+    sawmills_page:
+      confirm_activate: "Are you sure you want to ACTIVATE the sawmill %{name}?"
+    cms:
+      position_hint: "Leave empty to place it last"
+      about_code_hint: "Must be \"partners\" for the Partners section and \"donors\" for the Donors section"
+      no_component: "None"
+      section_code_hint: "Renders a portal component after the section text. Title and body are optional when set"
+      protected_slug_hint: "The portal links to this page, the slug cannot be changed"
+      available_in_languages_hint: "Leave empty to make the page available in all languages"
   active_admin_paranoia:
     batch_actions:
       restore_confirmation: "Are you sure you want to restore these %{plural_model}?"
@@ -584,6 +656,24 @@ en:
       user: User  #g
       user_permission: User permission  #g
       quality_control: Quality control
+      evidence:
+        one: "Evidence"
+        other: "Evidence"
+      monitor:
+        one: "Monitor"
+        other: "Monitors"
+      producer:
+        one: "Producer"
+        other: "Producers"
+      page:
+        one: "Page"
+        other: "Pages"
+      page_section:
+        one: "Section"
+        other: "Sections"
+      newsletter:
+        one: "Newsletter"
+        other: "Newsletters"
     attributes:
       about_page_entry:
         code: Code  #g
@@ -690,7 +780,7 @@ en:
         fmu_operator: :activerecord.models.fmu_operator  #g
         fmu_operators: Fmu operators  #g
         forest_type: Forest type  #g
-        geojson: Geojson  #g
+        geojson: "GeoJSON"
         geometry: Geometry  #g
         name: Name
         observations: Observations  #g
@@ -711,7 +801,7 @@ en:
         deleted_at: Deleted at  #g
         expire_date: Expire date  #g
         gov_files: Gov files  #g
-        link: Link  #g
+        link: "Source link"
         reason: Reason  #g
         required_gov_document: :activerecord.models.required_gov_document  #g
         start_date: Start date  #g
@@ -793,9 +883,9 @@ en:
         hidden: Hidden  #g
         is_active: Is active  #g
         is_physical_place: Is physical place  #g
-        lat: Lat  #g
+        lat: "Latitude"
         law: :activerecord.models.law  #g
-        lng: Lng  #g
+        lng: "Longitude"
         location_accuracy: Location accuracy  #g
         location_information: Location information  #g
         modified_user: :activerecord.models.modified_user  #g
@@ -808,7 +898,7 @@ en:
         observers: Observers  #g
         operator: :activerecord.models.operator  #g
         publication_date: Publication date  #g
-        pv: Pv  #g
+        pv: "PV"
         relevant_operators: Relevant operators  #g
         severity: :activerecord.models.severity  #g
         species: Species  #g
@@ -937,7 +1027,7 @@ en:
         country_operators: Country operators  #g
         details: 'Details'
         fmu_operators: Fmu operators  #g
-        fmus: Fmus  #g
+        fmus: "FMUs"
         holding: :activerecord.models.holding  #g
         is_active: Is active  #g
         logo: Logo  #g
@@ -1137,7 +1227,7 @@ en:
         geojson: Geojson  #g
         geometry: Geometry  #g
         name: Name  #g
-        wdpa_pid: WDPA pid  #g
+        wdpa_pid: "WDPA ID"
 
       required_gov_document:
         country: :activerecord.models.country  #g
@@ -1146,7 +1236,7 @@ en:
         gov_documents: Gov documents  #g
         required_gov_document_group: :activerecord.models.required_gov_document_group  #g
         translations: Translations  #g
-        valid_period: Valid period  #g
+        valid_period: "Validity (days)"
         versions: Versions  #g
         explanation: Explanation  #g
 
@@ -1216,8 +1306,8 @@ en:
       sawmill:
         geojson: Geojson  #g
         is_active: Is active  #g
-        lat: Lat  #g
-        lng: Lng  #g
+        lat: "Latitude"
+        lng: "Longitude"
         name: Name  #g
         operator: :activerecord.models.operator  #g
 
@@ -1226,7 +1316,7 @@ en:
         country: Country  #g
         current: Current  #g
         date: Date  #g
-        fmu: Fmu  #g
+        fmu: "FMU"
         operator: :activerecord.models.operator  #g
         summary_private: Summary private  #g
         summary_public: Summary public  #g

@@ -53,7 +53,7 @@ ActiveAdmin.register Observer, as: "Monitor" do
   filter :is_active
   filter :countries,
     as: :select,
-    label: I18n.t("activerecord.models.country.one"),
+    label: proc { I18n.t("activerecord.models.country.one") },
     collection: -> { Country.joins(:observers).by_name_asc.distinct }
   filter :name_eq,
     as: :select,
@@ -108,7 +108,7 @@ ActiveAdmin.register Observer, as: "Monitor" do
       f.input :organization_type, as: :select, collection: ["NGO", "Academic", "Research Institute", "Private Company", "Other"]
     end
     unless f.object.new_record?
-      f.inputs "Quality Control" do
+      f.inputs I18n.t("active_admin.shared.quality_control") do
         f.input :responsible_qc1, as: :select, collection: User.with_roles([:admin, :ngo_manager]).filter_actives
         f.input :responsible_qc2, as: :select, collection: User.with_roles([:admin, :ngo_manager]).filter_actives
       end

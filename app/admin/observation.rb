@@ -111,14 +111,14 @@ ActiveAdmin.register Observation do
 
   # Bulk actions should be available only if this env flag is set to `true`
   if ENV.fetch("BULK_EDIT_OBSERVATIONS", "TRUE").upcase == "TRUE"
-    batch_action :hide, confirm: I18n.t("active_admin.observations_page.bulk_hide") do |ids|
+    batch_action :hide, confirm: proc { I18n.t("active_admin.observations_page.bulk_hide") } do |ids|
       batch_action_collection.find(ids).each do |observation|
         observation.update(hidden: true)
       end
       redirect_to collection_path, notice: I18n.t("active_admin.observations_page.hidden")
     end
 
-    batch_action :unhide, confirm: I18n.t("active_admin.observations_page.bulk_unhide") do |ids|
+    batch_action :unhide, confirm: proc { I18n.t("active_admin.observations_page.bulk_unhide") } do |ids|
       batch_action_collection.find(ids).each do |observation|
         observation.update(hidden: false)
       end
@@ -126,7 +126,7 @@ ActiveAdmin.register Observation do
     end
   end
 
-  sidebar I18n.t("active_admin.operator_page.documents"), only: [:show] do
+  sidebar :documents, only: [:show] do
     attributes_table_for resource do
       ul do
         resource.observation_documents.collect do |od|
