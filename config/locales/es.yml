@@ -1576,6 +1576,10 @@ es:
           name: 'Tipo de Documento'
           fmu: 'UGF'
           country: 'País'
+      required_operator_document:
+        types:
+          country: "Específico del país"
+          fmu: "Específico de la UGF"
     errors:
       messages:
         password_complexity: "debe contener al menos una letra mayúscula, una minúscula y un dígito"
