@@ -176,9 +176,7 @@ ActiveAdmin.register OperatorDocument do
         RequiredOperatorDocument.unscoped.find(od.required_operator_document_id).name
       end
     end
-    column OperatorDocument.human_attribute_name(:type), sortable: false do |od|
-      RequiredOperatorDocument.type_label((od.required_operator_document || RequiredOperatorDocument.unscoped.find(od.required_operator_document_id)).type)
-    end
+    column(:type, sortable: false) { |od| OperatorDocument.type_label(od.type) }
     column :operator, sortable: "operator_id"
     column :fmu, sortable: "fmu_id" do |od|
       if od.fmu.present?
@@ -239,7 +237,7 @@ ActiveAdmin.register OperatorDocument do
   filter :operator, as: :select, collection: -> { Operator.by_name_asc }
   filter :fmu, as: :select, label: -> { I18n.t("activerecord.models.fmu.other") }, collection: -> { Fmu.by_name_asc }
   filter :status, as: :select, collection: -> { OperatorDocument.human_enum_options(:status, database_values: true) }
-  filter :type, as: :select
+  filter :type, as: :select, collection: -> { OperatorDocument.type_options }
   filter :source, as: :select, collection: -> { OperatorDocument.human_enum_options(:source, database_values: true) }
   filter :updated_at
 
@@ -262,7 +260,7 @@ ActiveAdmin.register OperatorDocument do
     f.inputs I18n.t("active_admin.operator_documents_page.details") do
       f.input :required_operator_document, input_html: {disabled: true}
       f.input :operator, input_html: {disabled: true}
-      f.input :type, input_html: {disabled: true}
+      f.input :type, as: :select, collection: OperatorDocument.type_options, include_blank: false, input_html: {disabled: true}
       f.input :uploaded_by, default: OperatorDocument.uploaded_bies[:admin], collection: OperatorDocument.human_enum_options(:uploaded_by)
       f.input :source, collection: OperatorDocument.human_enum_options(:source)
       f.input :source_info

@@ -18,10 +18,7 @@ ActiveAdmin.register OperatorDocumentStatistic, as: "Producer Documents Dashboar
   filter :required_operator_document_group, as: :select,
     collection: -> { RequiredOperatorDocumentGroup.without_publication_authorization.order(:name) }
   filter :document_type_eq, label: proc { I18n.t("activerecord.enums.operator_document.types.name") }, as: :select,
-    collection: [
-      [I18n.t("activerecord.enums.operator_document.types.fmu"), :fmu],
-      [I18n.t("activerecord.enums.operator_document.types.country"), :country]
-    ]
+    collection: -> { %i[fmu country].map { |type| [I18n.t("activerecord.enums.operator_document.types.#{type}"), type] } }
   filter :fmu_forest_type_eq, label: proc { Fmu.human_attribute_name(:forest_type) }, as: :select, collection: -> { ForestType.select_collection }
   filter :date
 
