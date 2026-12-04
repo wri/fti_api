@@ -778,6 +778,9 @@ es:
       category:
         category_type: Tipo de categoría
         subcategories: Subcategorías
+        category_types:
+          operator: "Productor"
+          government: "Gobierno"
 
       contributor:
         category: Categoría
@@ -887,6 +890,10 @@ es:
         units: Unidades
         uploaded_by: Subido por
         value: Valor
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          government: "Gobierno"
+          admin: "Administrador"
 
       gov_file:
         attachment: Adjunto
@@ -985,6 +992,15 @@ es:
         validation_status: Estado de validación
         concern_opinion: Opinión de preocupación
         litigation_status: Estado de litigio
+        validation_statuses: :activerecord.enums.observation.statuses
+        evidence_types:
+          "No evidence": "Sin evidencia"
+          "Uploaded documents": "Documentos subidos"
+          "Evidence presented in the report": "Evidencia presentada en el informe"
+        location_accuracies:
+          "Estimated location": "Ubicación estimada"
+          "GPS coordinates extracted from photo": "Coordenadas GPS extraídas de la foto"
+          "Accurate GPS coordinates": "Coordenadas GPS precisas"
 
       observation/translation:
         concern_option: :activerecord.attributes.observation.concern_option
@@ -995,6 +1011,13 @@ es:
         deleted_at: Eliminado el
         observation: :activerecord.models.observation
         user: :activerecord.models.user
+        document_types:
+          "Government Documents": "Documentos gubernamentales"
+          "Company Documents": "Documentos de la empresa"
+          Photos: "Fotos"
+          "Testimony from local communities": "Testimonios de comunidades locales"
+          Other: "Otro"
+          Maps: "Mapas"
 
       observation_history:
         category: :activerecord.models.category.one
@@ -1142,6 +1165,16 @@ es:
         status: Estado
         uploaded_by: Subido por
         user: :activerecord.models.user
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Productor"
+          monitor: "Monitor"
+          admin: "Administrador"
+          other: "Otro"
+        sources:
+          company: "Empresa"
+          forest_atlas: "Forest Atlas"
+          other_source: "Otra fuente"
 
       operator_document_annex:
         annex_document: :activerecord.models.annex_document
@@ -1156,6 +1189,12 @@ es:
         status: Estado
         uploaded_by: Subido por
         user: :activerecord.models.user
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Productor"
+          monitor: "Monitor"
+          admin: "Administrador"
+          other: "Otro"
 
       operator_document_country:
         annex_documents: Documentos anexos
@@ -1269,6 +1308,16 @@ es:
         status: Estado
         uploaded_by: Subido por
         user: :activerecord.models.user
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Productor"
+          monitor: "Monitor"
+          admin: "Administrador"
+          other: "Otro"
+        sources:
+          company: "Empresa"
+          forest_atlas: "Forest Atlas"
+          other_source: "Otra fuente"
 
       operator_document_statistic:
         country: :activerecord.models.country
@@ -1314,6 +1363,10 @@ es:
         required_gov_document_group: :activerecord.models.required_gov_document_group
         valid_period: "Validez (días)"
         explanation: Explicación
+        document_types:
+          file: "Archivo"
+          link: "Enlace"
+          stats: "Estadísticas"
 
       required_gov_document/translation:
         explanation: :activerecord.attributes.required_gov_document.explanation
@@ -1441,6 +1494,9 @@ es:
         observations: Observaciones
         severities: Gravedades
         subcategory_type: Tipo de subcategoría
+        subcategory_types:
+          operator: "Productor"
+          government: "Gobierno"
 
       uploaded_document:
         author: Autor
@@ -1479,6 +1535,15 @@ es:
         permissions: Permisos
         user: :activerecord.models.user
         user_role: Rol de usuario
+        user_roles:
+          user: "Usuario"
+          operator: "Productor"
+          ngo: "ONG"
+          ngo_manager: "Gestor de ONG"
+          bo_manager: "Gestor de backoffice"
+          admin: "Administrador"
+          government: "Gobierno"
+          holding: "Holding"
 
     enums:
       observation_report:
@@ -1501,6 +1566,14 @@ es:
           Published (not modified): "Publicado (no modificado)"
           Published (modified): "Publicado (modificado)"
       operator_document:
+        statuses:
+          doc_not_provided: "No proporcionado"
+          doc_pending: "Pendiente"
+          doc_invalid: "Inválido"
+          doc_valid: "Válido"
+          doc_expired: "Caducado"
+          doc_not_required: "No requerido"
+          doc_pending_non_applicable: "Pendiente (no aplicable)"
         types:
           name: 'Tipo de Documento'
           fmu: 'UGF'
@@ -1870,6 +1943,13 @@ es:
     : "Aceite de Palma"
     ? "Trader"
     : "Comerciante"
+    "Logging company": "Empresa forestal"
+    "Community forest": "Bosque comunitario"
+    Estate: "Plantación"
+    "Industrial agriculture": "Agricultura industrial"
+    "Mining company": "Empresa minera"
+    Other: "Otro"
+    Unknown: "Desconocido"
 
   operator_documents:
     qc_form:
@@ -1930,3 +2010,9 @@ es:
       previous: "&lsaquo; Anterior"
       next: "Siguiente &rsaquo;"
       truncate: "&hellip;"
+  organization_types:
+    NGO: "ONG"
+    Academic: "Académico"
+    "Research Institute": "Instituto de investigación"
+    "Private Company": "Empresa privada"
+    Other: "Otro"

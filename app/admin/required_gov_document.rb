@@ -18,7 +18,7 @@ ActiveAdmin.register RequiredGovDocument do
       .order(Arel.sql("coalesce(parents_required_gov_document_groups.position, required_gov_document_groups.position)"))
   }
   filter :country, collection: -> { Country.joins(:required_gov_documents).by_name_asc.distinct }
-  filter :document_type, as: :select, collection: RequiredGovDocument.document_types
+  filter :document_type, as: :select, collection: -> { RequiredGovDocument.human_enum_options(:document_type, database_values: true) }
   filter :translations_name_eq,
     as: :select,
     label: -> { RequiredGovDocument.human_attribute_name(:name) },
@@ -63,7 +63,7 @@ ActiveAdmin.register RequiredGovDocument do
         .order(Arel.sql("coalesce(parents_required_gov_document_groups.position, required_gov_document_groups.position)"))
       f.input :country, input_html: {disabled: editing}
       f.input :position
-      f.input :document_type, as: :select, collection: RequiredGovDocument.document_types.keys,
+      f.input :document_type, as: :select, collection: RequiredGovDocument.human_enum_options(:document_type),
         include_blank: false, input_html: {disabled: editing}
       f.input :valid_period
       f.inputs I18n.t("active_admin.shared.translated_fields") do

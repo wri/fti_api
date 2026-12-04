@@ -16,7 +16,7 @@ panel I18n.t("active_admin.operator_documents_page.annexes") do
       if resource.user.present?
         link_to resource.user.name, admin_user_path(resource.user)
       else
-        resource.uploaded_by
+        OperatorDocumentAnnex.human_enum_name(:uploaded_by, resource.uploaded_by)
       end
     end
   end
