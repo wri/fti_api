@@ -21,14 +21,14 @@ ActiveAdmin.register OperatorDocument do
 
   # Here we're updating the documents one by one to make sure the callbacks to
   # create a new version and to change the last modified (and the author) are called
-  batch_action :make_private, confirm: I18n.t("active_admin.operator_documents_page.confirm_private") do |ids|
+  batch_action :make_private, confirm: proc { I18n.t("active_admin.operator_documents_page.confirm_private") } do |ids|
     batch_action_collection.find(ids).each do |doc|
       doc.update(public: false)
     end
     redirect_to collection_path, notice: I18n.t("active_admin.operator_documents_page.private_confirmed")
   end
 
-  batch_action :make_public, confirm: I18n.t("active_admin.operator_documents_page.confirm_public") do |ids|
+  batch_action :make_public, confirm: proc { I18n.t("active_admin.operator_documents_page.confirm_public") } do |ids|
     batch_action_collection.find(ids).each do |doc|
       doc.update(public: true)
     end
@@ -36,7 +36,7 @@ ActiveAdmin.register OperatorDocument do
   end
 
   batch_action :set_source_by_company,
-    confirm: I18n.t("active_admin.operator_documents_page.confirm_company") do |ids|
+    confirm: proc { I18n.t("active_admin.operator_documents_page.confirm_company") } do |ids|
     batch_action_collection.find(ids).each do |doc|
       doc.update(source: OperatorDocument.sources[:company])
     end
@@ -44,7 +44,7 @@ ActiveAdmin.register OperatorDocument do
   end
 
   batch_action :set_source_by_forest_atlas,
-    confirm: I18n.t("active_admin.operator_documents_page.confirm_fa") do |ids|
+    confirm: proc { I18n.t("active_admin.operator_documents_page.confirm_fa") } do |ids|
     batch_action_collection.find(ids).each do |doc|
       doc.update(source: OperatorDocument.sources[:forest_atlas])
     end
@@ -52,7 +52,7 @@ ActiveAdmin.register OperatorDocument do
   end
 
   batch_action :set_source_by_other,
-    confirm: I18n.t("active_admin.operator_documents_page.confirm_other") do |ids|
+    confirm: proc { I18n.t("active_admin.operator_documents_page.confirm_other") } do |ids|
     batch_action_collection.find(ids).each do |doc|
       doc.update(source: OperatorDocument.sources[:other_source])
     end

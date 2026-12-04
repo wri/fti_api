@@ -57,7 +57,7 @@ panel I18n.t("active_admin.observations_page.details") do
   end
 end
 
-panel "Quality Controls" do
+panel I18n.t("active_admin.observations_page.quality_controls") do
   if observation.quality_controls.any?
     table_for observation.quality_controls.order(created_at: :desc) do
       column :level do |qc|
@@ -70,6 +70,6 @@ panel "Quality Controls" do
       column :performed_at, &:created_at
     end
   else
-    "No quality controls performed for this observation"
+    I18n.t("active_admin.observations_page.no_quality_controls")
   end
 end
