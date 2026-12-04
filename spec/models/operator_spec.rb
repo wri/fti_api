@@ -337,11 +337,11 @@ RSpec.describe Operator, type: :model do
     end
 
     describe "#translated_types" do
-      it "return translated operator types" do
-        translated_types = Operator.types.map do |t|
-          [I18n.t("operator_types.#{t}", default: t), t.camelize]
+      it "returns translated labels with the stored values" do
+        I18n.with_locale(:fr) do
+          expect(Operator.translated_types.map(&:last)).to eq(Operator.types)
+          expect(Operator.translated_types).to include(["Entreprise forestière", "Logging company"])
         end
-        expect(Operator.translated_types).to eql(translated_types)
       end
     end
 

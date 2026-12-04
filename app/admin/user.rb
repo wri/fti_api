@@ -28,7 +28,7 @@ ActiveAdmin.register User do
   filter :user_permission_user_role_eq,
     label: proc { I18n.t("shared.role") },
     as: :select,
-    collection: -> { UserPermission.user_roles }
+    collection: -> { UserPermission.human_enum_options(:user_role, database_values: true) }
   filter :name_in, label: -> { User.human_attribute_name(:name) }, as: :select, collection: -> { User.includes(:user_permission, :operator, :observer, country: :translations).map(&:name).uniq.compact.sort_by(&:downcase) }
   filter :email, as: :select
   filter :created_at
@@ -132,7 +132,7 @@ ActiveAdmin.register User do
         status_tag user.access_locked?
       end
       row :locked_at if resource.locked_at.present?
-      row :locale
+      row(:locale) { |u| I18n.t("locales.#{u.locale}", default: u.locale) if u.locale.present? }
       row :country
       row :web_url
       row :current_sign_in_at
@@ -150,7 +150,7 @@ ActiveAdmin.register User do
       if can_change_access
         f.object.build_user_permission if f.object.user_permission.nil?
         f.semantic_fields_for :user_permission do |p|
-          p.input :user_role, as: :select, collection: UserPermission.user_roles.keys, include_blank: false
+          p.input :user_role, as: :select, collection: UserPermission.human_enum_options(:user_role), include_blank: false
         end
       end
       if editor_is_admin

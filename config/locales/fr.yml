@@ -725,6 +725,9 @@ fr:
 
       category:
         category_type: 'Type de catégorie'
+        category_types:
+          operator: "Producteur"
+          government: "Gouvernement"
 
       contributor:
         website: 'site Internet'
@@ -800,6 +803,10 @@ fr:
         value: 'Valeur'
         units: 'Unités'
         user: 'Utilisateur'
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          government: "Gouvernement"
+          admin: "Administrateur"
 
       gov_file:
         attachment: Pièce jointe  #g
@@ -897,6 +904,15 @@ fr:
         validation_status: Statut #g
         concern_opinion: Avis de préoccupation  #g
         litigation_status: Statut du litige  #g
+        validation_statuses: :activerecord.enums.observation.statuses
+        evidence_types:
+          "No evidence": "Aucune preuve"
+          "Uploaded documents": "Documents téléversés"
+          "Evidence presented in the report": "Preuves présentées dans le rapport"
+        location_accuracies:
+          "Estimated location": "Emplacement estimé"
+          "GPS coordinates extracted from photo": "Coordonnées GPS extraites de la photo"
+          "Accurate GPS coordinates": "Coordonnées GPS précises"
 
       observation/translation:
        concern_opinion: :activerecord.attributes.observation.concern_opinion
@@ -907,6 +923,13 @@ fr:
         deleted_at: Supprimé à  #g
         observation: :activerecord.models.observation  #g
         user: :activerecord.models.user  #g
+        document_types:
+          "Government Documents": "Documents gouvernementaux"
+          "Company Documents": "Documents de l'entreprise"
+          Photos: "Photos"
+          "Testimony from local communities": "Témoignages des communautés locales"
+          Other: "Autre"
+          Maps: "Cartes"
 
       observation_history:
         category: :activerecord.models.category.one
@@ -1054,6 +1077,16 @@ fr:
         status: Statut  #g
         uploaded_by: Telechargé par  #g
         user: :activerecord.models.user  #g
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Producteur"
+          monitor: "Moniteur"
+          admin: "Administrateur"
+          other: "Autre"
+        sources:
+          company: "Entreprise"
+          forest_atlas: "Forest Atlas"
+          other_source: "Autre source"
 
       operator_document_annex:
         annex_document: :activerecord.models.annex_document  #g
@@ -1068,6 +1101,12 @@ fr:
         status: Statut  #g
         uploaded_by: Telechargé par  #g
         user: :activerecord.models.user  #g
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Producteur"
+          monitor: "Moniteur"
+          admin: "Administrateur"
+          other: "Autre"
 
       operator_document_country:
         annex_documents: Annexes  #g
@@ -1176,6 +1215,16 @@ fr:
         status: Statut  #g
         uploaded_by: Telechargé par  #g
         user: :activerecord.models.user  #g
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Producteur"
+          monitor: "Moniteur"
+          admin: "Administrateur"
+          other: "Autre"
+        sources:
+          company: "Entreprise"
+          forest_atlas: "Forest Atlas"
+          other_source: "Autre source"
 
       operator_document_statistic:
         country: :activerecord.models.country  #g
@@ -1220,6 +1269,10 @@ fr:
         required_gov_document_group: :activerecord.models.required_gov_document_group  #g
         valid_period: "Validité (jours)"
         explanation: Explication  #g
+        document_types:
+          file: "Fichier"
+          link: "Lien"
+          stats: "Statistiques"
 
       required_gov_document/translation:
         explanation: :activerecord.attributes.required_gov_document.explanation  #g
@@ -1345,6 +1398,9 @@ fr:
         observations: Observations  #g
         severities: Gravités  #g
         subcategory_type: Type de sous-catégorie  #g
+        subcategory_types:
+          operator: "Producteur"
+          government: "Gouvernement"
 
       uploaded_document:
         author: Auteur  #g
@@ -1382,6 +1438,15 @@ fr:
         permissions: Autorisations  #g
         user: :activerecord.models.user  #g
         user_role: Rôle de l’utilisateur  #g
+        user_roles:
+          user: "Utilisateur"
+          operator: "Producteur"
+          ngo: "ONG"
+          ngo_manager: "Gestionnaire ONG"
+          bo_manager: "Gestionnaire backoffice"
+          admin: "Administrateur"
+          government: "Gouvernement"
+          holding: "Holding"
 
     enums:
       observation_report:
@@ -1391,19 +1456,27 @@ fr:
           external: "Externe"
       observation:
         statuses:
-          Created: "Crée"
+          Created: "Créé"
           Ready for QC1: "Prêt pour le CQ1"
           QC1 in progress: "CQ1 en cours"
           Ready for QC2: "Prêt pour le CQ2"
           QC2 in progress: "CQ2 en cours"
           Approved: "Approuvé"
           Rejected: "Rejeté"
-          Needs revision: "Necesite une revision"
-          Ready for publication: "Prêt pour le revision"
+          "Needs revision": "Nécessite une révision"
+          "Ready for publication": "Prêt pour publication"
           Published (no comments): "Publié (sans commentaire)"
           Published (not modified): "Publié (sans modification)"
           Published (modified): "Publié (modifié)"
       operator_document:
+        statuses:
+          doc_not_provided: "Non fourni"
+          doc_pending: "En attente"
+          doc_invalid: "Invalide"
+          doc_valid: "Valide"
+          doc_expired: "Expiré"
+          doc_not_required: "Non requis"
+          doc_pending_non_applicable: "En attente (non applicable)"
         types:
           name: 'Type de document'
           fmu: 'FMU'
@@ -1753,6 +1826,13 @@ fr:
     : "Huile de palme"
     ? "Trader"
     : "Commerçant"
+    "Logging company": "Entreprise forestière"
+    "Community forest": "Forêt communautaire"
+    Estate: "Plantation"
+    "Industrial agriculture": "Agriculture industrielle"
+    "Mining company": "Entreprise minière"
+    Other: "Autre"
+    Unknown: "Inconnu"
 
   operator_documents:
     qc_form:
@@ -1813,3 +1893,9 @@ fr:
       previous: "&lsaquo; Précédente"
       next: "Suivante &rsaquo;"
       truncate: "&hellip;"
+  organization_types:
+    NGO: "ONG"
+    Academic: "Universitaire"
+    "Research Institute": "Institut de recherche"
+    "Private Company": "Entreprise privée"
+    Other: "Autre"

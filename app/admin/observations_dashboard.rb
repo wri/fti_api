@@ -14,7 +14,7 @@ ActiveAdmin.register ObservationStatistic, as: "Observations Dashboard" do
       [[I18n.t("active_admin.producer_documents_dashboard_page.all_countries"), "null"]] +
         Country.active.order(:name).map { |c| [c.name, c.id] }
     }
-  filter :observation_type, as: :select, collection: ObservationStatistic.observation_types.sort
+  filter :observation_type, as: :select, collection: -> { ObservationStatistic.observation_types.map { |key, value| [I18n.t("observation_types.#{key}"), value] } }
   filter :operator, as: :select, collection: -> { Operator.where(id: Observation.select(:operator_id)).order(:name) }
   filter :fmu_forest_type, as: :select, collection: -> { ForestType.select_collection }
   filter :category, as: :select, collection: -> { Category.by_name_asc }
