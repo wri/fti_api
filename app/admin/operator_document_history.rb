@@ -164,7 +164,7 @@ ActiveAdmin.register OperatorDocumentHistory do
   show title: proc { "#{resource.operator.name} - #{resource.required_operator_document.name}" } do
     columns class: "d-flex" do
       column max_width: "330px" do
-        panel "Operator document history timeline" do
+        panel I18n.t("active_admin.operator_documents_page.history_timeline") do
           table_for OperatorDocumentHistory.where(operator_document_id: resource.operator_document_id).order(operator_document_updated_at: :desc),
             row_class: ->(history) { (history.id == resource.id) ? "highlight" : "" } do
             column :date do |history|

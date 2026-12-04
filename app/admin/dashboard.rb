@@ -34,9 +34,9 @@ ActiveAdmin.register_page "Dashboard" do
       if Rails.env.staging? || Rails.env.development?
         columns do
           column do
-            panel "Email tools" do
-              div { link_to "Check email previews", "/rails/mailers" }
-              div { link_to "Display all sent emails", letter_opener_web_path }
+            panel I18n.t("active_admin.dashboard_page.email_tools") do
+              div { link_to I18n.t("active_admin.dashboard_page.email_previews"), "/rails/mailers" }
+              div { link_to I18n.t("active_admin.dashboard_page.sent_emails"), letter_opener_web_path }
             end
           end
         end
@@ -107,7 +107,7 @@ ActiveAdmin.register_page "Dashboard" do
       column do
         panel t("active_admin.dashboard_page.pending_observations", count: Observation.Created.count) do
           table_for Observation.Created.includes(:operator, country: :translations, subcategory: :translations).order(updated_at: :desc).limit(20).each do
-            column("ID") { |obs| link_to obs.id, admin_observation_path(obs.id) }
+            column(Observation.human_attribute_name(:id)) { |obs| link_to obs.id, admin_observation_path(obs.id) }
             column(t("active_admin.dashboard_page.columns.country")) { |obs| obs.country }
             column(t("active_admin.dashboard_page.columns.subcategory")) { |obs| obs.subcategory }
             column(t("active_admin.dashboard_page.columns.operator")) { |obs| obs.operator }

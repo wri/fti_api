@@ -124,7 +124,7 @@ ActiveAdmin.register ObservationReport do
       if report.deleted?
         item I18n.t("active_admin.shared.restore"), restore_admin_observation_report_path(report), method: :put
         item I18n.t("active_admin.shared.remove_completely"), really_destroy_admin_observation_report_path(report),
-          method: :delete, data: {confirm: "Are you sure you want to remove the report completely? This action is not reversible."}
+          method: :delete, data: {confirm: I18n.t("active_admin.shared.sure_want_to_remove")}
       else
         item I18n.t("active_admin.shared.view"), admin_observation_report_path(report)
         item I18n.t("active_admin.shared.edit"), edit_admin_observation_report_path(report)

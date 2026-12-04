@@ -56,7 +56,7 @@ ActiveAdmin.register RequiredGovDocument do
 
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
-    f.inputs "Required Gov Document Details" do
+    f.inputs I18n.t("active_admin.details", model: f.object.class.model_name.human) do
       editing = !object.new_record?
       f.input :required_gov_document_group, collection: RequiredGovDocumentGroup
         .left_joins(:parent)
@@ -65,8 +65,8 @@ ActiveAdmin.register RequiredGovDocument do
       f.input :position
       f.input :document_type, as: :select, collection: RequiredGovDocument.document_types.keys,
         include_blank: false, input_html: {disabled: editing}
-      f.input :valid_period, label: "Validity (days)"
-      f.inputs "Translated fields" do
+      f.input :valid_period
+      f.inputs I18n.t("active_admin.shared.translated_fields") do
         f.translated_inputs "Translations", switch_locale: false do |t|
           t.input :name
           t.input :explanation

@@ -109,7 +109,7 @@ ActiveAdmin.register GovDocument do
       if resource.required_gov_document.document_type == "stats"
         f.input :value
         f.input :units
-        f.input :link, label: "Source link"
+        f.input :link
       end
       if resource.required_gov_document.document_type == "file"
         f.input :attachment, as: :file, hint: preview_file_tag(f.object.attachment)
