@@ -30,6 +30,10 @@ class RequiredOperatorDocument < ApplicationRecord
 
   normalizes :name, with: -> { it.strip }
 
+  include CountryOrFmuType
+
+  STI_TYPES = %w[RequiredOperatorDocumentCountry RequiredOperatorDocumentFmu].freeze
+
   include Translatable
   translates_with_versions :explanation, paranoia: true, touch: true
   active_admin_translates :explanation
@@ -60,16 +64,6 @@ class RequiredOperatorDocument < ApplicationRecord
 
     joins(join)
   }
-
-  TYPES = {"RequiredOperatorDocumentCountry" => :country, "RequiredOperatorDocumentFmu" => :fmu}.freeze
-
-  def self.type_label(type)
-    TYPES[type] && I18n.t("activerecord.enums.operator_document.types.#{TYPES[type]}")
-  end
-
-  def self.type_options
-    TYPES.keys.map { |type| [type_label(type), type] }
-  end
 
   def name_with_country
     "#{name} - #{country&.name || "Generic"}"

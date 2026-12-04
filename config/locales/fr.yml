@@ -1483,6 +1483,10 @@ fr:
           name: 'Type de document'
           fmu: 'FMU'
           country: 'Pays'
+      required_operator_document:
+        types:
+          country: "Spécifique au pays"
+          fmu: "Spécifique à la FMU"
       category:
         category_type:
           operator: 'Opérateur'

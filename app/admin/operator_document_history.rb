@@ -86,13 +86,7 @@ ActiveAdmin.register OperatorDocumentHistory do
         RequiredOperatorDocument.unscoped.find(od.required_operator_document_id).name
       end
     end
-    column :Type, sortable: false do |od|
-      if od.required_operator_document.present?
-        (od.required_operator_document.type == "RequiredOperatorDocumentFmu") ? "Fmu" : "Operator"
-      else
-        RequiredOperatorDocument.unscoped.find(od.required_operator_document_id).type
-      end
-    end
+    column(:type, sortable: false) { |od| OperatorDocumentHistory.type_label(od.type) }
     column :operator, sortable: false
     column :fmu, sortable: false
     column I18n.t("active_admin.operator_documents_page.legal_category") do |od|
@@ -145,7 +139,7 @@ ActiveAdmin.register OperatorDocumentHistory do
   filter :fmu, label: proc { I18n.t("activerecord.models.fmu.other") },
     as: :select, collection: -> { Fmu.order(:name) }
   filter :status, as: :select, collection: -> { OperatorDocumentHistory.human_enum_options(:status, database_values: true) }
-  filter :type, as: :select
+  filter :type, as: :select, collection: -> { OperatorDocumentHistory.type_options }
   filter :source, as: :select, collection: -> { OperatorDocumentHistory.human_enum_options(:source, database_values: true) }
   filter :operator_document_updated_at
 

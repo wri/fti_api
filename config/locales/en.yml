@@ -1503,6 +1503,10 @@ en:
           name: 'Document Type'
           fmu: 'FMU'
           country: 'Country'
+      required_operator_document:
+        types:
+          country: "Country-specific"
+          fmu: "FMU-specific"
 
     errors:
       messages:

@@ -131,7 +131,7 @@ ActiveAdmin.register_page "Dashboard" do
     panel t("active_admin.dashboard_page.recently_updated_content") do
       table_for PaperTrail::Version.includes(:item).order(id: :desc).limit(20) do # Use PaperTrail::Version if this throws an error
         column(t("active_admin.dashboard_page.columns.item")) { |v| v.item }
-        column(t("active_admin.dashboard_page.columns.type")) { |v| v.item_type.underscore.humanize }
+        column(t("active_admin.dashboard_page.columns.type")) { |v| v.item_type.safe_constantize&.base_class&.model_name&.human || v.item_type.underscore.humanize }
         column(t("active_admin.dashboard_page.columns.modified_at")) { |v| v.created_at.to_fs :long }
         column(t("active_admin.dashboard_page.columns.admin")) { |v|
           begin
