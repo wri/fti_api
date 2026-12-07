@@ -7,10 +7,10 @@
 #  name       :string           not null
 #  wdpa_pid   :string           not null
 #  geojson    :jsonb            not null
-#  geometry   :geometry         geometry, 0
-#  centroid   :geometry         point, 0
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
+#  geometry   :geometry         geometry, 0
+#  centroid   :geometry         point, 0
 #
 FactoryBot.define do
   factory :protected_area do

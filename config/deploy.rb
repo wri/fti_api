@@ -39,8 +39,8 @@ set :disallow_pushing, true # Do not change this
 set :compressor, :gzip
 # end of db tasks config
 
-# Dump as the postgres superuser (peer auth, no credentials) so pg_dump can read every table,
-# including extension tables like us_gaz, without the app role holding a standing read-all grant.
+# Dump as the postgres superuser (peer auth, no credentials) so pg_dump can read every table
+# without the app role holding a standing read-all grant.
 # set -o pipefail makes a pg_dump failure abort instead of the gzip pipe masking it into a truncated dump.
 module Database
   class Remote
