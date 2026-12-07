@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_17_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_100000) do
   create_schema "tiger"
   create_schema "tiger_data"
   create_schema "topology"
@@ -823,10 +823,10 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_17_100000) do
     t.string "name", null: false
     t.string "wdpa_pid", null: false
     t.jsonb "geojson", null: false
-    t.geometry "geometry", limit: {srid: 0, type: "geometry"}
-    t.virtual "centroid", type: :geometry, limit: {srid: 0, type: "st_point"}, as: "st_centroid(geometry)", stored: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.virtual "geometry", type: :geometry, limit: {srid: 0, type: "geometry"}, as: "st_geomfromgeojson((geojson -> 'geometry'::text))", stored: true
+    t.virtual "centroid", type: :geometry, limit: {srid: 0, type: "st_point"}, as: "st_centroid(st_geomfromgeojson((geojson -> 'geometry'::text)))", stored: true
     t.index ["country_id"], name: "index_protected_areas_on_country_id"
     t.index ["geometry"], name: "index_protected_areas_on_geometry", using: :gist
   end
