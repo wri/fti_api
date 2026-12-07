@@ -10,20 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_100000) do
-  create_schema "tiger"
-  create_schema "tiger_data"
-  create_schema "topology"
-
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_110000) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "address_standardizer"
-  enable_extension "address_standardizer_data_us"
-  enable_extension "citext"
-  enable_extension "fuzzystrmatch"
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
-  enable_extension "tiger.postgis_tiger_geocoder"
-  enable_extension "topology.postgis_topology"
 
   create_table "about_page_entries", id: :serial, force: :cascade do |t|
     t.integer "position", null: false
