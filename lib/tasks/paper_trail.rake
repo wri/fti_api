@@ -569,6 +569,34 @@ namespace :paper_trail do
     puts "Updated #{ids_to_update.size} versions."
   end
 
+  desc "Remove name changes from nil to the name a Fmu or Operator already had, logged when translations for new locales were added while names were translated. Deletes update versions left with no other change. Set FOR_REAL=true to apply."
+  task delete_locale_name_versions: :environment do
+    puts "Removing Fmu and Operator name changes that only record a translation added for a new locale..."
+    for_real = ENV["FOR_REAL"] == "true"
+    puts for_real ? "RUNNING FOR REAL" : "DRY RUN (set FOR_REAL=true to apply changes)"
+
+    versions = PaperTrail::Version.where(item_type: %w[Fmu Operator], event: "update").where(<<~SQL)
+      object_changes -> 'name' -> 0 = 'null'::jsonb
+      AND object_changes -> 'name' -> 1 = object -> 'name'
+    SQL
+    name_only = versions.where("(object_changes - 'updated_at' - 'name') = '{}'::jsonb")
+    with_other_changes = versions.where("(object_changes - 'updated_at' - 'name') <> '{}'::jsonb")
+
+    %w[Fmu Operator].each do |item_type|
+      deletable = name_only.where(item_type: item_type)
+      puts "\n#{item_type}: #{deletable.count} of #{PaperTrail::Version.where(item_type: item_type).count} versions to delete across #{deletable.distinct.count(:item_id)} records, " \
+        "#{with_other_changes.where(item_type: item_type).count} to strip the name change from"
+      puts "  To delete by day: #{deletable.group("created_at::date").order("created_at::date").count.map { |day, count| "#{day}: #{count}" }.join(", ")}"
+    end
+
+    next unless for_real
+
+    ActiveRecord::Base.transaction do
+      puts "\nDeleted #{name_only.delete_all} versions."
+      puts "Stripped the name change from #{with_other_changes.update_all("object_changes = object_changes - 'name'")} versions."
+    end
+  end
+
   desc "Rebuild FmuGeometry history from geojson changes stored in Fmu versions, then strip geojson and geometry from Fmu versions. Set FOR_REAL=true to apply, then run VACUUM FULL versions, fmus."
   task extract_fmu_geometry_history: :environment do
     puts "Rebuilding FmuGeometry history from Fmu versions and stripping geojson/geometry from Fmu versions..."
