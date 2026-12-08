@@ -297,8 +297,8 @@ en:
         settings:
           settings: 'Settings'
           countries: 'Countries'
-          fmus: 'Fmus'
-          fmu_allocations: 'Fmu allocations'
+          fmus: 'FMUs'
+          fmu_allocations: 'FMU allocations'
           protected_areas: 'Protected areas'
       government_sector:
         government_sector: 'Government sector'
@@ -379,7 +379,7 @@ en:
       all_countries: 'All Countries'
       all_groups: 'All Groups'
       all_forest_types: 'All Forest Types'
-      fmu_country: 'Fmu/Country'
+      fmu_country: 'FMU/Country'
     observation_reports_dashboard_page:
       name: 'Observation Reports Dashboard'
       reports: 'Reports'
@@ -588,8 +588,8 @@ en:
       fmu:
         one: FMU  #g
         other: FMUs
-      fmu/translation: Fmu/translation  #g
-      fmu_operator: Fmu operator  #g
+      fmu/translation: FMU/translation  #g
+      fmu_operator: FMU operator  #g
       gov_document: Gov document  #g
       gov_file: Gov file  #g
       government: Government  #g
@@ -622,8 +622,8 @@ en:
       operator_document_annex: Operator document annex  #g
       operator_document_country: Operator document country  #g
       operator_document_country_history: Operator document country history  #g
-      operator_document_fmu: Operator document fmu  #g
-      operator_document_fmu_history: Operator document fmu history  #g
+      operator_document_fmu: Operator document FMU  #g
+      operator_document_fmu_history: Operator document FMU history  #g
       operator_document_history: Operator document history  #g
       operator_document_statistic: Operator document statistic  #g
       paper_trail/version: Paper trail/version  #g
@@ -636,7 +636,7 @@ en:
       required_operator_document: Required operator document  #g
       required_operator_document/translation: Required operator document/translation  #g
       required_operator_document_country: Required operator document country  #g
-      required_operator_document_fmu: Required operator document fmu  #g
+      required_operator_document_fmu: Required operator document FMU  #g
       required_operator_document_group:
         one: Required operator document group
         other : Required operator document groups
@@ -719,7 +719,7 @@ en:
         country_links: Country links  #g
         country_vpas: Country vpas  #g
         fa_operators: Fa operators  #g
-        fmus: Fmus  #g
+        fmus: FMUs  #g
         gov_documents: Gov documents  #g
         governments: Governments  #g
         is_active: Is active  #g
@@ -785,14 +785,14 @@ en:
         country: :activerecord.models.country  #g
         deleted_at: Deleted at  #g
         fmu_operator: :activerecord.models.fmu_operator  #g
-        fmu_operators: Fmu operators  #g
+        fmu_operators: FMU operators  #g
         forest_type: Forest type  #g
         geojson: "GeoJSON"
         geometry: Geometry  #g
         name: Name
         observations: Observations  #g
         operator: :activerecord.models.operator  #g
-        operator_document_fmus: Operator document fmus  #g
+        operator_document_fmus: Operator document FMUs  #g
         operators: Operators  #g
 
       fmu_operator:
@@ -953,7 +953,7 @@ en:
         deleted_at: deleted_at  #g
         evidence_type: Evidence type  #g
         fmu: :activerecord.models.fmu  #g
-        fmu_forest_type: Fmu forest type  #g
+        fmu_forest_type: FMU forest type  #g
         hidden: hidden  #g
         is_active: is_active  #g
         location_accuracy: Location accuracy  #g
@@ -995,7 +995,7 @@ en:
         country: :activerecord.models.country  #g
         date: Date  #g
         fmu: :activerecord.models.fmu  #g
-        fmu_forest_type: Fmu forest type  #g
+        fmu_forest_type: FMU forest type  #g
         hidden: Hidden  #g
         is_active: Is active  #g
         observation_type: Observation type  #g
@@ -1044,8 +1044,8 @@ en:
 
       operator:
         address: Address  #g
-        all_fmu_operators: All fmu operators  #g
-        all_fmus: All fmus  #g
+        all_fmu_operators: All FMU operators  #g
+        all_fmus: All FMUs  #g
         all_observations: All observations  #g
         all_operator_documents: All operator documents  #g
         approved: Approved  #g
@@ -1053,7 +1053,7 @@ en:
         country_doc_rank: Country doc rank  #g
         country_operators: Country operators  #g
         details: 'Details'
-        fmu_operators: Fmu operators  #g
+        fmu_operators: FMU operators  #g
         fmus: "FMUs"
         holding: :activerecord.models.holding  #g
         is_active: Is active  #g
@@ -1062,8 +1062,8 @@ en:
         observations: Observations  #g
         operator_document_countries: Operator document countries  #g
         operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document fmu histories  #g
-        operator_document_fmus: Operator document fmus  #g
+        operator_document_fmu_histories: Operator document FMU histories  #g
+        operator_document_fmus: Operator document FMUs  #g
         operator_document_histories: Operator document histories  #g
         operator_documents: Operator documents  #g
         operator_type: Operator type  #g
@@ -1248,7 +1248,7 @@ en:
         country: :activerecord.models.country  #g
         date: Date  #g
         document_type: Document type  #g
-        fmu_forest_type: Fmu forest type  #g
+        fmu_forest_type: FMU forest type  #g
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_and_expired_count: Valid & Expired
         not_provided_count: Not Provided
@@ -1312,8 +1312,8 @@ en:
         forest_types: Forest types  #g
         operator_document_countries: Operator document countries  #g
         operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document fmu histories  #g
-        operator_document_fmus: Operator document fmus  #g
+        operator_document_fmu_histories: Operator document FMU histories  #g
+        operator_document_fmus: Operator document FMUs  #g
         operator_document_histories: Operator document histories  #g
         operator_documents: Operator documents  #g
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
@@ -1330,8 +1330,8 @@ en:
         forest_types: Forest types  #g
         operator_document_countries: Operator document countries  #g
         operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document fmu histories  #g
-        operator_document_fmus: Operator document fmus  #g
+        operator_document_fmu_histories: Operator document FMU histories  #g
+        operator_document_fmus: Operator document FMUs  #g
         operator_document_histories: Operator document histories  #g
         operator_documents: Operator documents  #g
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
@@ -1345,8 +1345,8 @@ en:
         name: Name  #g
         operator_document_countries: Operator document countries  #g
         operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document fmu histories  #g
-        operator_document_fmus: Operator document fmus  #g
+        operator_document_fmu_histories: Operator document FMU histories  #g
+        operator_document_fmus: Operator document FMUs  #g
         operator_document_histories: Operator document histories  #g
         operator_documents: Operator documents  #g
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
@@ -1354,7 +1354,7 @@ en:
 
       required_operator_document_group:
         required_operator_document_countries: Required operator document countries  #g
-        required_operator_document_fmus: Required operator document fmus  #g
+        required_operator_document_fmus: Required operator document FMUs  #g
         required_operator_documents: Required operator documents  #g
 
       required_operator_document_group/translation:
@@ -1894,7 +1894,7 @@ en:
         doc_valid: "Approve document"
     filters:
       country: 'Country'
-      fmu: 'Fmu'
+      fmu: 'FMU'
       doc_not_provided: 'Not Provided Document'
       doc_expired: 'Expired Document '
       doc_valid: 'Valid Document'
