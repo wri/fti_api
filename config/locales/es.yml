@@ -166,6 +166,8 @@ es:
       view_mode: 'Modo de vista:'
       show_diff: 'Diff'
       show_old_new: 'Antiguo/Nuevo'
+      before_history: "Antes del historial registrado"
+      before_history_hint: "Como estaba antes del cambio registrado más antiguo (%{date})"
     shared:
       translated_fields: 'Campos traducidos'
       monitor_details: 'Detalles del monitor'

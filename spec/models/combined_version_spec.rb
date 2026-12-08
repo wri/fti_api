@@ -22,6 +22,28 @@ RSpec.describe CombinedVersion, versioning: true do
 
   def combined_versions = described_class.build_for(fmu.reload)
 
+  describe ".build_for" do
+    it "starts with the create version when there is one" do
+      change_fmu(name: "New name")
+
+      expect(combined_versions.first).not_to be_before_history
+      expect(combined_versions.first.event).to eq("create")
+    end
+
+    it "starts with an entry for the state before the oldest version when history began later" do
+      older = PaperTrail.request(enabled: false) { create(:fmu, name: "Before history") }
+      travel 1.minute
+      older.reload.update!(name: "Recorded")
+
+      first, recorded = described_class.build_for(older.reload)
+
+      expect(first).to be_before_history
+      expect(first.next).to equal(recorded)
+      expect(recorded.previous).to equal(first)
+      expect(first.next.reify(older).name).to eq("Before history")
+    end
+  end
+
   describe "geometry versions" do
     it "groups an fmu edit and a geometry change by the same author into one entry" do
       change_fmu(name: "New name", geojson: moved_geojson)

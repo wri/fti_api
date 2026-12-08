@@ -8,6 +8,20 @@
 class CombinedVersion
   GROUPING_WINDOW_SECONDS = 10
 
+  # Entry 0 when history starts after the record was created, standing in for the create version:
+  # previewing it shows the record before its oldest recorded change. Not a stored version.
+  class BeforeHistory
+    attr_accessor :previous, :next
+
+    def id = nil
+    def event = nil
+    def created_at = nil
+    def whodunnit = nil
+    def changeset = {}
+    def grouped_changeset = {plain: {}, translated: {}}
+    def before_history? = true
+  end
+
   attr_reader :parent_version, :translation_versions, :geometry_version
   attr_accessor :previous, :next # set by build_for to link adjacent combined versions
 
@@ -15,6 +29,7 @@ class CombinedVersion
     all_versions = (record.versions.to_a + translation_versions_for(record) + geometry_versions_for(record)).sort_by(&:created_at)
 
     combined = group(all_versions)
+    combined.unshift(BeforeHistory.new) unless combined.empty? || combined.first.creates_record?
     combined.each_cons(2) do |a, b|
       b.previous = a
       a.next = b
@@ -116,6 +131,12 @@ class CombinedVersion
     parent_version.nil?
   end
 
+  def creates_record?
+    parent_version&.event == "create"
+  end
+
+  def before_history? = false
+
   # Restores the record to the state it was in just BEFORE this combined version
   # (i.e. the state AFTER the previous combined version — matching PaperTrail's
   # reify semantics so the existing prev/next navigation in the UI still works).
@@ -129,7 +150,8 @@ class CombinedVersion
         .where("created_at > ?", created_at)
         .order(:created_at, :id)
         .first
-      next_parent_version&.reify || record.dup
+      # a fresh copy rather than dup: a dup is a new record, so its associations would not load
+      next_parent_version&.reify || record.class.unscoped.find(record.id)
     end
 
     reify_translations!(resource, record)

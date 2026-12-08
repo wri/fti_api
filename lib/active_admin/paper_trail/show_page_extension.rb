@@ -2,7 +2,7 @@ module ActiveAdmin
   module PaperTrail
     module ShowPageExtension
       def main_content
-        return version_error_message if params[:version] && resource.paper_trail.live?
+        return version_error_message if params[:version] && helpers.try(:version_preview_failed?)
 
         super
       end

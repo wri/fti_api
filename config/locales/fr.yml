@@ -161,6 +161,8 @@ fr:
       view_mode: 'Mode d''affichage:'
       show_diff: 'Diff'
       show_old_new: 'Ancien/Nouveau'
+      before_history: "Avant l'historique enregistré"
+      before_history_hint: "Tel qu'il était avant la plus ancienne modification enregistrée (%{date})"
     shared:
       translated_fields: 'Champs traduits'
       monitor_details: 'Détails de l’observateur'
