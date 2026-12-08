@@ -307,7 +307,7 @@ fr:
       dashboard:
         dashboard: 'Tableau de bord'
         start_page: 'Page de démarrage'
-        producer_documents_dashboard: "Tableau de bord des documents de l'exploitant"
+        producer_documents_dashboard: "Tableau de bord des documents des exploitants"
         observation_reports_dashboard: "Tableau de bord des rapports d'observation"
         observations_dashboard: 'Tableau de bord des observations'
       independent_monitoring:
@@ -332,8 +332,8 @@ fr:
         document_categories: 'Catégories de documents'
         required_documents: 'Documents requis'
         producer_documents:
-          producer_documents: "Documents de l'exploitant"
-          producer_documents_history: "Historique des documents de l'exploitant"
+          producer_documents: "Documents des exploitants"
+          producer_documents_history: "Historique des documents des exploitants"
         annexes: 'Annexes'
         settings:
           settings: 'Paramètres'
@@ -346,7 +346,7 @@ fr:
         required_document_group: 'Groupe de documents requis'
         required_documents: 'Documents requis'
         documents: 'Documents'
-        links: 'Links'
+        links: "Liens"
         vpas: 'APV'
       static_content:
         static_content: 'Contenu statique'
@@ -355,11 +355,11 @@ fr:
         donors: 'Bailleurs'
         help_page:
           help_page: "Page d'aide"
-          faqs: 'Faqs'
-          how_tos: 'How tos'
-          tools: 'Outils'
+          faqs: "FAQ"
+          how_tos: "Fonctionnement de l'OTP"
+          tools: "Outils d'appui à la diligence raisonnée"
           tutorials: 'Tutoriels'
-          uploaded_documents: 'Documents téléchargés'
+          uploaded_documents: "Documents téléversés"
         pages: "Pages"
       user_management:
         user_management: 'Gestion des utilisateurs'
