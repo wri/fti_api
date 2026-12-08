@@ -123,13 +123,13 @@ class CombinedVersion
     resource = if parent_version
       parent_version.reify
     else
-      # translation-only change: restore parent from its most recent version before this timestamp
-      parent_v = PaperTrail::Version
+      # translation/geometry-only change: the parent is as its next version found it, or as it is now
+      next_parent_version = PaperTrail::Version
         .where(item_type: record.class.base_class.name, item_id: record.id)
-        .where("created_at < ?", created_at)
-        .order(created_at: :desc)
+        .where("created_at > ?", created_at)
+        .order(:created_at, :id)
         .first
-      parent_v ? parent_v.reify : record.dup
+      next_parent_version&.reify || record.dup
     end
 
     reify_translations!(resource, record)
@@ -158,7 +158,7 @@ class CombinedVersion
     return unless live
 
     version = geometry_version || live.versions.where("created_at > ?", created_at).reorder(:created_at, :id).first
-    resource.association(:fmu_geometry).target = version ? version.reify(dup: true) : live
+    resource.association(:fmu_geometry).target = version ? version.reify(dup: true)&.compute_generated_columns : live
   end
 
   def reify_translations!(resource, record)

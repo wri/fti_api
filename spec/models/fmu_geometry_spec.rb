@@ -108,4 +108,21 @@ RSpec.describe FmuGeometry, type: :model, versioning: true do
   it "does not create a geometry for an fmu without geojson" do
     expect(create(:fmu, geojson: nil).reload.fmu_geometry).to be_nil
   end
+
+  ["", "  ", "[]", [], {}, false].each do |blank|
+    it "treats #{blank.inspect} geojson as no shape" do
+      fmu.update!(geojson: blank)
+
+      expect(fmu_geometry.geojson).to be_nil
+      expect(create(:fmu, geojson: blank).reload.fmu_geometry).to be_nil
+    end
+  end
+
+  it "computes the generated columns of a geometry that was never saved" do
+    unsaved = FmuGeometry.new(geojson: moved_geojson).compute_generated_columns
+
+    expect(unsaved.geometry.coordinates).to eq(moved_geojson.dig("geometry", "coordinates"))
+    expect([unsaved.centroid.x, unsaved.centroid.y]).to eq([10.5, 0.5])
+    expect(unsaved.bbox).to eq([10.0, 0.0, 11.0, 1.0])
+  end
 end

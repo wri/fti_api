@@ -25,11 +25,13 @@ class FmuGeometry < ApplicationRecord
 
   belongs_to :fmu, -> { with_deleted }, inverse_of: :fmu_geometry, touch: true
 
+  # blank values ("", [], {}, false) mean no shape
   def self.parse_geojson(value)
     value = JSON.parse(value) if value.is_a?(String)
-    value.is_a?(Hash) ? value.deep_stringify_keys : value
+    value = value.deep_stringify_keys if value.is_a?(Hash)
+    value.presence
   rescue JSON::ParserError
-    value
+    value.presence
   end
 
   def self.normalize_geojson(value)
@@ -46,6 +48,20 @@ class FmuGeometry < ApplicationRecord
     normalized = self.class.normalize_geojson(value)
     assign_source_properties(value, shape_changed: normalized != geojson)
     super(normalized)
+  end
+
+  # for records never saved, like reified versions; mirrors the generated column expressions
+  def compute_generated_columns
+    return self if geojson.nil?
+
+    computed = self.class.unscoped
+      .from(self.class.sanitize_sql_array(["(SELECT ?::jsonb AS geojson) AS fmu_geometries", geojson.to_json]))
+      .select("ST_GeomFromGeoJSON(geojson -> 'geometry') AS geometry", "ST_Centroid(ST_GeomFromGeoJSON(geojson -> 'geometry')) AS centroid")
+      .take
+    self.geometry = computed.geometry
+    self.centroid = computed.centroid
+    clear_attribute_changes(%w[geometry centroid])
+    self
   end
 
   def bbox

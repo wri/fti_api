@@ -87,6 +87,7 @@ class Fmu < ApplicationRecord
   end
 
   def geojson=(value)
+    value = FmuGeometry.parse_geojson(value)
     return if value.nil? && fmu_geometry.nil?
 
     (fmu_geometry || build_fmu_geometry).geojson = value
