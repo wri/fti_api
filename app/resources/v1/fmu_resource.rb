@@ -42,11 +42,19 @@ module V1
       )
     }
 
-    def self.apply_includes(records, directives)
+    # JR's cached lookups pass no fields, so the requested ones come from the context; lookups with no context only need ids
+    def self.apply_includes(records, options = {})
       result = super
-      return result unless result.respond_to?(:includes)
+      return result unless result.respond_to?(:includes) && geojson_requested?(options[:context])
 
       result.includes(:fmu_geometry)
+    end
+
+    def self.geojson_requested?(context)
+      return false if context.nil?
+
+      fields = context[:fields]&.[](:fmus)
+      fields.nil? || fields.to_s.split(",").map(&:strip).include?("geojson")
     end
   end
 end

@@ -21,6 +21,7 @@ class APIController < ActionController::API
      action: params[:action],
      controller: params[:controller],
      filters: params[:filter],
+     fields: params[:fields],
      locale: params[:locale] || I18n.default_locale}
   end
 
