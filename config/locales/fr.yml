@@ -39,7 +39,7 @@ fr:
     title_translated_from: "Titre traduit depuis"
     short_description_translated_from: "Description courte traduite depuis"
     concern_opinion_translated_from: "Avis de préoccupation traduit depuis"
-    litigation_status_translated_from: "Statut du litige traduit depuis"
+    litigation_status_translated_from: "Évolution du contentieux traduite depuis"
     evidence_on_report_translated_from: "Preuve dans le rapport traduite depuis"
     evidence_on_report: "Preuve dans le rapport"
     concern_opinion: "Avis de préoccupation"
@@ -342,7 +342,7 @@ fr:
           countries: 'Pays'
           fmus: "UGF"
           fmu_allocations: "Attribution des UGF"
-          protected_areas: 'Zones protégées'
+          protected_areas: "Aires protégées"
       government_sector:
         government_sector: "Administration"
         required_document_group: 'Groupe de documents requis'
@@ -489,7 +489,7 @@ fr:
       error_approving: "Erreur lors de l'approbation du document"
       approved: 'Document approuvé'
       rejected: 'Document rejeté'
-      legal_category: 'Catégorie juridique'
+      legal_category: "Catégorie légale"
       required: 'Document requis'
       attachment: 'Attachement'
       pending: 'En attente'
@@ -788,7 +788,7 @@ fr:
         certification_tlv: "Timber Legality Verification (TLV)"
 
       fmu_operator:
-        current: 'Courant'
+        current: "Actuel"
         start_date: 'Date de début'
         end_date: 'Date de fin'
         operator: :activerecord.models.operator
@@ -799,7 +799,7 @@ fr:
         start_date: 'Date de début'
         expire_date: "Date d'expiration"
         deleted_at: Supprimé le  #g
-        current: 'Courant'
+        current: "Actuel"
         uploaded_by: 'Téléchargé par'
         link: "Lien"
         value: 'Valeur'
@@ -905,7 +905,7 @@ fr:
         user: :activerecord.models.user  #g
         validation_status: Statut #g
         concern_opinion: Avis de préoccupation  #g
-        litigation_status: Statut du litige  #g
+        litigation_status: "Évolution du contentieux"
         validation_statuses: :activerecord.enums.observation.statuses
         evidence_types:
           "No evidence": "Aucune preuve"
@@ -1004,7 +1004,7 @@ fr:
 
       observer:
         address: Adresse  #g
-        countries: Des pays  #g
+        countries: "Pays"
         data_email: E-mail de données  #g
         data_name: Nom des données  #g
         data_phone: Téléphone de données  #g
@@ -1345,7 +1345,7 @@ fr:
       score_operator_document:
         all: Tous  #g
         country: Pays  #g
-        current: Courant  #g
+        current: "Actuel"
         date: Date  #g
         fmu: "UGF"
         operator: :activerecord.models.operator  #g
@@ -1354,7 +1354,7 @@ fr:
         total: Le total  #g
 
       score_operator_observation:
-        current: Courant  #g
+        current: "Actuel"
         date: Date  #g
         obs_per_visit: Obs par visite  #g
         operator: :activerecord.models.operator  #g
@@ -1368,7 +1368,7 @@ fr:
 
       species:
         cites_status: Statut Cites  #g
-        countries: Des pays  #g
+        countries: "Pays"
         iucn_status: Statut UICN  #g
         observations: Observations  #g
         scientific_name: Nom scientifique  #g
@@ -1407,7 +1407,7 @@ fr:
       uploaded_document:
         author: Auteur  #g
         caption: Légende  #g
-        file: Dossier  #g
+        file: "Fichier"
 
       user:
         country: :activerecord.models.country  #g
@@ -1750,7 +1750,7 @@ fr:
     operator: 'Exploitant'
     add_other_domain: 'Ajouter un nouveau domaine'
     no_entries: 'Aucune entrée'
-    select_file: 'Choisir le dossier'
+    select_file: "Sélectionner le fichier"
     title: 'Titre'
     continue: 'Continuez'
     finish: 'Finir'
@@ -1854,7 +1854,7 @@ fr:
       doc_expired: 'Document expiré'
       doc_valid: 'Document valide'
       doc_not_required: 'Document non requis'
-      producer: 'Producteur'
+      producer: "Exploitant"
 
   forest_types:
     fmu: 'UGF'
@@ -1873,9 +1873,9 @@ fr:
     unknown: 'Inconnu'
     low: 'Faible'
     medium: 'Moyenne'
-    high: 'Haute'
-    company: 'Operateur'
-    forest_atlas: 'Forest Atlas'
+    high: "Forte"
+    company: "Entreprise"
+    forest_atlas: "Atlas forestier"
     other: 'Autres'
 
   wicked:
