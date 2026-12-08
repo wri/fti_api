@@ -71,7 +71,7 @@ fr:
     subcategory_category_id: "Catégorie"
     category_id: "Catégorie"
     country_id: "Pays"
-    fmu_id: "UFA"
+    fmu_id: "UGF"
     operator_id: "Exploitant"
     severity_id: "Sévérité"
     subcategory_id: "Sous-catégorie"
@@ -154,7 +154,7 @@ fr:
       filters: "Filtres"
       search_status: "Statut de la recherche"
       certification: "Certification"
-      fmus: "UFA"
+      fmus: "UGF"
       observations: "Observations"
       sawmills: "Scieries"
       valid_documents: "Documents valides"
@@ -285,7 +285,7 @@ fr:
       severity_details: 'Détails de la sévérité'
       government_details: "Détails de l'administration"
       country_details: 'Détails du pays'
-      fmu_details: "Détails de l'UFA"
+      fmu_details: "Détails de l'UGF"
       government_document_details: "Détails des documents de l'administration"
       edit_document: 'Modifier le document'
       document_approved: 'Document approuvé'
@@ -340,8 +340,8 @@ fr:
         settings:
           settings: 'Paramètres'
           countries: 'Pays'
-          fmus: 'UFA'
-          fmu_allocations: 'Attribution des UFA'
+          fmus: "UGF"
+          fmu_allocations: "Attribution des UGF"
           protected_areas: 'Zones protégées'
       government_sector:
         government_sector: "Administration"
@@ -375,7 +375,7 @@ fr:
       logout: 'Se déconnecter'
     dashboard_page:
       columns:
-        operator: 'Opérateur'
+        operator: 'Exploitant'
         name: 'Nom'
         country: 'Pays'
         countries: 'Pays'
@@ -422,7 +422,7 @@ fr:
       all_countries: 'Tous les pays'
       all_groups: 'Tous les groupes'
       all_forest_types: 'Tous types de forêts'
-      fmu_country: 'Fmu/Pays'
+      fmu_country: "UGF/Pays"
     observation_reports_dashboard_page:
       name: "Tableau de bord du rapport d'observation"
       reports: 'Rapports'
@@ -453,11 +453,11 @@ fr:
       docs_perc: '% Docs'
       obs_visit: 'Obs/Visite'
       with_fa_uuid: 'Avec FA UUID'
-      fmus_id_null: 'Sans UFA actives'
+      fmus_id_null: "Sans UGF actives"
       valid_documents: 'Documents valides'
       pending_documents: 'Documents en attente'
       invalid_documents: 'Documents invalides'
-      operator_details: "Détails de l'opérateur"
+      operator_details: "Détails de l'exploitant"
       fa_id: "UUID de l'Atlas forestier"
       score_history_table: "Tableau d'historique des scores"
       remove_logo: 'Supprimer le logo'
@@ -467,12 +467,12 @@ fr:
       certification: Certification
       download_shapefile: 'Télécharger shapefile'
       download_filtered_shapefiles: 'Télécharger les shapefiles filtrés'
-      confirm_delete: "Êtes-vous sûr de vouloir supprimer cette UFA?"
-      forest_type_warning: "Changer le type de forêt mettra à jour la liste des documents de cette UFA. Les documents qui ne sont pas requis pour le nouveau type de forêt seront supprimés, et tout nouveau document requis devra être fourni."
+      confirm_delete: "Êtes-vous sûr de vouloir supprimer cette UGF?"
+      forest_type_warning: "Changer le type de forêt mettra à jour la liste des documents de cette UGF. Les documents qui ne sont pas requis pour le nouveau type de forêt seront supprimés, et tout nouveau document requis devra être fourni."
     required_operator_document_page:
       exists: 'Existe'
       publication_authorization: 'Autorisation de publication'
-      details: "Détails du document de l'opérateur requis"
+      details: "Détails du document de l'exploitant requis"
       validity: 'Validité (jours)'
     operator_documents_page:
       confirm_private: 'Êtes-vous sûr de vouloir rendre les documents sélectionnés PRIVÉS?'
@@ -493,9 +493,9 @@ fr:
       required: 'Document requis'
       attachment: 'Attachement'
       pending: 'En attente'
-      details: "Détails du document de l'opérateur"
+      details: "Détails du document de l'exploitant"
       annexes: 'Annexes'
-      operator_document_id: "ID de document de l'opérateur"
+      operator_document_id: "ID de document de l'exploitant"
       with_deleted: 'Avec supprimé'
       reason_label: "Le document a été mis comme non applicable avec l'explication suivante"
       non_applicable: "Non applicable"
@@ -506,9 +506,9 @@ fr:
       not_approved: "L'annexe n'a pas pu être approuvée"
       rejected: 'Annexe rejetée'
       not_rejected: "L'annexe n'a pas pu être rejetée"
-      operator_document: "Document de l'opérateur"
+      operator_document: "Document de l'exploitant"
       orphaned: 'Orphelin'
-      details: "Détails de l'annexe du document de l'opérateur"
+      details: "Détails de l'annexe du document de l'exploitant"
       comment: ‘Raison du rejet’
       history_annexes: "Historique des annexes"
       history_version: "Version de l'historique"
@@ -635,11 +635,11 @@ fr:
         one: 'FAQ'
         other: 'FAQs'
       fmu:
-        one: "UFA"
-        other: "UFA"
+        one: "UGF"
+        other: "UGF"
       fmu_operator:
-        one: "Opérateur d'UFA"
-        other: "Opérateurs d'UFA"
+        one: "Exploitant d'UGF"
+        other: "Exploitants d'UGF"
       gov_document:
         one: "Document de l'administration"
         other: "Documents de l'administration"
@@ -657,36 +657,36 @@ fr:
         other: 'Observations'
       observation_document: Document d'observation  #g
       observation_history: Historique des observations  #g
-      observation_operator: Opérateur d'observation  #g
+      observation_operator: Exploitant d'observation  #g
       observation_report: Rapport d'observation  #g
       observation_report_observer: Observateur du rapport d'observation  #g
       observation_report_statistic: Statistique du rapport d'observation  #g
       observation_statistic: Statistique d'observation  #g
       observer: Observateur  #g
       observer_observation: Observation de l'observateur  #g
-      operator: Opérateur  #g
-      operator_document: Fiche opérateur  #g
-      operator_document_annex: Annexe du document opérateur  #g
-      operator_document_country: Document de l'opérateur - pays  #g
-      operator_document_country_history: Historique du document de l'opérateur - pays #g
-      operator_document_fmu: Document opérateur fmu  #g
-      operator_document_fmu_history: Document opérateur historique fmu  #g
-      operator_document_history: Historique des documents de l'opérateur  #g
-      operator_document_statistic: Statistique des documents de l'opérateur  #g
+      operator: Exploitant  #g
+      operator_document: Fiche exploitant  #g
+      operator_document_annex: Annexe du document exploitant  #g
+      operator_document_country: Document de l'exploitant - pays  #g
+      operator_document_country_history: Historique du document de l'exploitant - pays #g
+      operator_document_fmu: "Document d'exploitant (UGF)"
+      operator_document_fmu_history: "Historique de document d'exploitant (UGF)"
+      operator_document_history: Historique des documents de l'exploitant  #g
+      operator_document_statistic: Statistique des documents de l'exploitant  #g
       partner: Partenaire  #g
       protected_area: Aire Protégée
       required_gov_document: "Document de l'administration requis"
       required_gov_document_group: "Groupe de documents de l'administration requis"
-      required_operator_document: Document de l'opérateur requis  #g
-      required_operator_document_country: Pays du document de l'opérateur requis  #g
-      required_operator_document_fmu: Document d'opérateur requis fmu  #g
+      required_operator_document: Document de l'exploitant requis  #g
+      required_operator_document_country: Pays du document de l'exploitant requis  #g
+      required_operator_document_fmu: "Document d'exploitant requis (UGF)"
       required_operator_document_group:
-        one: Groupe de documents de l'opérateur requis  #g
-        other: Groupes de documents opérateur requis  #g
+        one: Groupe de documents de l'exploitant requis  #g
+        other: Groupes de documents exploitant requis  #g
       responsible_admin: 'Administrateur responsable'
       sawmill: Scierie  #g
-      score_operator_document: Noter le document de l'opérateur  #g
-      score_operator_observation: Noter l'observation de l'opérateur  #g
+      score_operator_document: Noter le document de l'exploitant  #g
+      score_operator_observation: Noter l'observation de l'exploitant  #g
       severity: "Sévérité"
       species: Espèces  #g
       species_country: Pays de l'espèce  #g
@@ -777,7 +777,7 @@ fr:
         geojson: "GeoJSON"
         forest_type: 'Type de forêt'
         geometry: 'Géométrie'
-        operator: 'Opérateur'
+        operator: 'Exploitant'
         certification_fsc: "Forest Stewardship Council (FSC)"
         certification_fsc_cw: "Forest Stewardship Council - Controlled Wood (FSC-CW)"
         certification_ls: "LegalSource (LS)"
@@ -839,7 +839,7 @@ fr:
         observer: :activerecord.models.observer  #g
 
       holding:
-        operators: Les opérateurs  #g
+        operators: Les exploitants  #g
 
       law:
         written_infraction: "L'illégalité telle qu'écrite par la loi"
@@ -889,7 +889,7 @@ fr:
         modified_user: :activerecord.models.modified_user  #g
         monitor_comment: Surveiller le commentaire  #g
         observation_documents: Documents d'observation  #g
-        observation_operators: Opérateurs d'observation  #g
+        observation_operators: Exploitants d'observation  #g
         observation_report: :activerecord.models.observation_report  #g
         observation_type: Type d'observation  #g
         observer_observations: Observations des observateurs  #g
@@ -897,7 +897,7 @@ fr:
         operator: :activerecord.models.operator  #g
         publication_date: Date de publication  #g
         pv: "PV"
-        relevant_operators: Opérateurs concernés  #g
+        relevant_operators: Exploitants concernés  #g
         severity: :activerecord.models.severity  #g
         species: Espèces  #g
         species_observations: Observations d'espèces  #g
@@ -981,7 +981,7 @@ fr:
         country: :activerecord.models.country  #g
         date: Date  #g
         fmu: :activerecord.models.fmu  #g
-        fmu_forest_type: Type de forêt Fmu  #g
+        fmu_forest_type: "Type de forêt de l'UGF"
         hidden: Caché  #g
         is_active: Actif ? #g
         observation_type: Type d'observation  #g
@@ -1029,33 +1029,33 @@ fr:
 
       operator:
         address: Adresse  #g
-        all_fmu_operators: Tous les opérateurs fmu  #g
-        all_fmus: Toutes les fmus  #g
+        all_fmu_operators: "Tous les exploitants d'UGF"
+        all_fmus: "Toutes les UGF"
         all_observations: Toutes les observations  #g
-        all_operator_documents: Tous les documents de l'opérateur  #g
+        all_operator_documents: Tous les documents de l'exploitant  #g
         approved: Approuvé  #g
         country: :activerecord.models.country  #g
         country_doc_rank: Classement des documents du pays  #g
-        country_operators: Opérateurs nationaux  #g
+        country_operators: Exploitants nationaux  #g
         details: 'Détails'
-        fmu_operators: Opérateurs Fmu  #g
-        fmus: "UFA"
+        fmu_operators: "Exploitants d'UGF"
+        fmus: "UGF"
         holding: :activerecord.models.holding  #g
         is_active: Actif ? #g
         logo: Logo  #g
         observations: Observations  #g
-        operator_document_countries: Pays du document opérateur  #g
-        operator_document_country_histories: Historiques des pays des documents de l'opérateur  #g
-        operator_document_fmu_histories: Historiques des fmu des documents de l'opérateur  #g
-        operator_document_fmus: Document opérateur fmus  #g
-        operator_document_histories: Historiques des documents de l'opérateur  #g
-        operator_documents: Documents de l'opérateur  #g
-        operator_type: Type d'opérateur  #g
+        operator_document_countries: Pays du document exploitant  #g
+        operator_document_country_histories: Historiques des pays des documents de l'exploitant  #g
+        operator_document_fmu_histories: "Historiques des documents d'exploitant (UGF)"
+        operator_document_fmus: "Documents d'exploitant (UGF)"
+        operator_document_histories: Historiques des documents de l'exploitant  #g
+        operator_documents: Documents de l'exploitant  #g
+        operator_type: Type d'exploitant  #g
         sawmills: Scieries  #g
         score_operator_document: :activerecord.models.score_operator_document  #g
-        score_operator_documents: Noter les documents de l'opérateur  #g
+        score_operator_documents: Noter les documents de l'exploitant  #g
         score_operator_observation: :activerecord.models.score_operator_observation  #g
-        score_operator_observations: Noter les observations de l'opérateur  #g
+        score_operator_observations: Noter les observations de l'exploitant  #g
         translations: Traductions  #g
         users: Utilisateurs  #g
         website: Site Internet  #g
@@ -1068,7 +1068,7 @@ fr:
         fmu: :activerecord.models.fmu  #g
         notifications: Avis  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Annexes aux documents de l'opérateur  #g
+        operator_document_annexes: Annexes aux documents de l'exploitant  #g
         public: Public  #g
         reason: Raison  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1118,7 +1118,7 @@ fr:
         fmu: :activerecord.models.fmu  #g
         notifications: Avis  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Annexes aux documents de l'opérateur  #g
+        operator_document_annexes: Annexes aux documents de l'exploitant  #g
         public: Public  #g
         reason: Raison  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1139,9 +1139,9 @@ fr:
         fmu: :activerecord.models.fmu  #g
         operator: :activerecord.models.operator  #g
         operator_document: :activerecord.models.operator_document  #g
-        operator_document_annexes: Annexes aux documents de l'opérateur  #g
-        operator_document_created_at: Document opérateur créé le  #g
-        operator_document_updated_at: Document opérateur mis à jour le  #g
+        operator_document_annexes: Annexes aux documents de l'exploitant  #g
+        operator_document_created_at: Document exploitant créé le  #g
+        operator_document_updated_at: Document exploitant mis à jour le  #g
         public: Public  #g
         reason: Raison  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1161,7 +1161,7 @@ fr:
         fmu: :activerecord.models.fmu  #g
         notifications: Avis  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Annexes aux documents de l'opérateur  #g
+        operator_document_annexes: Annexes aux documents de l'exploitant  #g
         public: Public  #g
         reason: Raison  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1182,9 +1182,9 @@ fr:
         fmu: :activerecord.models.fmu  #g
         operator: :activerecord.models.operator  #g
         operator_document: :activerecord.models.operator_document  #g
-        operator_document_annexes: Annexes aux documents de l'opérateur  #g
-        operator_document_created_at: Document opérateur créé le  #g
-        operator_document_updated_at: Document opérateur mis à jour le  #g
+        operator_document_annexes: Annexes aux documents de l'exploitant  #g
+        operator_document_created_at: Document exploitant créé le  #g
+        operator_document_updated_at: Document exploitant mis à jour le  #g
         public: Public  #g
         reason: Raison  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1204,9 +1204,9 @@ fr:
         fmu: :activerecord.models.fmu  #g
         operator: :activerecord.models.operator  #g
         operator_document: :activerecord.models.operator_document  #g
-        operator_document_annexes: Annexes aux documents de l'opérateur  #g
-        operator_document_created_at: Document opérateur créé le  #g
-        operator_document_updated_at: Document opérateur mis à jour le  #g
+        operator_document_annexes: Annexes aux documents de l'exploitant  #g
+        operator_document_created_at: Document exploitant créé le  #g
+        operator_document_updated_at: Document exploitant mis à jour le  #g
         public: Public  #g
         reason: Raison  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1232,7 +1232,7 @@ fr:
         country: :activerecord.models.country  #g
         date: Date  #g
         document_type: Type de document  #g
-        fmu_forest_type: Type de forêt Fmu  #g
+        fmu_forest_type: "Type de forêt de l'UGF"
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_and_expired_count: 'Valide & Expiré'
         not_provided_count: 'Non fourni'
@@ -1289,12 +1289,12 @@ fr:
         country: :activerecord.models.country  #g
         deleted_at: Supprimé le  #g
         forest_types: Types de forêts  #g
-        operator_document_countries: Pays du document opérateur  #g
-        operator_document_country_histories: Historiques des pays des documents de l'opérateur  #g
-        operator_document_fmu_histories: Historiques des fmu des documents de l'opérateur  #g
-        operator_document_fmus: Document opérateur fmus  #g
-        operator_document_histories: Historiques des documents de l'opérateur  #g
-        operator_documents: Documents de l'opérateur  #g
+        operator_document_countries: Pays du document exploitant  #g
+        operator_document_country_histories: Historiques des pays des documents de l'exploitant  #g
+        operator_document_fmu_histories: "Historiques des documents d'exploitant (UGF)"
+        operator_document_fmus: "Documents d'exploitant (UGF)"
+        operator_document_histories: Historiques des documents de l'exploitant  #g
+        operator_documents: Documents de l'exploitant  #g
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_period: Période de validité  #g
         explanation: Explication  #g
@@ -1307,12 +1307,12 @@ fr:
         country: :activerecord.models.country  #g
         deleted_at: Supprimé le  #g
         forest_types: Types de forêts  #g
-        operator_document_countries: Pays du document opérateur  #g
-        operator_document_country_histories: Historiques des pays des documents de l'opérateur  #g
-        operator_document_fmu_histories: Historiques des fmu des documents de l'opérateur  #g
-        operator_document_fmus: Document opérateur fmus  #g
-        operator_document_histories: Historiques des documents de l'opérateur  #g
-        operator_documents: Documents de l'opérateur  #g
+        operator_document_countries: Pays du document exploitant  #g
+        operator_document_country_histories: Historiques des pays des documents de l'exploitant  #g
+        operator_document_fmu_histories: "Historiques des documents d'exploitant (UGF)"
+        operator_document_fmus: "Documents d'exploitant (UGF)"
+        operator_document_histories: Historiques des documents de l'exploitant  #g
+        operator_documents: Documents de l'exploitant  #g
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_period: Période de validité  #g
 
@@ -1321,19 +1321,19 @@ fr:
         country: :activerecord.models.country  #g
         deleted_at: Supprimé le  #g
         forest_types: Types de forêts  #g
-        operator_document_countries: Pays du document opérateur  #g
-        operator_document_country_histories: Historiques des pays des documents de l'opérateur  #g
-        operator_document_fmu_histories: Historiques des fmu des documents de l'opérateur  #g
-        operator_document_fmus: Document opérateur fmus  #g
-        operator_document_histories: Historiques des documents de l'opérateur  #g
-        operator_documents: Documents de l'opérateur  #g
+        operator_document_countries: Pays du document exploitant  #g
+        operator_document_country_histories: Historiques des pays des documents de l'exploitant  #g
+        operator_document_fmu_histories: "Historiques des documents d'exploitant (UGF)"
+        operator_document_fmus: "Documents d'exploitant (UGF)"
+        operator_document_histories: Historiques des documents de l'exploitant  #g
+        operator_documents: Documents de l'exploitant  #g
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_period: Période de validité  #g
 
       required_operator_document_group:
-        required_operator_document_countries: Pays requis pour le document de l'opérateur  #g
-        required_operator_document_fmus: Document d'opérateur requis fmus  #g
-        required_operator_documents: Documents de l'opérateur requis  #g
+        required_operator_document_countries: Pays requis pour le document de l'exploitant  #g
+        required_operator_document_fmus: "Documents d'exploitant requis (UGF)"
+        required_operator_documents: Documents de l'exploitant requis  #g
 
       sawmill:
         geojson: Géojson  #g
@@ -1347,7 +1347,7 @@ fr:
         country: Pays  #g
         current: Courant  #g
         date: Date  #g
-        fmu: "UFA"
+        fmu: "UGF"
         operator: :activerecord.models.operator  #g
         summary_private: Résumé privé  #g
         summary_public: Résumé public  #g
@@ -1428,7 +1428,7 @@ fr:
         observations: Observations  #g
         observer: :activerecord.models.observer  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Annexes aux documents de l'opérateur  #g
+        operator_document_annexes: Annexes aux documents de l'exploitant  #g
         permissions_accepted: Autorisations acceptées  #g
         permissions_request: Demande d'autorisations  #g
         remember_created_at: Rappelez-vous créé le  #g
@@ -1453,8 +1453,8 @@ fr:
     enums:
       observation_report:
         mission_types:
-          mandated: "Mandaté"
-          semi_mandated: "Semi-mandat"
+          mandated: "Mandatée"
+          semi_mandated: "Semi mandatée"
           external: "Externe"
       observation:
         statuses:
@@ -1481,15 +1481,15 @@ fr:
           doc_pending_non_applicable: "En attente (non applicable)"
         types:
           name: 'Type de document'
-          fmu: "UFA"
+          fmu: "UGF"
           country: 'Pays'
       required_operator_document:
         types:
           country: "Spécifique à un pays"
-          fmu: "Spécifique à une UFA"
+          fmu: "Spécifique à une UGF"
       category:
         category_type:
-          operator: 'Opérateur'
+          operator: 'Exploitant'
           government: "Administration"
     errors:
       messages:
@@ -1747,7 +1747,7 @@ fr:
     admin: 'Admin'
     ngo: 'ONG'
     user: 'Utilisateur'
-    operator: 'Opérateur'
+    operator: 'Exploitant'
     add_other_domain: 'Ajouter un nouveau domaine'
     no_entries: 'Aucune entrée'
     select_file: 'Choisir le dossier'
@@ -1776,7 +1776,7 @@ fr:
     species: 'Species'
 
   operators:
-    operators: 'Opérateurs'
+    operators: 'Exploitants'
 
   observers:
     observers: "Observateurs"
@@ -1791,7 +1791,7 @@ fr:
     governments: "Administrations"
 
   annex_operators:
-    annex_operators: 'Annexe (opérateurs)'
+    annex_operators: 'Annexe (exploitants)'
 
   annex_governance:
     annex_governance: 'Annexe (gouvernance)'
@@ -1811,7 +1811,7 @@ fr:
     ? "Mandated"
     : "Mandaté"
     ? "SemiMandated"
-    : "Semi-mandat"
+    : "Semi mandaté"
     ? "External"
     : "Externe"
     ? "Government"
@@ -1849,7 +1849,7 @@ fr:
         doc_valid: "Approuver le document"
     filters:
       country: 'Pays'
-      fmu: 'FMU'
+      fmu: "UGF"
       doc_not_provided: 'Document non fourni'
       doc_expired: 'Document expiré'
       doc_valid: 'Document valide'
