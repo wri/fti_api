@@ -50,5 +50,33 @@ module V1
         expect(status).to eq(404)
       end
     end
+
+    describe "Loading geometries" do
+      before do
+        2.times do
+          operator = create(:operator)
+          2.times { create(:fmu_operator, operator: operator, fmu: create(:fmu_geojson)) }
+        end
+      end
+
+      def geometry_queries(path)
+        queries = []
+        callback = ->(*, payload) { queries << payload[:sql] if payload[:sql].include?('FROM "fmu_geometries"') }
+        ActiveSupport::Notifications.subscribed(callback, "sql.active_record") { get path }
+        expect(status).to eq(200)
+        queries.size
+      end
+
+      it "loads all geometries in one query when geojson is serialized" do
+        expect(geometry_queries("/fmus")).to eq(1)
+        expect(geometry_queries("/fmus?fields[fmus]=name,geojson")).to eq(1)
+        expect(geometry_queries("/operators?include=fmus")).to eq(1)
+      end
+
+      it "does not load geometries when geojson is not requested" do
+        expect(geometry_queries("/fmus?fields[fmus]=name")).to eq(0)
+        expect(geometry_queries("/operators?include=fmus&fields[fmus]=name")).to eq(0)
+      end
+    end
   end
 end

@@ -585,6 +585,7 @@ namespace :paper_trail do
 
     connection = ActiveRecord::Base.connection
     geometry_ids = FmuGeometry.pluck(:fmu_id, :id).to_h
+    rebuilt_geometry_ids = Set.new
     stats = Hash.new(0)
 
     ActiveRecord::Base.transaction do
@@ -609,7 +610,8 @@ namespace :paper_trail do
           next
         end
 
-        created = old_geojson.nil?
+        # a geojson removed and added again is an update of the same row
+        created = rebuilt_geometry_ids.add?(geometry_id) && old_geojson.nil?
         PaperTrail::Version.create!(
           item_type: "FmuGeometry",
           item_id: geometry_id,

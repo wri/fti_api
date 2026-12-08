@@ -32,6 +32,19 @@ RSpec.describe CombinedVersion, versioning: true do
       expect(latest.changeset.keys).to include("name", "geojson")
     end
 
+    it "does not join a change to an entry past another author's entry" do
+      travel 1.minute
+      PaperTrail.request(whodunnit: "1") { fmu.reload.update!(name: "First name") }
+      travel 3.seconds
+      PaperTrail.request(whodunnit: "2") { fmu.reload.update!(name: "Second name") }
+      travel 2.seconds
+      PaperTrail.request(whodunnit: "1") { fmu.reload.update!(geojson: moved_geojson) }
+
+      expect(combined_versions.last(3).map { |v| [v.whodunnit, v.changeset.keys] }).to eq(
+        [["1", ["name"]], ["2", ["name"]], ["1", ["geojson"]]]
+      )
+    end
+
     it "shows a geometry-only change as its own entry" do
       change_fmu(geojson: moved_geojson)
 
@@ -59,6 +72,36 @@ RSpec.describe CombinedVersion, versioning: true do
       name_change, _geometry_change = combined_versions.last(2)
 
       expect(name_change.reify(fmu).geojson["geometry"]).to eq(original_geometry)
+    end
+
+    it "reifies the fmu attributes as they were before a geometry-only entry" do
+      change_fmu(name: "New name")
+      change_fmu(name: "Newer name")
+      change_fmu(geojson: moved_geojson)
+
+      expect(combined_versions.last.reify(fmu).name).to eq("Newer name")
+    end
+
+    it "reifies a geometry-only entry that adds the first shape to an fmu" do
+      fmu_without_shape = create(:fmu, geojson: nil, name: "No shape")
+      travel 1.minute
+      fmu_without_shape.reload.update!(geojson: moved_geojson)
+
+      resource = described_class.build_for(fmu_without_shape.reload).last.reify(fmu_without_shape)
+
+      expect(resource.name).to eq("No shape")
+      expect(resource.geojson).to be_nil
+    end
+
+    it "reifies a geometry with its centroid and bbox for the map" do
+      original_centroid = [fmu.reload.centroid.x, fmu.centroid.y]
+      original_bbox = fmu.bbox
+      change_fmu(geojson: moved_geojson)
+
+      resource = combined_versions.last.reify(fmu)
+
+      expect([resource.centroid.x, resource.centroid.y]).to eq(original_centroid)
+      expect(resource.bbox).to eq(original_bbox)
     end
   end
 end

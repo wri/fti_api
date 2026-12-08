@@ -48,4 +48,10 @@ RSpec.describe ProtectedArea, type: :model do
       expect(protected_area.changed).to be_empty
     end
   end
+
+  it "keeps only the shape of a feature, without its attributes" do
+    protected_area.geojson = {"type" => "Feature", "geometry" => {"type" => "Point", "coordinates" => [10, 0]}, "properties" => {"NAME" => "Lobeke"}, "id" => 5}
+
+    expect(protected_area.geojson).to eq("type" => "Feature", "geometry" => {"type" => "Point", "coordinates" => [10, 0]}, "properties" => {})
+  end
 end
