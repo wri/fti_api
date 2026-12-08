@@ -13,7 +13,7 @@ RSpec.describe SystemMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match("A new #{user.user_permission.user_role} user has been created through the portal and needs to be approved.")
+      expect(mail.text_part.decoded).to match("A new #{user.user_permission.user_role} user has been created through the portal and needs to be approved.")
     end
   end
 
@@ -27,7 +27,7 @@ RSpec.describe SystemMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match("A new operator has been created through the portal and needs to be approved.")
+      expect(mail.text_part.decoded).to match("A new operator has been created through the portal and needs to be approved.")
     end
   end
 
@@ -45,7 +45,7 @@ RSpec.describe SystemMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match("Email heartbeat sent at")
+      expect(mail.body.decoded).to match("Email heartbeat sent at")
     end
   end
 end
