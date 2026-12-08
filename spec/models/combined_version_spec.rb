@@ -32,6 +32,19 @@ RSpec.describe CombinedVersion, versioning: true do
       expect(latest.changeset.keys).to include("name", "geojson")
     end
 
+    it "does not join a change to an entry past another author's entry" do
+      travel 1.minute
+      PaperTrail.request(whodunnit: "1") { fmu.reload.update!(name: "First name") }
+      travel 3.seconds
+      PaperTrail.request(whodunnit: "2") { fmu.reload.update!(name: "Second name") }
+      travel 2.seconds
+      PaperTrail.request(whodunnit: "1") { fmu.reload.update!(geojson: moved_geojson) }
+
+      expect(combined_versions.last(3).map { |v| [v.whodunnit, v.changeset.keys] }).to eq(
+        [["1", ["name"]], ["2", ["name"]], ["1", ["geojson"]]]
+      )
+    end
+
     it "shows a geometry-only change as its own entry" do
       change_fmu(geojson: moved_geojson)
 

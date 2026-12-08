@@ -9,6 +9,7 @@
         "logo": null,
         "website": null,
         "address": null,
+        "delete_logo": null,
         "name": "operator_name",
         "details": null
       },
@@ -22,13 +23,16 @@
         "lat": null,
         "lng": null,
         "fmu_id": null,
-        "evidence_type": "Evidence presented in the report",
         "location_information": null,
         "actions_taken": null,
+        "evidence_type": "Evidence presented in the report",
         "evidence_on_report": "Page 10",
         "validation_status": "Created",
         "is_physical_place": false,
         "user_id": null,
+        "observer_ids": [
+          1
+        ],
         "details": null,
         "concern_opinion": null,
         "litigation_status": null
@@ -53,7 +57,7 @@
   "2": {
     "attributes": {
       "country": {
-        "id": 1,
+        "id": 2,
         "iso": "DE",
         "name": "Germany"
       },
@@ -65,6 +69,7 @@
         "logo": null,
         "website": null,
         "address": null,
+        "delete_logo": null,
         "name": "operator_name1",
         "details": null
       },
@@ -78,13 +83,16 @@
         "lat": null,
         "lng": null,
         "fmu_id": null,
-        "evidence_type": null,
         "location_information": null,
         "actions_taken": null,
+        "evidence_type": null,
         "evidence_on_report": null,
         "validation_status": "Created",
         "is_physical_place": false,
         "user_id": null,
+        "observer_ids": [
+          1
+        ],
         "details": null,
         "concern_opinion": null,
         "litigation_status": null

@@ -33,7 +33,7 @@ ActiveAdmin.register Fmu do
 
   batch_action :destroy, false
   batch_action :download_shapefiles do |ids|
-    fmus = batch_action_collection.find(ids)
+    fmus = batch_action_collection.includes(:fmu_geometry).find(ids)
     download_shapefiles(fmus)
   end
 

@@ -37,10 +37,10 @@ class CombinedVersion
     record.try(:fmu_geometry)&.versions.to_a
   end
 
+  # Only the latest entry absorbs: joining an earlier one past another author's entry would misorder the changes.
   def self.group(versions)
     versions.each.with_object([]) do |version, combined|
-      match = combined.find { |c| c.can_absorb?(version) }
-      match ? match.add(version) : combined << new(version)
+      combined.last&.can_absorb?(version) ? combined.last.add(version) : combined << new(version)
     end
   end
 

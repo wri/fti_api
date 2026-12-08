@@ -125,6 +125,21 @@ describe "paper_trail:extract_fmu_geometry_history" do
       expect(other_model.reload.object).to eq("geojson" => "kept", "geometry" => "kept")
     end
 
+    it "records a removed and re-added geojson as updates of the same geometry" do
+      readded = create(:fmu, :geojson_no_props)
+      legacy_version(item_id: readded.id, event: "create", created_at: Time.zone.parse("2020-01-01"), object_changes: {"geojson" => [nil, feature(1.0)]})
+      legacy_version(item_id: readded.id, created_at: Time.zone.parse("2021-01-01"), object: {"geojson" => feature(1.0)}, object_changes: {"geojson" => [feature(1.0), nil]})
+      legacy_version(item_id: readded.id, created_at: Time.zone.parse("2022-01-01"), object: {"geojson" => nil}, object_changes: {"geojson" => [nil, feature(2.0)]})
+
+      expect { run_task }.to output.to_stdout
+
+      geometry = readded.reload.fmu_geometry
+      versions = geometry.versions.reorder(:created_at)
+      expect(versions.map(&:event)).to eq(%w[create update update])
+      expect(versions.last.object).to eq("id" => geometry.id, "fmu_id" => readded.id, "geojson" => nil)
+      expect(versions.last.object_changes).to eq("geojson" => [nil, shape(2.0)])
+    end
+
     it "reifies the rebuilt history through the fmu" do
       expect { run_task }.to output.to_stdout
 

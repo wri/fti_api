@@ -37,6 +37,9 @@ class ProtectedArea < ApplicationRecord
         type: "Feature",
         geometry: geojson
       }
+    elsif geojson.present?
+      # only the shape is kept, not the attributes of an uploaded shapefile
+      geojson = geojson.slice("type", "geometry").merge("properties" => {})
     end
     super(geojson)
   end
