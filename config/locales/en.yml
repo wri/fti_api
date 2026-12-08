@@ -303,10 +303,10 @@ en:
       government_sector:
         government_sector: 'Government sector'
         required_document_group: 'Required document group'
-        required_documents: 'Required Documents'
+        required_documents: "Required documents"
         documents: 'Documents'
         links: 'Links'
-        vpas: 'Vpas'
+        vpas: "VPAs"
       static_content:
         static_content: 'Static content'
         newsletters: 'Newsletters'
@@ -315,8 +315,8 @@ en:
         donors: 'Donors'
         help_page:
           help_page: 'Help page'
-          faqs: 'Faqs'
-          how_tos: 'How tos'
+          faqs: "FAQs"
+          how_tos: "How the OTP works"
           tools: 'Tools'
           tutorials: 'Tutorials'
           uploaded_documents: 'Uploaded documents'
