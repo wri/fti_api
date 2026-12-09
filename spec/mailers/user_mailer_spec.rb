@@ -14,7 +14,7 @@ RSpec.describe UserMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match("Your account has been activated and you can now login using the credentials that you selected.")
+      expect(mail.text_part.decoded).to match("Your account has been activated and you can now login using the credentials that you selected.")
     end
   end
 
@@ -27,7 +27,7 @@ RSpec.describe UserMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match(I18n.t("user_mailer.forgotten_password.message"))
+      expect(mail.text_part.decoded).to match(I18n.t("user_mailer.forgotten_password.message"))
     end
   end
 
@@ -41,19 +41,19 @@ RSpec.describe UserMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match(I18n.t("user_mailer.inactive_account_warning.message", disable_date: I18n.l(disable_date)))
+      expect(mail.text_part.decoded).to match(I18n.t("user_mailer.inactive_account_warning.message", disable_date: I18n.l(disable_date)))
     end
 
     it "links to the portal" do
-      expect(mail.body.encoded).to include(ENV["FRONTEND_URL"])
-      expect(mail.body.encoded).not_to include(ENV["OBSERVATIONS_TOOL_URL"])
+      expect(mail.text_part.decoded).to include(ENV["FRONTEND_URL"])
+      expect(mail.text_part.decoded).not_to include(ENV["OBSERVATIONS_TOOL_URL"])
     end
 
     context "when user is an observation tool user" do
       let(:user) { create(:ngo_manager) }
 
       it "links to the observations tool" do
-        expect(mail.body.encoded).to include(ENV["OBSERVATIONS_TOOL_URL"])
+        expect(mail.text_part.decoded).to include(ENV["OBSERVATIONS_TOOL_URL"])
       end
     end
 
@@ -61,7 +61,7 @@ RSpec.describe UserMailer, type: :mailer do
       let(:user) { create(:admin) }
 
       it "links to the admin panel" do
-        expect(mail.body.encoded).to include(admin_root_url)
+        expect(mail.text_part.decoded).to include(admin_root_url)
       end
     end
   end
@@ -75,7 +75,7 @@ RSpec.describe UserMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match(I18n.t("user_mailer.account_deactivated_for_inactivity.message"))
+      expect(mail.text_part.decoded).to match(I18n.t("user_mailer.account_deactivated_for_inactivity.message"))
     end
   end
 end

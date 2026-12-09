@@ -35,7 +35,7 @@ class RequiredOperatorDocument < ApplicationRecord
   STI_TYPES = %w[RequiredOperatorDocumentCountry RequiredOperatorDocumentFmu].freeze
 
   include Translatable
-  translates :explanation, paranoia: true, touch: true, versioning: :paper_trail
+  translates_with_versions :explanation, paranoia: true, touch: true
   active_admin_translates :explanation
 
   belongs_to :required_operator_document_group

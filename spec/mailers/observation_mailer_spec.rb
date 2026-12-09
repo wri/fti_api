@@ -17,7 +17,7 @@ RSpec.describe ObservationMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to include(
+      expect(mail.text_part.decoded).to include(
         "#{observation.modified_user.observer.name} has decided to publish observation #{observation.id} without making any edits."
       )
     end
@@ -34,7 +34,7 @@ RSpec.describe ObservationMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to include(
+      expect(mail.text_part.decoded).to include(
         "#{observation.modified_user.observer.name} has been submitted an observation through the portal that is ready be reviewed."
       )
     end
@@ -51,7 +51,7 @@ RSpec.describe ObservationMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to include(
+      expect(mail.text_part.decoded).to include(
         "The observation will not be reviewed by the OTP team"
       )
     end
@@ -68,7 +68,7 @@ RSpec.describe ObservationMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to include(
+      expect(mail.text_part.decoded).to include(
         "The following observation was successfully submitted for quality control."
       )
     end
@@ -89,7 +89,7 @@ RSpec.describe ObservationMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to include(
+      expect(mail.text_part.decoded).to include(
         "The following observation needs to be reviewed before it can be published."
       )
     end
@@ -106,7 +106,7 @@ RSpec.describe ObservationMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to include(
+      expect(mail.text_part.decoded).to include(
         "Please click on the following link and publish the observation"
       )
     end
@@ -123,7 +123,7 @@ RSpec.describe ObservationMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to include(
+      expect(mail.text_part.decoded).to include(
         "You can view it in the list of observations on the platform"
       )
     end

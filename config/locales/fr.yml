@@ -252,6 +252,8 @@ fr:
       show_old_new: 'Ancien/Nouveau'
       error: "Erreur"
       display_error: "Un problème empêche l'affichage de cette version."
+      before_history: "Avant l'historique enregistré"
+      before_history_hint: "Tel qu'il était avant la plus ancienne modification enregistrée (%{date})"
     shared:
       close: "Fermer"
       menu: "Menu"

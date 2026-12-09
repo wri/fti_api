@@ -22,6 +22,28 @@ RSpec.describe CombinedVersion, versioning: true do
 
   def combined_versions = described_class.build_for(fmu.reload)
 
+  describe ".build_for" do
+    it "starts with the create version when there is one" do
+      change_fmu(name: "New name")
+
+      expect(combined_versions.first).not_to be_before_history
+      expect(combined_versions.first.event).to eq("create")
+    end
+
+    it "starts with an entry for the state before the oldest version when history began later" do
+      older = PaperTrail.request(enabled: false) { create(:fmu, name: "Before history") }
+      travel 1.minute
+      older.reload.update!(name: "Recorded")
+
+      first, recorded = described_class.build_for(older.reload)
+
+      expect(first).to be_before_history
+      expect(first.next).to equal(recorded)
+      expect(recorded.previous).to equal(first)
+      expect(first.next.reify(older).name).to eq("Before history")
+    end
+  end
+
   describe "geometry versions" do
     it "groups an fmu edit and a geometry change by the same author into one entry" do
       change_fmu(name: "New name", geojson: moved_geojson)
@@ -102,6 +124,54 @@ RSpec.describe CombinedVersion, versioning: true do
 
       expect([resource.centroid.x, resource.centroid.y]).to eq(original_centroid)
       expect(resource.bbox).to eq(original_bbox)
+    end
+  end
+
+  describe "translated attributes" do
+    let!(:operator) { create(:operator, details: "A") }
+
+    def change_operator(**attributes)
+      travel 1.minute
+      operator.reload.update!(**attributes)
+    end
+
+    def previews = described_class.build_for(operator.reload).filter_map { |v| v.next&.reify(operator) }
+
+    it "previews each version with the translations as they were after it" do
+      change_operator(details: "B")
+      change_operator(website: "https://example.com")
+      change_operator(details: "C")
+
+      expect(previews.map(&:details)).to eq(%w[A B B])
+    end
+
+    it "previews a translated attribute a version still holds from it, as from before the attribute's translation history" do
+      change_operator(website: "https://example.com")
+      website_version = operator.versions.last
+      website_version.update_columns(object: website_version.object.merge("details" => "Before translation history"))
+
+      expect(previews.map(&:details)).to eq(["Before translation history"])
+    end
+
+    it "finds the translation versions of an STI subclass record" do
+      document = create(:required_operator_document_fmu, explanation: "Old explanation")
+      travel 1.minute
+      document.reload.update!(explanation: "New explanation")
+
+      latest = described_class.build_for(document.reload).last
+
+      expect(latest.changeset).to include("explanation (en)" => ["Old explanation", "New explanation"])
+      expect(latest.next).to be_nil
+      expect(described_class.build_for(document).second_to_last.next.reify(document).explanation).to eq("Old explanation")
+    end
+
+    it "previews the other locales from their own translation versions" do
+      original_fr = operator.translation_for(:fr).details
+      change_operator(website: "https://example.com")
+      I18n.with_locale(:fr) { change_operator(details: "Fr B") }
+
+      expect(previews.map { |p| p.translation_for(:fr).details }).to eq([original_fr, original_fr])
+      expect(previews.map(&:details)).to eq(%w[A A])
     end
   end
 end
