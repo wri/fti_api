@@ -87,7 +87,6 @@ gem "sendgrid-actionmailer"
 gem "rubyzip", "~> 3.6"
 
 # Changes monitoring
-gem "globalize-versioning", github: "tsubik/globalize-versioning", branch: "custom"
 gem "paper_trail"
 gem "diff-lcs"
 

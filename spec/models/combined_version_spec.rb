@@ -126,4 +126,52 @@ RSpec.describe CombinedVersion, versioning: true do
       expect(resource.bbox).to eq(original_bbox)
     end
   end
+
+  describe "translated attributes" do
+    let!(:operator) { create(:operator, details: "A") }
+
+    def change_operator(**attributes)
+      travel 1.minute
+      operator.reload.update!(**attributes)
+    end
+
+    def previews = described_class.build_for(operator.reload).filter_map { |v| v.next&.reify(operator) }
+
+    it "previews each version with the translations as they were after it" do
+      change_operator(details: "B")
+      change_operator(website: "https://example.com")
+      change_operator(details: "C")
+
+      expect(previews.map(&:details)).to eq(%w[A B B])
+    end
+
+    it "previews a translated attribute a version still holds from it, as from before the attribute's translation history" do
+      change_operator(website: "https://example.com")
+      website_version = operator.versions.last
+      website_version.update_columns(object: website_version.object.merge("details" => "Before translation history"))
+
+      expect(previews.map(&:details)).to eq(["Before translation history"])
+    end
+
+    it "finds the translation versions of an STI subclass record" do
+      document = create(:required_operator_document_fmu, explanation: "Old explanation")
+      travel 1.minute
+      document.reload.update!(explanation: "New explanation")
+
+      latest = described_class.build_for(document.reload).last
+
+      expect(latest.changeset).to include("explanation (en)" => ["Old explanation", "New explanation"])
+      expect(latest.next).to be_nil
+      expect(described_class.build_for(document).second_to_last.next.reify(document).explanation).to eq("Old explanation")
+    end
+
+    it "previews the other locales from their own translation versions" do
+      original_fr = operator.translation_for(:fr).details
+      change_operator(website: "https://example.com")
+      I18n.with_locale(:fr) { change_operator(details: "Fr B") }
+
+      expect(previews.map { |p| p.translation_for(:fr).details }).to eq([original_fr, original_fr])
+      expect(previews.map(&:details)).to eq(%w[A A])
+    end
+  end
 end

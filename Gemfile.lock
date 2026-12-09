@@ -15,17 +15,6 @@ GIT
       globalize (>= 3.1.0, < 8.0)
 
 GIT
-  remote: https://github.com/tsubik/globalize-versioning.git
-  revision: 3be2a3f411292e7d759f9032dff4d1375b567990
-  branch: custom
-  specs:
-    globalize-versioning (0.5.0)
-      activemodel (>= 4.2.0, < 8.2)
-      activerecord (>= 4.2.0, < 8.2)
-      globalize (>= 5.1.0, < 8)
-      paper_trail (>= 8, < 18)
-
-GIT
   remote: https://github.com/tsubik/jsonapi-resources.git
   revision: 728600a189daf7bd5f7bfca042caf281a882fa3e
   branch: release-0-9-custom
@@ -852,7 +841,6 @@ DEPENDENCIES
   faker
   gdal
   globalize
-  globalize-versioning!
   google-cloud-translate
   groupdate
   http
