@@ -42,8 +42,9 @@ class CombinedVersion
     return [] unless record.class.respond_to?(:translation_class)
     return [] if record.translation_ids.empty?
 
+    # the class translations are saved with: Globalize gives an STI subclass a translation_class of its own, unused and unversioned
     PaperTrail::Version.where(
-      item_type: record.class.translation_class.name,
+      item_type: record.class.reflect_on_association(:translations).klass.name,
       item_id: record.translation_ids
     ).to_a
   end

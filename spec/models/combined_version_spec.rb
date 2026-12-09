@@ -145,6 +145,18 @@ RSpec.describe CombinedVersion, versioning: true do
       expect(previews.map(&:details)).to eq(%w[A B B])
     end
 
+    it "finds the translation versions of an STI subclass record" do
+      document = create(:required_operator_document_fmu, explanation: "Old explanation")
+      travel 1.minute
+      document.reload.update!(explanation: "New explanation")
+
+      latest = described_class.build_for(document.reload).last
+
+      expect(latest.changeset).to include("explanation (en)" => ["Old explanation", "New explanation"])
+      expect(latest.next).to be_nil
+      expect(described_class.build_for(document).second_to_last.next.reify(document).explanation).to eq("Old explanation")
+    end
+
     it "previews the other locales from their own translation versions" do
       original_fr = operator.translation_for(:fr).details
       change_operator(website: "https://example.com")
