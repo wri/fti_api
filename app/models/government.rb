@@ -17,7 +17,7 @@ class Government < ApplicationRecord
   has_paper_trail
   include Translatable
 
-  translates :government_entity, :details, touch: true, versioning: :paper_trail
+  translates_with_versions :government_entity, :details, touch: true
 
   active_admin_translates :government_entity, :details do; end
 

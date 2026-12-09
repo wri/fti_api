@@ -183,24 +183,21 @@ class CombinedVersion
     resource.association(:fmu_geometry).target = version ? version.reify(dup: true)&.compute_generated_columns : live
   end
 
+  # Like the geometry: the state before this version is what the translation's next version started from.
   def reify_translations!(resource, record)
     return unless record.class.respond_to?(:translation_class)
 
-    translation_class = record.class.translation_class
-    record.translations.find_each do |translation|
-      t_version = PaperTrail::Version
-        .where(item_type: translation_class.name, item_id: translation.id)
-        .where("created_at < ?", created_at)
-        .order(created_at: :desc)
-        .first
-      next unless t_version
-
-      reified_t = t_version.reify
-      next unless reified_t
-
-      locale = reified_t.locale.to_sym
-      attrs = reified_t.attributes.slice(*record.class.translated_attribute_names.map(&:to_s))
-      resource.translation_for(locale).assign_attributes(attrs)
+    attribute_names = record.class.translated_attribute_names.map(&:to_s)
+    # reify sets attributes missing from the version to nil, translated ones too, and Globalize would serve those
+    resource.globalize.reset
+    record.translations.each do |translation|
+      version = translation_versions.select { |v| v.item_id == translation.id }.min_by { |v| [v.created_at, v.id] } ||
+        PaperTrail::Version.where(item_type: translation.class.name, item_id: translation.id)
+          .where("created_at > ?", created_at).order(:created_at, :id).first
+      # no version since: unchanged; a create version: the translation did not exist yet
+      state = version ? version.reify : translation
+      values = state ? state.attributes.slice(*attribute_names) : attribute_names.index_with(nil)
+      resource.translation_for(translation.locale.to_sym).assign_attributes(values)
     end
   end
 end

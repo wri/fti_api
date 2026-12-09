@@ -28,7 +28,7 @@ class Operator < ApplicationRecord
 
   include Translatable
 
-  translates :details, touch: true, versioning: :paper_trail
+  translates_with_versions :details, touch: true
   active_admin_translates :details
 
   attr_accessor :force_translations_from

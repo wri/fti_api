@@ -126,4 +126,32 @@ RSpec.describe CombinedVersion, versioning: true do
       expect(resource.bbox).to eq(original_bbox)
     end
   end
+
+  describe "translated attributes" do
+    let!(:operator) { create(:operator, details: "A") }
+
+    def change_operator(**attributes)
+      travel 1.minute
+      operator.reload.update!(**attributes)
+    end
+
+    def previews = described_class.build_for(operator.reload).filter_map { |v| v.next&.reify(operator) }
+
+    it "previews each version with the translations as they were after it" do
+      change_operator(details: "B")
+      change_operator(website: "https://example.com")
+      change_operator(details: "C")
+
+      expect(previews.map(&:details)).to eq(%w[A B B])
+    end
+
+    it "previews the other locales from their own translation versions" do
+      original_fr = operator.translation_for(:fr).details
+      change_operator(website: "https://example.com")
+      I18n.with_locale(:fr) { change_operator(details: "Fr B") }
+
+      expect(previews.map { |p| p.translation_for(:fr).details }).to eq([original_fr, original_fr])
+      expect(previews.map(&:details)).to eq(%w[A A])
+    end
+  end
 end

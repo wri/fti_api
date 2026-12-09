@@ -597,6 +597,55 @@ namespace :paper_trail do
     end
   end
 
+  desc "Set the stored name of Fmu and Operator renames saved while names were translated to the name before the rename: PaperTrail only rolls back real columns, so it stored the new name. Set FOR_REAL=true to apply."
+  task fix_translated_rename_names: :environment do
+    puts "Restoring the name before the rename in Fmu and Operator versions saved while names were translated..."
+    for_real = ENV["FOR_REAL"] == "true"
+    puts for_real ? "RUNNING FOR REAL" : "DRY RUN (set FOR_REAL=true to apply changes)"
+
+    versions = PaperTrail::Version.where(item_type: %w[Fmu Operator], event: "update").where(<<~SQL)
+      object_changes -> 'name' -> 0 <> 'null'::jsonb
+      AND object_changes -> 'name' -> 1 = object -> 'name'
+      AND object_changes -> 'name' -> 0 <> object_changes -> 'name' -> 1
+    SQL
+
+    versions.group(:item_type).count.each do |item_type, count|
+      puts "#{item_type}: #{count} versions storing the new name, #{versions.where(item_type: item_type).minimum(:created_at).to_date} .. #{versions.where(item_type: item_type).maximum(:created_at).to_date}"
+    end
+
+    next unless for_real
+
+    puts "Updated #{versions.update_all("object = jsonb_set(object, '{name}', object_changes -> 'name' -> 0)")} versions."
+  end
+
+  desc "Remove translated attributes from the versions of models whose translations are versioned: the translation versions record them, while PaperTrail stored them in the model's versions as they were after a change. Deletes update versions left with no change. Set FOR_REAL=true to apply."
+  task strip_translated_attributes: :environment do
+    puts "Removing translated attributes from the versions of models with versioned translations..."
+    for_real = ENV["FOR_REAL"] == "true"
+    puts for_real ? "RUNNING FOR REAL" : "DRY RUN (set FOR_REAL=true to apply changes)"
+
+    Rails.application.eager_load!
+    models = ApplicationRecord.descendants.select { |model| model.respond_to?(:translation_class) && model.translation_class.respond_to?(:paper_trail_options) }
+
+    ActiveRecord::Base.transaction do
+      models.sort_by(&:name).each do |model|
+        names = ActiveRecord::Base.sanitize_sql_array(["ARRAY[?]::text[]", model.translated_attribute_names.map(&:to_s)])
+        versions = PaperTrail::Version.where(item_type: model.name)
+        with_translated = versions.where("object ?| #{names} OR object_changes ?| #{names}")
+        emptied = with_translated.where(event: "update").where.not(object_changes: nil)
+          .where("(object_changes - #{names} - 'updated_at') = '{}'::jsonb")
+
+        puts "#{model.name} (#{model.translated_attribute_names.join(", ")}): #{with_translated.count} of #{versions.count} versions hold them, " \
+          "#{emptied.count} of those have no other change and are deleted"
+        next unless for_real
+
+        deleted = emptied.delete_all
+        stripped = with_translated.update_all("object = object - #{names}, object_changes = object_changes - #{names}")
+        puts "  deleted #{deleted}, stripped #{stripped}"
+      end
+    end
+  end
+
   desc "Rebuild FmuGeometry history from geojson changes stored in Fmu versions, then strip geojson and geometry from Fmu versions. Set FOR_REAL=true to apply, then run VACUUM FULL versions, fmus."
   task extract_fmu_geometry_history: :environment do
     puts "Rebuilding FmuGeometry history from Fmu versions and stripping geojson/geometry from Fmu versions..."

@@ -53,7 +53,7 @@ class Observation < ApplicationRecord
   include ValidationHelper
   include ObservationOldAttributes
 
-  translates :details, :concern_opinion, :litigation_status, :evidence_on_report, touch: true, versioning: :paper_trail, paranoia: true
+  translates_with_versions :details, :concern_opinion, :litigation_status, :evidence_on_report, touch: true, paranoia: true
   active_admin_translates :details, :concern_opinion, :litigation_status
 
   QCError = Class.new(StandardError)
