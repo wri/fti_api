@@ -618,7 +618,7 @@ namespace :paper_trail do
     puts "Updated #{versions.update_all("object = jsonb_set(object, '{name}', object_changes -> 'name' -> 0)")} versions."
   end
 
-  desc "Remove translated attributes from the versions of models whose translations are versioned: the translation versions record them, while PaperTrail stored them in the model's versions as they were after a change. Deletes update versions left with no change. Set FOR_REAL=true to apply."
+  desc "Remove translated attributes from the versions of models whose translations are versioned, from each attribute's first translation version on: from then the translation versions record it, while PaperTrail stored it in the model's versions as it was after a change. Earlier versions keep it, as its only history. Deletes update versions left with no change. Set FOR_REAL=true to apply."
   task strip_translated_attributes: :environment do
     puts "Removing translated attributes from the versions of models with versioned translations..."
     for_real = ENV["FOR_REAL"] == "true"
@@ -626,17 +626,27 @@ namespace :paper_trail do
 
     Rails.application.eager_load!
     models = ApplicationRecord.descendants.select { |model| model.respond_to?(:translation_class) && model.translation_class.respond_to?(:paper_trail_options) }
+    connection = ActiveRecord::Base.connection
 
     ActiveRecord::Base.transaction do
       models.sort_by(&:name).each do |model|
-        names = ActiveRecord::Base.sanitize_sql_array(["ARRAY[?]::text[]", model.translated_attribute_names.map(&:to_s)])
+        translation_versions = PaperTrail::Version.where(item_type: model.reflect_on_association(:translations).klass.name)
+        starts = model.translated_attribute_names.map(&:to_s).index_with do |name|
+          translation_versions.where("object_changes ? :name", name: name).minimum(:created_at)
+        end
+        puts "#{model.name}: #{starts.map { |name, start| "#{name} from #{start&.to_date || "never (kept)"}" }.join(", ")}"
+        next if starts.values.none?
+
+        # the attributes a version's translation versions record, by its created_at
+        names = "array_remove(ARRAY[#{starts.compact.map { |name, start| "CASE WHEN created_at >= #{connection.quote(start)} THEN #{connection.quote(name)} END" }.join(", ")}]::text[], NULL)"
         versions = PaperTrail::Version.where(item_type: model.name)
         with_translated = versions.where("object ?| #{names} OR object_changes ?| #{names}")
-        emptied = with_translated.where(event: "update").where.not(object_changes: nil)
+        emptied = with_translated.where(event: "update").where("object_changes ?| #{names}")
           .where("(object_changes - #{names} - 'updated_at') = '{}'::jsonb")
+        kept = versions.where("object ?| ARRAY[:all]::text[] OR object_changes ?| ARRAY[:all]::text[]", all: starts.keys).where.not(id: with_translated)
 
-        puts "#{model.name} (#{model.translated_attribute_names.join(", ")}): #{with_translated.count} of #{versions.count} versions hold them, " \
-          "#{emptied.count} of those have no other change and are deleted"
+        puts "  #{with_translated.count} of #{versions.count} versions hold them since, #{emptied.count} of those have no other change and are deleted; " \
+          "#{kept.count} earlier versions keep them"
         next unless for_real
 
         deleted = emptied.delete_all

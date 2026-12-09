@@ -145,6 +145,14 @@ RSpec.describe CombinedVersion, versioning: true do
       expect(previews.map(&:details)).to eq(%w[A B B])
     end
 
+    it "previews a translated attribute a version still holds from it, as from before the attribute's translation history" do
+      change_operator(website: "https://example.com")
+      website_version = operator.versions.last
+      website_version.update_columns(object: website_version.object.merge("details" => "Before translation history"))
+
+      expect(previews.map(&:details)).to eq(["Before translation history"])
+    end
+
     it "finds the translation versions of an STI subclass record" do
       document = create(:required_operator_document_fmu, explanation: "Old explanation")
       travel 1.minute

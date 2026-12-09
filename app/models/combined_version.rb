@@ -142,20 +142,19 @@ class CombinedVersion
   # (i.e. the state AFTER the previous combined version — matching PaperTrail's
   # reify semantics so the existing prev/next navigation in the UI still works).
   def reify(record)
-    resource = if parent_version
-      parent_version.reify
-    else
-      # translation/geometry-only change: the parent is as its next version found it, or as it is now
-      next_parent_version = PaperTrail::Version
-        .where(item_type: record.class.base_class.name, item_id: record.id)
-        .where("created_at > ?", created_at)
-        .order(:created_at, :id)
-        .first
-      # a fresh copy rather than dup: a dup is a new record, so its associations would not load
-      next_parent_version&.reify || record.class.unscoped.find(record.id)
-    end
+    # translation/geometry-only change: the parent is as its next version found it, or as it is now
+    source_version = parent_version || PaperTrail::Version
+      .where(item_type: record.class.base_class.name, item_id: record.id)
+      .where("created_at > ?", created_at)
+      .order(:created_at, :id)
+      .first
+    # copied first: reify adds the attributes missing from the version to its object, as nil
+    stored_object = source_version&.object.to_h.dup
+    resource = source_version&.reify
+    # a fresh copy rather than dup: a dup is a new record, so its associations would not load
+    resource ||= record.class.unscoped.find(record.id) unless parent_version
 
-    reify_translations!(resource, record)
+    reify_translations!(resource, record, stored_object.to_h)
     reify_geometry!(resource, record)
     resource.id ||= record.id
     resource
@@ -185,10 +184,13 @@ class CombinedVersion
   end
 
   # Like the geometry: the state before this version is what the translation's next version started from.
-  def reify_translations!(resource, record)
+  # A translated attribute the parent version still holds dates from before the attribute's translation history
+  # (paper_trail:strip_translated_attributes keeps those); later ones come from translation versions.
+  def reify_translations!(resource, record, stored_object)
     return unless record.class.respond_to?(:translation_class)
 
     attribute_names = record.class.translated_attribute_names.map(&:to_s)
+    stored = stored_object.slice(*attribute_names)
     # reify sets attributes missing from the version to nil, translated ones too, and Globalize would serve those
     resource.globalize.reset
     record.translations.each do |translation|
@@ -200,5 +202,6 @@ class CombinedVersion
       values = state ? state.attributes.slice(*attribute_names) : attribute_names.index_with(nil)
       resource.translation_for(translation.locale.to_sym).assign_attributes(values)
     end
+    stored.each { |name, value| resource.public_send(:"#{name}=", value) }
   end
 end
