@@ -449,7 +449,6 @@ fr:
       evidence_removed: "Preuve supprimée!"
       evidence_must_be_recycled: "La preuve doit d'abord être déplacée vers la corbeille!"
     operator_page:
-      producer: "Exploitant"
       producer_activated: "Exploitant activé"
       producer_deactivated: "Exploitant désactivé"
       confirm_deactivate: "Êtes-vous sûr de vouloir DÉSACTIVER l'exploitant %{name}?"
