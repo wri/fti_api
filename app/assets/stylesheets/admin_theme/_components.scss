@@ -718,17 +718,20 @@ a.table_tools_button,
     }
   }
 
+  // like the header's user menu: "More" ends the bar, so the menu opens to the left
   .scope-more__menu {
+    animation: admin-header-dropdown-in 0.12s ease-out;
     background: $surface;
     border: 1px solid $border-color;
     border-radius: 10px;
     box-shadow: $shadow-lg;
-    left: 0;
+    left: auto;
     list-style: none;
     margin: 0;
-    min-width: 200px;
+    min-width: 220px;
     padding: 6px;
     position: absolute;
+    right: 0;
     top: calc(100% + 6px);
     z-index: 950;
 
@@ -736,8 +739,10 @@ a.table_tools_button,
       align-items: baseline;
       border-radius: $radius-sm;
       display: flex;
+      font-size: 13.5px;
+      gap: 12px;
       justify-content: space-between;
-      padding: 7px 10px;
+      padding: 8px 10px;
       white-space: nowrap;
 
       &:hover {
