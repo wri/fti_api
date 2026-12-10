@@ -12,7 +12,8 @@ describe ObservationsImporter, type: :importer do
     it "returns right result" do
       importer.import observer_ids: [observer.id]
 
-      expect(importer.results.to_json).to match_snapshot("importers/observations_importer")
+      expect(importer.results.to_json).to match_snapshot("importers/observations_importer", dynamic_attributes: %w[observer_ids])
+      expect(importer.results.dig(1, :attributes, :record, :observer_ids)).to eq([observer.id])
     end
   end
 end

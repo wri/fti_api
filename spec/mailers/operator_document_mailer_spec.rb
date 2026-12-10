@@ -26,7 +26,7 @@ RSpec.describe OperatorDocumentMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match(/The following document\(s\) from #{operator.name} is\/are expiring in 1 day/)
+      expect(mail.text_part.decoded).to match(/The following document\(s\) from #{operator.name} is\/are expiring in 1 day/)
     end
   end
 
@@ -40,7 +40,7 @@ RSpec.describe OperatorDocumentMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match(/The document #{document.name_with_fmu} has been validated and is now published/)
+      expect(mail.text_part.decoded).to match(/The document #{document.name_with_fmu} has been validated and is now published/)
     end
   end
 
@@ -54,7 +54,7 @@ RSpec.describe OperatorDocumentMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match(/The document #{document.name_with_fmu} has been approved as not required/)
+      expect(mail.text_part.decoded).to match(/The document #{document.name_with_fmu} has been approved as not required/)
     end
   end
 
@@ -68,7 +68,7 @@ RSpec.describe OperatorDocumentMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match(/The following document was reviewed and needs to be revised/)
+      expect(mail.text_part.decoded).to match(/The following document was reviewed and needs to be revised/)
     end
   end
 end

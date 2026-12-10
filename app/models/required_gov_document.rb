@@ -24,7 +24,7 @@ class RequiredGovDocument < ApplicationRecord
   acts_as_paranoid
   acts_as_list scope: [:country_id, :required_gov_document_group_id, deleted_at: nil]
 
-  translates :explanation, :name, paranoia: true, touch: true, versioning: :paper_trail
+  translates_with_versions :explanation, :name, paranoia: true, touch: true
   active_admin_translates :explanation, :name do
     validates :name, presence: true
   end

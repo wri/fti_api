@@ -14,7 +14,7 @@ RSpec.describe OperatorMailer, type: :mailer do
     end
 
     it "renders the body" do
-      expect(mail.body.encoded).to match("#{operator.name} current score is 0")
+      expect(mail.text_part.decoded).to match("#{operator.name} current score is 0")
     end
   end
 end

@@ -65,9 +65,11 @@ changes_header = safe_join([
 div class: "vh-container", "data-vh-mode": "diff" do
   table_for history, class: "index_table" do
     column :id
-    column I18n.t("active_admin.versionate.event", default: "Event"), &:event
+    column I18n.t("active_admin.versionate.event", default: "Event") do |v|
+      v.before_history? ? t("active_admin.versionate.before_history") : v.event
+    end
     column I18n.t("active_admin.versionate.created_at", default: "Date") do |v|
-      v.created_at.strftime("%Y-%m-%d %H:%M")
+      v.created_at&.strftime("%Y-%m-%d %H:%M")
     end
     column I18n.t("active_admin.versionate.user", default: "User") do |v|
       User.find_by(id: v.whodunnit)&.email.presence || v.whodunnit.to_s.presence

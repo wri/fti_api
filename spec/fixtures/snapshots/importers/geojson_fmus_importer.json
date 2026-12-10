@@ -5,42 +5,6 @@
         "id": 100187,
         "geojson": {
           "type": "Feature",
-          "properties": {
-            "id": 100187,
-            "num_ccf": null,
-            "end_date": "2021-12-04",
-            "fmu_name": "0901421",
-            "fmu_type": 4110510,
-            "globalid": "{87DC02A0-EBEA-4512-9512-8269FFA3F3E2}",
-            "iso3_fmu": "CMR",
-            "sawmills": null,
-            "open_year": null,
-            "Contractor": "SEPFCO",
-            "capital_or": null,
-            "ccf_status": null,
-            "certific_1": null,
-            "certific_2": null,
-            "certificat": null,
-            "close_year": null,
-            "company_FA": "CM/UNKNOWN/0165",
-            "company_na": "SEPFCO",
-            "forest_tit": null,
-            "geometries": null,
-            "last_updat": "2019-11-18",
-            "m_plan_sta": null,
-            "management": null,
-            "start_date": "2018-12-04",
-            "validation": null,
-            "operator_i": 10624,
-            "observatio": 0,
-            "fmu_type_l": "ventes_de_coupe",
-            "certific_3": 0,
-            "certific_4": 0,
-            "certific_5": null,
-            "certific_6": null,
-            "certific_7": 0,
-            "certific_8": null
-          },
           "geometry": {
             "type": "Polygon",
             "coordinates": [
@@ -115,7 +79,8 @@
                 ]
               ]
             ]
-          }
+          },
+          "properties": {}
         }
       }
     },

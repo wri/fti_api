@@ -1,10 +1,15 @@
 <% user_email = ->(whodunnit) { User.find_by(id: whodunnit)&.email.presence || whodunnit.to_s.presence || 'Unknown' } %>
-<% last_version_number = @versions.length - 1 %>
+<% last_version_number = versions.length - 1 %>
 
 <% if params[:version] %>
-  <% version = @versions[params[:version].to_i] %>
+  <% version = versions[params[:version].to_i] %>
 
-  <% if version %>
+  <% if version&.before_history? %>
+    <h3 style="margin-bottom: 0;"><%= I18n.t('active_admin.versionate.before_history') %></h3>
+    <%= link_to I18n.t('active_admin.versionate.go_to_current_version'), { version: nil } %><br><br>
+
+    <%= I18n.t('active_admin.versionate.before_history_hint', date: version.next.created_at) %><br>
+  <% elsif version %>
     <h3 style="margin-bottom: 0;"><%= I18n.t('active_admin.versionate.this_is_version', number: params[:version]) %></h3>
     <%= link_to I18n.t('active_admin.versionate.go_to_current_version'), { version: nil } %><br><br>
 
@@ -12,7 +17,7 @@
     <b><%= I18n.t('active_admin.versionate.user') %></b> <%= user_email.call(version.whodunnit) %><br>
   <% end %>
 <% else %>
-  <% current_v = @versions.last %>
+  <% current_v = versions.last %>
   <% if current_v %>
     <h3><%= I18n.t('active_admin.versionate.current_version') %><%= last_version_number %></h3>
     <b><%= I18n.t('active_admin.versionate.created_at') %></b> <%= current_v.created_at %><br>
@@ -22,7 +27,7 @@
   <% end %>
 <% end %>
 
-<% if @versions.length > 0 %>
+<% if versions.length > 0 %>
   <%= render 'version_history_dialog' %>
   <% history_url = url_for(action: :version_history) %>
   <script>

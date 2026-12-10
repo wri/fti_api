@@ -12,7 +12,7 @@ RSpec.describe OperatorDocumentAnnexMailer, type: :mailer do
     end
 
     it "renders the name of the document the annex is related to" do
-      expect(mail.body.encoded).to include(operator_document.name_with_fmu)
+      expect(mail.text_part.decoded).to include(operator_document.name_with_fmu)
     end
   end
 
@@ -20,7 +20,7 @@ RSpec.describe OperatorDocumentAnnexMailer, type: :mailer do
     include_examples "renders the related document name"
 
     it "does not mark the document as a history version" do
-      expect(mail.body.encoded).not_to include("History version")
+      expect(mail.text_part.decoded).not_to include("History version")
     end
 
     context "when the annex is only related to the document history" do
@@ -32,12 +32,12 @@ RSpec.describe OperatorDocumentAnnexMailer, type: :mailer do
       include_examples "renders the related document name"
 
       it "marks the document as a history version" do
-        expect(mail.body.encoded).to include("#{operator_document.name} (History version)")
+        expect(mail.text_part.decoded).to include("#{operator_document.name} (History version)")
       end
 
       it "translates the history version suffix" do
         I18n.with_locale(:fr) do
-          expect(mail.body.encoded).to include("(Version historique)")
+          expect(mail.text_part.decoded).to include("(Version historique)")
         end
       end
     end

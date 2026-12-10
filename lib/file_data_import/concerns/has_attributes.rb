@@ -8,7 +8,15 @@ module FileDataImport
       def record_attributes
         return unless record
 
-        record.attributes.symbolize_keys.slice(*attributes_for_serializing)
+        attributes = record.attributes.symbolize_keys
+        # virtual attributes like Fmu#geojson are not in record.attributes
+        attributes_for_serializing.each_with_object({}) do |name, result|
+          if attributes.key?(name)
+            result[name] = attributes[name]
+          elsif record.respond_to?(name)
+            result[name] = record.public_send(name)
+          end
+        end
       end
 
       private

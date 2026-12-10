@@ -24,7 +24,7 @@ describe "deactivate_inactive_users" do
 
     mail = ActionMailer::Base.deliveries.first
     expect(mail.to).to eq([warned_user.email])
-    expect(mail.body.encoded).to include(I18n.l(warned_user.last_sign_in_at.to_date + 2.years))
+    expect(mail.text_part.decoded).to include(I18n.l(warned_user.last_sign_in_at.to_date + 2.years))
   end
 
   it "does not send warning email again within one month" do
