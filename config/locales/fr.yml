@@ -255,6 +255,7 @@ fr:
       error: "Erreur"
       display_error: "Un problème empêche l'affichage de cette version."
     shared:
+      more: "Plus"
       close: "Fermer"
       menu: "Menu"
       column_picker:

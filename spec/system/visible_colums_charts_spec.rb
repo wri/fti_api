@@ -82,6 +82,18 @@ RSpec.describe "Admin: Visible Columns and Charts", type: :system do
     expect(page).not_to have_selector("th.col-valid_count", visible: true)
   end
 
+  it "closes the column picker on Escape and on a click outside" do
+    open_column_picker
+    expect(page).to have_css(".column-picker__search")
+    find(".column-picker__search").send_keys(:escape)
+    expect(page).to have_no_css(".column-picker__menu")
+
+    open_column_picker
+    expect(page).to have_css(".column-picker__search")
+    find("#page_title").click
+    expect(page).to have_no_css(".column-picker__menu")
+  end
+
   def open_column_picker
     find(".column-picker summary").click
   end

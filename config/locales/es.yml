@@ -270,6 +270,7 @@ es:
       error: "Error"
       display_error: "Hay un problema al mostrar esta versión."
     shared:
+      more: "Más"
       close: "Cerrar"
       menu: "Menú"
       column_picker:
