@@ -686,20 +686,26 @@ a.table_tools_button,
     font-size: 12.5px;
     gap: 6px;
     line-height: 20px;
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
 
     &::after {
       @include chevron(down);
-    }
-
-    &[aria-expanded="true"] {
-      background: rgba(255, 255, 255, 0.6);
-      color: $gray-900;
     }
 
     &:focus-visible {
       box-shadow: $focus-ring;
       outline: none;
     }
+  }
+
+  [open] > .scope-more__toggle {
+    background: rgba(255, 255, 255, 0.6);
+    color: $gray-900;
   }
 
   // like the header's user menu: "More" ends the bar, so the menu opens to the left

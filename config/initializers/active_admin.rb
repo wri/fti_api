@@ -364,6 +364,7 @@ ActiveAdmin.before_load do |app|
   ActiveAdmin::ResourceDSL.include ActiveAdmin::ColumnPickerExtension::DSL
   ActiveAdmin::Resource.include ActiveAdmin::ColumnPickerExtension::Resource
   ActiveAdmin::Views::Pages::Index.prepend ActiveAdmin::ColumnPickerExtension::IndexPage
+  ActiveAdmin::Views::Scopes.prepend ActiveAdmin::ScopeMoreExtension
   ActiveAdmin::DSL.include ActiveAdmin::Paranoia::DSLExtension
   ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::Paranoia::IndexTableForExtension
   ActiveAdmin::Views::AttributesTable.prepend ActiveAdmin::Translations::TranslatedRowExtension

@@ -171,6 +171,5 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
       end
     end
     text_node helpers.render("active_admin/confirm_dialog")
-    div id: "admin-js-i18n", style: "display: none;", "data-more": I18n.t("active_admin.shared.more")
   end
 end
