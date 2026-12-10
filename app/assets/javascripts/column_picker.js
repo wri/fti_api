@@ -81,15 +81,6 @@ $(document).ready(function() {
 
   $picker.on('toggle', () => { if (picker.open) $picker.find('.column-picker__search').trigger('focus'); });
 
-  $(document).on('click keydown', event => {
-    if (!picker.open) return;
-    if (event.type === 'click' && !picker.contains(event.target)) picker.open = false;
-    if (event.key === 'Escape') {
-      picker.open = false;
-      $picker.find('summary').trigger('focus');
-    }
-  });
-
   // legend clicks toggle the matching checkbox, which shows or hides the column and the series
   if (chart) {
     chart.options.plugins.legend.onClick = (_event, legendItem) => {

@@ -265,11 +265,12 @@ es:
       view_mode: 'Modo de vista:'
       show_diff: 'Diff'
       show_old_new: 'Antiguo/Nuevo'
-      error: "Error"
-      display_error: "Hay un problema al mostrar esta versión."
       before_history: "Antes del historial registrado"
       before_history_hint: "Como estaba antes del cambio registrado más antiguo (%{date})"
+      error: "Error"
+      display_error: "Hay un problema al mostrar esta versión."
     shared:
+      more: "Más"
       close: "Cerrar"
       menu: "Menú"
       column_picker:

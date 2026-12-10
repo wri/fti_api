@@ -1,23 +1,6 @@
 // Below this width the main menu collapses behind the hamburger button
 $nav-breakpoint: 1300px;
 
-@mixin chevron($direction: down) {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  opacity: 0.55;
-  flex-shrink: 0;
-
-  @if $direction == down {
-    transform: translateY(-2px) rotate(45deg);
-  } @else {
-    transform: rotate(-45deg);
-  }
-}
-
 body.active_admin .custom_admin_header {
   position: sticky;
   top: 0;
@@ -143,27 +126,16 @@ body.active_admin .custom_admin_header {
 
   // Dropdowns
   li ul {
+    @include dropdown-panel;
     position: absolute;
     top: 100%;
     left: 0;
     z-index: 1010;
     min-width: 230px;
-    padding: 6px;
-    background: $surface;
-    border: 1px solid $border-color;
-    border-radius: 10px;
-    box-shadow: $shadow-lg;
     display: none;
 
     li > a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 10px;
-      border-radius: $radius-sm;
-      font-size: 13.5px;
-      white-space: nowrap;
+      @include dropdown-item;
 
       &.-with-children {
         cursor: default;

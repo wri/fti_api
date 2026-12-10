@@ -121,9 +121,29 @@ bin/dev
 
     bin/dev
 
+`bin/dev` starts the processes from `Procfile.dev` (Rails, the Postgres and Redis containers, Sidekiq).
+If [tmux](https://github.com/tmux/tmux) is installed it uses [Overmind](https://github.com/DarthSim/overmind)
+(the `overmind` gem is installed on first run), otherwise foreman. Overmind runs every process in its own
+tmux window, so a single process can be restarted or debugged while the others keep running.
+
 ### Run only selected services: ###
 
-    bin/dev -m "redis=1,db=1,sidekiq=1"
+    bin/dev -l db,redis,sidekiq   # only these processes
+    bin/dev -x web                # all processes except web
+
+Without tmux (foreman) use `bin/dev -m "redis=1,db=1,sidekiq=1"` instead.
+
+### Restart or debug a single process: ###
+
+Run these in another terminal while `bin/dev` is running:
+
+    overmind restart web      # restart Rails only, e.g. after changing an initializer
+    overmind stop sidekiq     # stop one process; `overmind restart sidekiq` starts it again
+    overmind status           # list processes and whether they are running
+    overmind connect web      # attach to the Rails window
+
+`overmind connect web` gives you the interactive prompt when Rails stops at a `debugger` / `binding.irb` call.
+Detach with `Ctrl-b d`. `Ctrl-c` would kill the process, and when one process dies Overmind stops all the others.
 
 ### Load remote database locally
 

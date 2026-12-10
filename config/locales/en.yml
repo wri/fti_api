@@ -203,11 +203,12 @@ en:
       view_mode: 'View mode:'
       show_diff: 'Diff'
       show_old_new: 'Old/New'
-      error: "Error"
-      display_error: "There is a problem with displaying this version."
       before_history: "Before recorded history"
       before_history_hint: "As it was before the oldest recorded change (%{date})"
+      error: "Error"
+      display_error: "There is a problem with displaying this version."
     shared:
+      more: "More"
       close: "Close"
       menu: "Menu"
       column_picker:
