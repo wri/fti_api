@@ -1,5 +1,5 @@
-// Flat redefinitions of ActiveAdmin's mixins. Imported after active_admin/mixins
-// and before active_admin/base so every AA component is compiled with them.
+// Flat redefinitions of ActiveAdmin's mixins, then the theme's own shared mixins. Imported after
+// active_admin/mixins and before active_admin/base so every AA component is compiled with them.
 
 @mixin sans-family {
   font-family: $font-sans;
@@ -157,5 +157,49 @@
       outline: none;
       box-shadow: $focus-ring;
     }
+  }
+}
+
+// ---------------------------------------------------------------- Theme mixins
+
+@mixin chevron($direction: down) {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.55;
+  flex-shrink: 0;
+
+  @if $direction == down {
+    transform: translateY(-2px) rotate(45deg);
+  } @else {
+    transform: rotate(-45deg);
+  }
+}
+
+// The floating panel of a dropdown: header menus, batch actions, scopes "More", column picker
+@mixin dropdown-panel($padding: 6px) {
+  background: $surface;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  box-shadow: $shadow-lg;
+  padding: $padding;
+}
+
+@mixin dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: $radius-sm;
+  font-size: 13.5px;
+  white-space: nowrap;
+
+  &:hover {
+    background: $gray-100;
+    color: $gray-900;
   }
 }

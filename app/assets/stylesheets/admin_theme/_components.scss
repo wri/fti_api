@@ -556,12 +556,8 @@ form.filter_form {
   }
 
   .dropdown_menu_list_wrapper {
-    background: $surface;
-    border: 1px solid $border-color;
-    border-radius: 10px;
-    box-shadow: $shadow-lg;
+    @include dropdown-panel;
     margin-top: 4px;
-    padding: 6px;
 
     .dropdown_menu_list {
       background: transparent;
@@ -573,14 +569,10 @@ form.filter_form {
         border: 0;
 
         a {
-          border-radius: $radius-sm;
+          @include dropdown-item;
           color: $gray-700;
-          font-size: 13px;
           font-weight: 500;
-          padding: 7px 12px;
-          text-align: left;
 
-          &:hover,
           &:active {
             background: $gray-100;
             color: $gray-900;
@@ -627,6 +619,24 @@ a.table_tools_button,
   padding-right: 26px !important;
 }
 
+// A scope in the segmented control, and the "More" toggle of scope_overflow.js
+@mixin segment-button {
+  background: transparent;
+  border: 0;
+  border-radius: $radius-sm;
+  box-shadow: none;
+  color: $gray-600;
+  font-weight: 500;
+  margin: 0;
+  padding: 4px 10px;
+  white-space: nowrap;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.6);
+    color: $gray-900;
+  }
+}
+
 .table_tools_segmented_control {
   display: inline-flex;
   flex-wrap: wrap;
@@ -641,26 +651,13 @@ a.table_tools_button,
     a.table_tools_button,
     &:first-child a,
     &:last-child a {
-      background: transparent;
-      border: 0;
-      border-radius: $radius-sm;
-      box-shadow: none;
-      color: $gray-600;
+      @include segment-button;
       display: block;
-      font-weight: 500;
-      margin: 0;
-      padding: 4px 10px;
-      white-space: nowrap;
 
       .count {
         color: $gray-400;
         font-weight: 400;
         margin-left: 2px;
-      }
-
-      &:hover {
-        background: rgba(255, 255, 255, 0.6);
-        color: $gray-900;
       }
     }
 
@@ -682,31 +679,18 @@ a.table_tools_button,
   position: relative;
 
   .scope-more__toggle {
+    @include segment-button;
     align-items: center;
-    background: transparent;
-    border: 0;
-    border-radius: $radius-sm;
-    box-shadow: none;
-    color: $gray-600;
     cursor: pointer;
     display: inline-flex;
     font-size: 12.5px;
-    font-weight: 500;
     gap: 6px;
     line-height: 20px;
-    margin: 0;
-    padding: 4px 10px;
 
     &::after {
-      border-bottom: 1.5px solid currentColor;
-      border-right: 1.5px solid currentColor;
-      content: "";
-      height: 5px;
-      transform: translateY(-2px) rotate(45deg);
-      width: 5px;
+      @include chevron(down);
     }
 
-    &:not(.disabled):hover,
     &[aria-expanded="true"] {
       background: rgba(255, 255, 255, 0.6);
       color: $gray-900;
@@ -720,34 +704,19 @@ a.table_tools_button,
 
   // like the header's user menu: "More" ends the bar, so the menu opens to the left
   .scope-more__menu {
+    @include dropdown-panel;
     animation: admin-header-dropdown-in 0.12s ease-out;
-    background: $surface;
-    border: 1px solid $border-color;
-    border-radius: 10px;
-    box-shadow: $shadow-lg;
-    left: auto;
     list-style: none;
     margin: 0;
     min-width: 220px;
-    padding: 6px;
     position: absolute;
     right: 0;
     top: calc(100% + 6px);
     z-index: 950;
 
     li a.table_tools_button {
+      @include dropdown-item;
       align-items: baseline;
-      border-radius: $radius-sm;
-      display: flex;
-      font-size: 13.5px;
-      gap: 12px;
-      justify-content: space-between;
-      padding: 8px 10px;
-      white-space: nowrap;
-
-      &:hover {
-        background: $gray-100;
-      }
     }
   }
 }
@@ -802,10 +771,8 @@ a.table_tools_button,
 }
 
 .column-picker__menu {
-  background: $surface;
-  border: 1px solid $border-color;
-  border-radius: $radius;
-  box-shadow: $shadow-lg;
+  @include dropdown-panel($padding: 0);
+  animation: admin-header-dropdown-in 0.12s ease-out;
   margin-top: 6px;
   position: absolute;
   right: 0;
