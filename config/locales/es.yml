@@ -272,6 +272,12 @@ es:
     shared:
       close: "Cerrar"
       menu: "Menú"
+      column_picker:
+        columns: "Columnas"
+        search: "Buscar columnas…"
+        show_all: "Mostrar todas"
+        hide_all: "Ocultar todas"
+        reset: "Restablecer"
       translated_fields: 'Campos traducidos'
       monitor_details: 'Detalles del monitor'
       edit_report: 'Editar informe'

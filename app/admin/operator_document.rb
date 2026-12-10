@@ -159,15 +159,17 @@ ActiveAdmin.register OperatorDocument do
     column :response_date
   end
 
+  column_picker
+
   index do
     selectable_column
     column :public
     tag_column :status, &:detailed_status
     column :id
-    column I18n.t("activerecord.models.country.one") do |od|
+    column I18n.t("activerecord.models.country.one"), class: "col-country" do |od|
       od.required_operator_document.country
     end
-    column I18n.t("active_admin.operator_documents_page.required"), :required_operator_document, sortable: "required_operator_document_id" do |od|
+    column I18n.t("active_admin.operator_documents_page.required"), :required_operator_document, sortable: "required_operator_document_id", class: "col-required_operator_document" do |od|
       if od.required_operator_document.present?
         link_to od.required_operator_document.name, admin_required_operator_document_path(od.required_operator_document)
       else
@@ -183,7 +185,7 @@ ActiveAdmin.register OperatorDocument do
         Fmu.unscoped.find(od.fmu_id).name
       end
     end
-    column I18n.t("active_admin.operator_documents_page.legal_category") do |od|
+    column I18n.t("active_admin.operator_documents_page.legal_category"), class: "col-legal_category" do |od|
       if od.required_operator_document.present?
         od.required_operator_document.required_operator_document_group.name
       else
@@ -197,14 +199,14 @@ ActiveAdmin.register OperatorDocument do
     column :created_at
     column :uploaded_by
     column :source
-    column I18n.t("active_admin.operator_documents_page.attachment") do |od|
+    column I18n.t("active_admin.operator_documents_page.attachment"), class: "col-attachment" do |od|
       if od&.document_file&.attachment
         link_to od.document_file.attachment.identifier, od.document_file.attachment.url
       elsif od.reason.present?
         I18n.t("active_admin.operator_documents_page.non_applicable")
       end
     end
-    column I18n.t("active_admin.operator_documents_page.annexes") do |od|
+    column I18n.t("active_admin.operator_documents_page.annexes"), class: "col-annexes" do |od|
       links = []
       od.operator_document_annexes.each { |a| links << link_to(a.id, admin_operator_document_annex_path(a)) }
       safe_join(links, ", ")

@@ -358,6 +358,12 @@ end
 ActiveAdmin.before_load do |app|
   ActiveAdmin::Views::Pages::Show.prepend ActiveAdmin::PaperTrail::ShowPageExtension
   ActiveAdmin::ResourceDSL.include ActiveAdmin::DependentFiltersExtension
+  ActiveAdmin::ResourceDSL.include ActiveAdmin::IndexChartExtension::DSL
+  ActiveAdmin::Resource.include ActiveAdmin::IndexChartExtension::Resource
+  ActiveAdmin::Views::Pages::Index.prepend ActiveAdmin::IndexChartExtension::IndexPage
+  ActiveAdmin::ResourceDSL.include ActiveAdmin::ColumnPickerExtension::DSL
+  ActiveAdmin::Resource.include ActiveAdmin::ColumnPickerExtension::Resource
+  ActiveAdmin::Views::Pages::Index.prepend ActiveAdmin::ColumnPickerExtension::IndexPage
   ActiveAdmin::DSL.include ActiveAdmin::Paranoia::DSLExtension
   ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::Paranoia::IndexTableForExtension
   ActiveAdmin::Views::AttributesTable.prepend ActiveAdmin::Translations::TranslatedRowExtension
