@@ -135,7 +135,8 @@ ActiveAdmin.setup do |config|
   #
   # Enable and disable Batch Actions
   #
-  config.batch_actions = true
+  # opt in per resource: batch actions need selectable_column in its index
+  config.batch_actions = false
 
   # == Controller Filters
   #

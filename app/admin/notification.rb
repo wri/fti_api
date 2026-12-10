@@ -5,6 +5,8 @@ ActiveAdmin.register Notification do
 
   menu false
 
+  config.batch_actions = true
+
   scope :newly_created
   scope :seen
   scope :dismissed

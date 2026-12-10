@@ -30,6 +30,7 @@ ActiveAdmin.register Observation do
   config.order_clause
   config.per_page = per_page
   config.sort_order = "updated_at_desc"
+  config.batch_actions = true
 
   before_action only: :index do
     if per_page.include? params[:per_page].to_i
