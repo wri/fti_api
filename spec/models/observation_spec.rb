@@ -573,11 +573,11 @@ RSpec.describe Observation, type: :model do
 
   describe "Class methods" do
     describe "#translated_types" do
-      it "return all the translations of the types" do
-        translations =
-          Observation.observation_types.map { |t| [I18n.t("observation_types.#{t.first}", default: t.first), t.first.camelize] }
-
-        expect(Observation.translated_types).to eql translations
+      it "returns translated labels with the enum keys" do
+        I18n.with_locale(:fr) do
+          expect(Observation.translated_types.map(&:last)).to eq(Observation.observation_types.keys)
+          expect(Observation.translated_types).to include([I18n.t("observation_types.government"), "government"])
+        end
       end
     end
   end

@@ -128,7 +128,11 @@ class Operator < ApplicationRecord
     end
 
     def translated_types
-      types.map { |t| [I18n.t("operator_types.#{t}", default: t), t.camelize] }
+      types.map { |t| [translated_type(t), t] }
+    end
+
+    def translated_type(type)
+      type.presence && I18n.t("operator_types.#{type}", default: type)
     end
   end
 

@@ -24,7 +24,7 @@ ActiveAdmin.register UploadedDocument do
 
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
-    f.inputs "Uploaded Document Details" do
+    f.inputs I18n.t("active_admin.details", model: f.object.class.model_name.human) do
       f.input :name
       f.input :author
       f.input :caption

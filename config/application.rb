@@ -32,7 +32,9 @@ module FtiApi
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
-    config.autoload_lib(ignore: %w[tasks rack])
+    config.autoload_lib(ignore: %w[tasks rack active_admin])
+    # ActiveAdmin patches are prepended to gem classes on every reload, so they must not be reloadable
+    Rails.autoloaders.once.push_dir(Rails.root.join("lib/active_admin"), namespace: ActiveAdmin)
 
     # for paper trail versioning
     # TODO: switch paper_trail to jsonb columns instead of text columns and yaml serialization

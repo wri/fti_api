@@ -1,0 +1,18 @@
+<details class="column-picker" data-light-dismiss data-page="<%= local_assigns.fetch(:page, controller_name) %>" data-default-columns="<%= local_assigns[:default_columns].to_json %>">
+  <summary class="column-picker__toggle">
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 2.5h12v11H2zM6 2.5v11M10 2.5v11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+    <%= t("active_admin.shared.column_picker.columns") %>
+    <span class="column-picker__count"></span>
+  </summary>
+  <div class="column-picker__menu">
+    <div class="column-picker__header">
+      <input type="search" class="column-picker__search" placeholder="<%= t("active_admin.shared.column_picker.search") %>" autocomplete="off">
+      <div class="column-picker__actions">
+        <button type="button" data-column-picker="show_all"><%= t("active_admin.shared.column_picker.show_all") %></button>
+        <button type="button" data-column-picker="hide_all"><%= t("active_admin.shared.column_picker.hide_all") %></button>
+        <button type="button" data-column-picker="reset"><%= t("active_admin.shared.column_picker.reset") %></button>
+      </div>
+    </div>
+    <div class="column-picker__list"></div>
+  </div>
+</details>

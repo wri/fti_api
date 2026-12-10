@@ -1,0 +1,12 @@
+<%# Styled replacement for the browser confirm() popup, cloned by confirm_dialog.js %>
+<template id="confirm-dialog-template">
+  <dialog class="confirm-dialog">
+    <form method="dialog">
+      <p class="confirm-dialog__message"></p>
+      <div class="confirm-dialog__actions">
+        <button value="cancel" class="confirm-dialog__cancel"><%= t("active_admin.cancel") %></button>
+        <button value="ok" class="confirm-dialog__ok" data-delete-label="<%= t("active_admin.delete") %>">OK</button>
+      </div>
+    </form>
+  </dialog>
+</template>

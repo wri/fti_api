@@ -6,7 +6,7 @@ ActiveAdmin.setup do |config|
   # Set the title that is displayed on the main layout
   # for each of the active admin pages.
   #
-  config.site_title = "Fti API"
+  config.site_title = "OTP Backoffice"
 
   # Set the link url for the title. For example, to take
   # users to your main site. Defaults to no link.
@@ -135,7 +135,8 @@ ActiveAdmin.setup do |config|
   #
   # Enable and disable Batch Actions
   #
-  config.batch_actions = true
+  # opt in per resource: batch actions need selectable_column in its index
+  config.batch_actions = false
 
   # == Controller Filters
   #
@@ -358,10 +359,23 @@ end
 ActiveAdmin.before_load do |app|
   ActiveAdmin::Views::Pages::Show.prepend ActiveAdmin::PaperTrail::ShowPageExtension
   ActiveAdmin::ResourceDSL.include ActiveAdmin::DependentFiltersExtension
+  ActiveAdmin::ResourceDSL.include ActiveAdmin::IndexChartExtension::DSL
+  ActiveAdmin::Resource.include ActiveAdmin::IndexChartExtension::Resource
+  ActiveAdmin::Views::Pages::Index.prepend ActiveAdmin::IndexChartExtension::IndexPage
+  ActiveAdmin::ResourceDSL.include ActiveAdmin::ColumnPickerExtension::DSL
+  ActiveAdmin::Resource.include ActiveAdmin::ColumnPickerExtension::Resource
+  ActiveAdmin::Views::Pages::Index.prepend ActiveAdmin::ColumnPickerExtension::IndexPage
+  ActiveAdmin::Views::Scopes.prepend ActiveAdmin::ScopeMoreExtension
   ActiveAdmin::DSL.include ActiveAdmin::Paranoia::DSLExtension
   ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::Paranoia::IndexTableForExtension
   ActiveAdmin::Views::AttributesTable.prepend ActiveAdmin::Translations::TranslatedRowExtension
   ActiveAdmin::Views::ActiveFiltersSidebarContent.prepend ActiveAdmin::ActiveFiltersSidebarExtension
+  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FontPreloadExtension
+  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FlashToastsExtension
+  ActiveAdmin::Views::PaginatedCollection.prepend ActiveAdmin::GoToPageExtension
+  ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::CellClampExtension
+  ActiveAdmin::ViewHelpers::DisplayHelper.prepend ActiveAdmin::EnumFormatExtension
+  ActiveAdminAddons::TagBuilder.prepend ActiveAdmin::TagLabelExtension
 end
 
 ActiveAdmin.after_load do |app|
