@@ -1,11 +1,9 @@
 // Keeps index scopes on one line: scopes that don't fit move into the "More" dropdown ending the bar
 // (active_admin/resource/_scope_more). The selected scope always stays in the bar.
 $(document).ready(function() {
-  document.querySelectorAll('.table_tools .scopes ul.table_tools_segmented_control').forEach(bar => {
-    const more = bar.querySelector(':scope > .scope-more');
+  document.querySelectorAll('.table_tools .scope-more').forEach(more => {
+    const bar = more.parentElement;
     const scopes = [...bar.children].filter(scope => scope !== more);
-    if (!more || scopes.length < 3) return;
-
     const dropdown = more.querySelector('details');
     const menu = more.querySelector('.scope-more__menu');
     const fits = () => more.offsetTop === scopes[0].offsetTop;
@@ -22,15 +20,6 @@ $(document).ready(function() {
       }
       more.hidden = menu.children.length === 0;
     }
-
-    $(document).on('click keydown', event => {
-      if (!dropdown.open) return;
-      if (event.type === 'click' && !more.contains(event.target)) dropdown.open = false;
-      if (event.key === 'Escape') {
-        dropdown.open = false;
-        $(dropdown).find('summary').trigger('focus');
-      }
-    });
 
     // relayout only on width changes; layout() itself changes the toolbar height
     let frame = null;

@@ -35,7 +35,14 @@ RSpec.describe "Admin: scopes that don't fit on one line", type: :system do
     visit "/admin/categories"
 
     expect(page).to have_css(".table_tools_segmented_control li.scope", minimum: 3)
-    expect(page).to have_no_css(".scope-more")
+    expect(page).to have_css(".scope-more", visible: :hidden)
+  end
+
+  it "does not add More to bars with fewer than 3 scopes" do
+    visit "/admin/users"
+
+    expect(page).to have_css(".table_tools_segmented_control li.scope", count: 2)
+    expect(page).to have_no_css(".scope-more", visible: :all)
   end
 
   def open_more
