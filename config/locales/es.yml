@@ -175,6 +175,7 @@ es:
       multiple: "Mostrando %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> de <b>%{total}</b> en total"
       multiple_without_total: "Mostrando %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b>"
       per_page: "Por página: "
+      go_to_page: "Ir a la página"
       entry:
         one: "entrada"
         other: "entradas"
@@ -603,8 +604,6 @@ es:
       .shx — formato de índice shape; un índice posicional de la geometría de la característica para permitir búsquedas rápidas hacia adelante y hacia atrás {content-type: x-gis/x-shapefile}\\n
       .dbf — formato de atributo; atributos columnarios para cada shape, en formato dBase IV {content-type: application/octet-stream OR text/plain}\\n
       .prj — descripción de proyección, usando una representación de texto conocida de sistemas de referencia de coordenadas {content-type: text/plain OR application/text}"
-    js:
-      jump_to_page: 'Ir a página'
     sawmills_page:
       confirm_activate: "¿Seguro que quieres ACTIVAR el aserradero %{name}?"
     cms:

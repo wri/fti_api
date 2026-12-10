@@ -128,6 +128,7 @@ en:
       multiple: "Displaying %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> of <b>%{total}</b> in total"
       multiple_without_total: "Displaying %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b>"
       per_page: "Per page: "
+      go_to_page: "Go to page"
       entry:
         one: "entry"
         other: "entries"
@@ -540,8 +541,6 @@ en:
       .shx — shape index format; a positional index of the feature geometry to allow seeking forwards and backwards quickly {content-type: x-gis/x-shapefile}\\n
       .dbf — attribute format; columnar attributes for each shape, in dBase IV format {content-type: application/octet-stream OR text/plain}\\n
       .prj — projection description, using a well-known text representation of coordinate reference systems {content-type: text/plain OR application/text}"
-    js:
-      jump_to_page: 'Jump to page'
     sawmills_page:
       confirm_activate: "Are you sure you want to ACTIVATE the sawmill %{name}?"
     cms:
