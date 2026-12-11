@@ -615,10 +615,10 @@ en:
       observation_report_observer: Observation report observer  #g
       observation_report_statistic: Observation report statistic  #g
       observation_statistic: Observation statistic  #g
-      observer: Observer  #g
+      observer: Monitor
       observer/translation: Observer/translation  #g
       observer_observation: Observer observation  #g
-      operator: Operator  #g
+      operator: Producer
       operator_document: Operator document  #g
       operator_document_annex: Operator document annex  #g
       operator_document_country: Operator document country  #g

@@ -686,10 +686,10 @@ es:
       observation_report_observer: Observador de informe de observación
       observation_report_statistic: Estadística de informe de observación
       observation_statistic: Estadística de observación
-      observer: Observador
+      observer: Monitor
       observer/translation: Traducción de observador
       observer_observation: Observación de observador
-      operator: Operador
+      operator: Productor
       operator_document: Documento de operador
       operator_document_annex: Anexo de documento de operador
       operator_document_country: País de documento de operador
