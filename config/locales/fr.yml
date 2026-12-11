@@ -301,7 +301,7 @@ fr:
       user_activated: 'User activated'
       user_deactivated: 'User deactivated'
       permissions_changed: 'Permissions changed'
-      operator_activated: 'Operator activated'
+      operator_activated: 'Exploitant activé'
       new_shape: 'Nouvelle forme'
       current_shape: 'Forme actuelle'
       perform_qc: 'Effectuer un contrôle qualité'
@@ -1873,7 +1873,7 @@ fr:
     ccf: 'Contrats de concession forestière'
 
   filters:
-    operator: 'Operateur'
+    operator: 'Exploitant'
     governance: 'Gouvernance'
     unknown: 'Inconnu'
     low: 'Faible'

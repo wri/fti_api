@@ -118,6 +118,6 @@ es:
       paragraph1: "Se ha creado un nuevo usuario %{user_role} a través del portal y necesita ser aprobado."
       paragraph2: "Para revisar el perfil y activar la cuenta, vaya a: %{link}"
     operator_created:
-      subject: "Nuevo operador creado"
-      paragraph1: "Se ha creado un nuevo operador a través del portal y necesita ser aprobado."
+      subject: "Nuevo productor creado"
+      paragraph1: "Se ha creado un nuevo productor a través del portal y necesita ser aprobado."
       paragraph2: "Para revisar el perfil y activar la cuenta, vaya a: %{link}"
