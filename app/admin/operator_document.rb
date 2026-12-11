@@ -6,6 +6,7 @@ ActiveAdmin.register OperatorDocument do
 
   menu false
   config.sort_order = "updated_at_desc"
+  config.batch_actions = true
 
   active_admin_paranoia
 

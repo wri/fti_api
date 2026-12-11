@@ -38,7 +38,7 @@ en:
     category_id: "Category"
     country_id: "Country"
     fmu_id: "FMU"
-    operator_id: "Operator"
+    operator_id: "Producer"
     severity_id: "Severity"
     subcategory_id: "Subcategory"
     observation_documents: "Evidence"
@@ -116,7 +116,7 @@ en:
       version_info: "Version info"
       dependent_filters: "Dependent filters"
       required_gov_documents: "Required government documents"
-      required_operator_documents: "Required operator documents"
+      required_operator_documents: "Required producer documents"
       producers: "Producers"
       subcategories: "Subcategories"
       laws: "Laws"
@@ -128,6 +128,7 @@ en:
       multiple: "Displaying %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> of <b>%{total}</b> in total"
       multiple_without_total: "Displaying %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b>"
       per_page: "Per page: "
+      go_to_page: "Go to page"
       entry:
         one: "entry"
         other: "entries"
@@ -253,7 +254,7 @@ en:
       user_activated: 'User activated'
       user_deactivated: 'User deactivated'
       permissions_changed: 'Permissions changed'
-      operator_activated: 'Operator activated'
+      operator_activated: 'Producer activated'
       new_shape: 'New shape'
       current_shape: 'Current shape'
       perform_qc: 'Perform Quality Control'
@@ -335,7 +336,7 @@ en:
       logout: 'Logout'
     dashboard_page:
       columns:
-        operator: 'Operator'
+        operator: 'Producer'
         name: 'Name'
         country: 'Country'
         countries: 'Countries'
@@ -390,7 +391,7 @@ en:
     observations_dashboard_page:
       name: 'Observations Dashboard'
       all_types: 'All Types'
-      all_operators: 'All Operators'
+      all_operators: 'All Producers'
       all_levels: 'All Levels'
       all_categories: 'All Categories'
       all_subcategories: 'All Subcategories'
@@ -407,7 +408,6 @@ en:
       confirm_delete: 'Are you sure you want to delete this FMU?'
       forest_type_warning: "Changing the forest type will update this FMU's document list. Documents that are not required for the new forest type will be removed, and any newly required documents will have to be provided."
     operator_page:
-      producer: 'Producer'
       producer_activated: 'Producer activated'
       producer_deactivated: 'Producer deactivated'
       confirm_deactivate: 'Are you sure you want to DEACTIVATE the producer %{name}?'
@@ -423,7 +423,7 @@ en:
       valid_documents: 'Valid Documents'
       pending_documents: 'Pending Documents'
       invalid_documents: 'Invalid Documents'
-      operator_details: 'Operator Details'
+      operator_details: 'Producer Details'
       fa_id: 'Forest Atlas UUID'
       score_history_table: 'Score History Table'
       remove_logo: 'Remove logo'
@@ -432,7 +432,7 @@ en:
     required_operator_document_page:
       exists: 'Exists'
       publication_authorization: 'Publication Authorization'
-      details: 'Required Operator Document Details'
+      details: 'Required Producer Document Details'
       validity: 'Validity (days)'
     operator_documents_page:
       confirm_private: 'Are you sure you want to make the selected documents PRIVATE?'
@@ -453,9 +453,9 @@ en:
       required: 'Required Document'
       attachment: 'Attachment'
       pending: 'Pending'
-      details: 'Operator Document Details'
+      details: 'Producer Document Details'
       annexes: 'Annexes'
-      operator_document_id: 'Operator Document ID'
+      operator_document_id: 'Producer Document ID'
       with_deleted: 'With deleted'
       reason_label: "Reason for putting document as “non applicable”"
       non_applicable: "Non applicable"
@@ -466,11 +466,11 @@ en:
       not_approved: 'Annex could not be approved'
       rejected: 'Annex rejected'
       not_rejected: 'Annex could not be rejected'
-      operator_document: 'Operator Document'
+      operator_document: 'Producer Document'
       orphaned: 'Orphaned'
       history_annexes: 'History Annexes'
       history_version: 'History version'
-      details: 'Operator Document Annex Details'
+      details: 'Producer Document Annex Details'
       comment: 'Reason for rejection'
     observations_page:
       not_modified: 'Observation NOT modified'
@@ -540,8 +540,6 @@ en:
       .shx — shape index format; a positional index of the feature geometry to allow seeking forwards and backwards quickly {content-type: x-gis/x-shapefile}\\n
       .dbf — attribute format; columnar attributes for each shape, in dBase IV format {content-type: application/octet-stream OR text/plain}\\n
       .prj — projection description, using a well-known text representation of coordinate reference systems {content-type: text/plain OR application/text}"
-    js:
-      jump_to_page: 'Jump to page'
     sawmills_page:
       confirm_activate: "Are you sure you want to ACTIVATE the sawmill %{name}?"
     cms:
@@ -592,14 +590,14 @@ en:
         one: FMU  #g
         other: FMUs
       fmu/translation: FMU/translation  #g
-      fmu_operator: FMU operator  #g
+      fmu_operator: FMU producer
       gov_document: Gov document  #g
       gov_file: Gov file  #g
       government: Government  #g
       government/translation: Government/translation  #g
       governments_observation: Governments observation  #g
       habtm_countries: Habtm countries  #g
-      habtm_observers: Habtm observers  #g
+      habtm_observers: Habtm monitors
       holding: Holding  #g
       how_to: How to  #g
       how_to/translation: How to/translation  #g
@@ -612,23 +610,23 @@ en:
       observation/translation: Observation/translation  #g
       observation_document: Observation document  #g
       observation_history: Observation history  #g
-      observation_operator: Observation operator  #g
+      observation_operator: Observation producer
       observation_report: Observation report  #g
-      observation_report_observer: Observation report observer  #g
+      observation_report_observer: Observation report monitor
       observation_report_statistic: Observation report statistic  #g
       observation_statistic: Observation statistic  #g
-      observer: Observer  #g
-      observer/translation: Observer/translation  #g
-      observer_observation: Observer observation  #g
-      operator: Operator  #g
-      operator_document: Operator document  #g
-      operator_document_annex: Operator document annex  #g
-      operator_document_country: Operator document country  #g
-      operator_document_country_history: Operator document country history  #g
-      operator_document_fmu: Operator document FMU  #g
-      operator_document_fmu_history: Operator document FMU history  #g
-      operator_document_history: Operator document history  #g
-      operator_document_statistic: Operator document statistic  #g
+      observer: Monitor
+      observer/translation: Monitor/translation
+      observer_observation: Monitor observation
+      operator: Producer
+      operator_document: Producer document
+      operator_document_annex: Producer document annex
+      operator_document_country: Producer document country
+      operator_document_country_history: Producer document country history
+      operator_document_fmu: Producer document FMU
+      operator_document_fmu_history: Producer document FMU history
+      operator_document_history: Producer document history
+      operator_document_statistic: Producer document statistic
       paper_trail/version: Paper trail/version  #g
       partner: Partner  #g
       protected_area: Protected Area  #g
@@ -636,17 +634,17 @@ en:
       required_gov_document/translation: Required gov document/translation  #g
       required_gov_document_group: Required gov document group  #g
       required_gov_document_group/translation: Required gov document group/translation  #g
-      required_operator_document: Required operator document  #g
-      required_operator_document/translation: Required operator document/translation  #g
-      required_operator_document_country: Required operator document country  #g
-      required_operator_document_fmu: Required operator document FMU  #g
+      required_operator_document: Required producer document
+      required_operator_document/translation: Required producer document/translation
+      required_operator_document_country: Required producer document country
+      required_operator_document_fmu: Required producer document FMU
       required_operator_document_group:
-        one: Required operator document group
-        other : Required operator document groups
-      required_operator_document_group/translation: Required operator document group/translation  #g
+        one: Required producer document group
+        other : Required producer document groups
+      required_operator_document_group/translation: Required producer document group/translation
       sawmill: Sawmill  #g
-      score_operator_document: Score operator document  #g
-      score_operator_observation: Score operator observation  #g
+      score_operator_document: Score producer document
+      score_operator_observation: Score producer observation
       severity: Severity  #g
       severity/translation: Severity/translation  #g
       species: Species  #g
@@ -721,7 +719,7 @@ en:
         country_centroid: Country centroid  #g
         country_links: Country links  #g
         country_vpas: Country vpas  #g
-        fa_operators: Fa operators  #g
+        fa_operators: Fa producers
         fmus: FMUs  #g
         gov_documents: Gov documents  #g
         governments: Governments  #g
@@ -729,14 +727,14 @@ en:
         iso: Iso  #g
         laws: Laws  #g
         observations: Observations  #g
-        observers: Observers  #g
-        operators: Operators  #g
+        observers: Monitors
+        operators: Producers
         percentage_valid_documents: Percentage valid documents  #g
         region_centroid: Region centroid  #g
         region_iso: Region iso  #g
         region_name: Region name  #g
         required_gov_documents: Required gov documents  #g
-        required_operator_documents: Required operator documents  #g
+        required_operator_documents: Required producer documents
         species: Species  #g
         species_countries: Species countries  #g
         translations: Translations  #g
@@ -788,15 +786,15 @@ en:
         country: :activerecord.models.country  #g
         deleted_at: Deleted at  #g
         fmu_operator: :activerecord.models.fmu_operator  #g
-        fmu_operators: FMU operators  #g
+        fmu_operators: FMU producers
         forest_type: Forest type  #g
         geojson: "GeoJSON"
         geometry: Geometry  #g
         name: Name
         observations: Observations  #g
         operator: :activerecord.models.operator  #g
-        operator_document_fmus: Operator document FMUs  #g
-        operators: Operators  #g
+        operator_document_fmus: Producer document FMUs
+        operators: Producers
 
       fmu_operator:
         current: Current  #g
@@ -854,7 +852,7 @@ en:
 
       holding:
         name: Name  #g
-        operators: Operators  #g
+        operators: Producers
 
       law:
         apv: 'Indicator APV'
@@ -905,15 +903,15 @@ en:
         modified_user: :activerecord.models.modified_user  #g
         monitor_comment: Monitor comment  #g
         observation_documents: Observation documents  #g
-        observation_operators: Observation operators  #g
+        observation_operators: Observation producers
         observation_report: :activerecord.models.observation_report  #g
         observation_type: Observation type  #g
-        observer_observations: Observer observations  #g
-        observers: Observers  #g
+        observer_observations: Monitor observations
+        observers: Monitors
         operator: :activerecord.models.operator  #g
         publication_date: Publication date  #g
         pv: "PV"
-        relevant_operators: Relevant operators  #g
+        relevant_operators: Relevant producers
         severity: :activerecord.models.severity  #g
         species: Species  #g
         species_observations: Species observations  #g
@@ -977,9 +975,9 @@ en:
       observation_report:
         attachment: Attachment  #g
         deleted_at: Deleted at  #g
-        observation_report_observers: Observation report observers  #g
+        observation_report_observers: Observation report monitors
         observations: Observations  #g
-        observers: Observers  #g
+        observers: Monitors
         publication_date: Publication date  #g
         title: Title  #g
         user: :activerecord.models.user  #g
@@ -1029,11 +1027,11 @@ en:
         information_name: Information name  #g
         information_phone: Information phone  #g
         is_active: Is active  #g
-        observation_report_observers: Observation report observers  #g
+        observation_report_observers: Observation report monitors
         observation_reports: Observation reports  #g
         observations: Observations  #g
-        observer_observations: Observer observations  #g
-        observer_type: Observer type  #g
+        observer_observations: Monitor observations
+        observer_type: Monitor type
         organization_type: Organization type  #g
         public_info: Public info  #g
         translations: Translations  #g
@@ -1047,34 +1045,34 @@ en:
 
       operator:
         address: Address  #g
-        all_fmu_operators: All FMU operators  #g
+        all_fmu_operators: All FMU producers
         all_fmus: All FMUs  #g
         all_observations: All observations  #g
-        all_operator_documents: All operator documents  #g
+        all_operator_documents: All producer documents
         approved: Approved  #g
         country: :activerecord.models.country  #g
         country_doc_rank: Country doc rank  #g
-        country_operators: Country operators  #g
+        country_operators: Country producers
         details: 'Details'
-        fmu_operators: FMU operators  #g
+        fmu_operators: FMU producers
         fmus: "FMUs"
         holding: :activerecord.models.holding  #g
         is_active: Is active  #g
         logo: Logo  #g
         name: 'Name'
         observations: Observations  #g
-        operator_document_countries: Operator document countries  #g
-        operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document FMU histories  #g
-        operator_document_fmus: Operator document FMUs  #g
-        operator_document_histories: Operator document histories  #g
-        operator_documents: Operator documents  #g
-        operator_type: Operator type  #g
+        operator_document_countries: Producer document countries
+        operator_document_country_histories: Producer document country histories
+        operator_document_fmu_histories: Producer document FMU histories
+        operator_document_fmus: Producer document FMUs
+        operator_document_histories: Producer document histories
+        operator_documents: Producer documents
+        operator_type: Producer type
         sawmills: Sawmills  #g
         score_operator_document: :activerecord.models.score_operator_document  #g
-        score_operator_documents: Score operator documents  #g
+        score_operator_documents: Score producer documents
         score_operator_observation: :activerecord.models.score_operator_observation  #g
-        score_operator_observations: Score operator observations  #g
+        score_operator_observations: Score producer observations
         users: Users  #g
         website: Website  #g
 
@@ -1086,7 +1084,7 @@ en:
         fmu: :activerecord.models.fmu  #g
         notifications: Notifications  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Operator document annexes  #g
+        operator_document_annexes: Producer document annexes
         public: Public  #g
         reason: Reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1137,7 +1135,7 @@ en:
         fmu: :activerecord.models.fmu  #g
         notifications: Notifications  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Operator document annexes  #g
+        operator_document_annexes: Producer document annexes
         public: public  #g
         reason: reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1158,9 +1156,9 @@ en:
         fmu: :activerecord.models.fmu  #g
         operator: :activerecord.models.operator  #g
         operator_document: :activerecord.models.operator_document  #g
-        operator_document_annexes: Operator document annexes  #g
-        operator_document_created_at: Operator document created at  #g
-        operator_document_updated_at: Operator document updated at  #g
+        operator_document_annexes: Producer document annexes
+        operator_document_created_at: Producer document created at
+        operator_document_updated_at: Producer document updated at
         public: Public  #g
         reason: Reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1180,7 +1178,7 @@ en:
         fmu: :activerecord.models.fmu  #g
         notifications: Notifications  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Operator document annexes  #g
+        operator_document_annexes: Producer document annexes
         public: public  #g
         reason: reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1201,9 +1199,9 @@ en:
         fmu: :activerecord.models.fmu  #g
         operator: :activerecord.models.operator  #g
         operator_document: :activerecord.models.operator_document  #g
-        operator_document_annexes: Operator document annexes  #g
-        operator_document_created_at: Operator document created at  #g
-        operator_document_updated_at: Operator document updated at  #g
+        operator_document_annexes: Producer document annexes
+        operator_document_created_at: Producer document created at
+        operator_document_updated_at: Producer document updated at
         public: public  #g
         reason: Reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1223,9 +1221,9 @@ en:
         fmu: :activerecord.models.fmu  #g
         operator: :activerecord.models.operator  #g
         operator_document: :activerecord.models.operator_document  #g
-        operator_document_annexes: Operator document annexes  #g
-        operator_document_created_at: Operator document created at  #g
-        operator_document_updated_at: Operator document updated at  #g
+        operator_document_annexes: Producer document annexes
+        operator_document_created_at: Producer document created at
+        operator_document_updated_at: Producer document updated at
         public: Public  #g
         reason: Reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1313,12 +1311,12 @@ en:
         country: :activerecord.models.country  #g
         deleted_at: Deleted at  #g
         forest_types: Forest types  #g
-        operator_document_countries: Operator document countries  #g
-        operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document FMU histories  #g
-        operator_document_fmus: Operator document FMUs  #g
-        operator_document_histories: Operator document histories  #g
-        operator_documents: Operator documents  #g
+        operator_document_countries: Producer document countries
+        operator_document_country_histories: Producer document country histories
+        operator_document_fmu_histories: Producer document FMU histories
+        operator_document_fmus: Producer document FMUs
+        operator_document_histories: Producer document histories
+        operator_documents: Producer documents
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_period: Valid period  #g
         explanation: Explanation  #g
@@ -1331,12 +1329,12 @@ en:
         country: :activerecord.models.country  #g
         deleted_at: Deleted at  #g
         forest_types: Forest types  #g
-        operator_document_countries: Operator document countries  #g
-        operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document FMU histories  #g
-        operator_document_fmus: Operator document FMUs  #g
-        operator_document_histories: Operator document histories  #g
-        operator_documents: Operator documents  #g
+        operator_document_countries: Producer document countries
+        operator_document_country_histories: Producer document country histories
+        operator_document_fmu_histories: Producer document FMU histories
+        operator_document_fmus: Producer document FMUs
+        operator_document_histories: Producer document histories
+        operator_documents: Producer documents
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_period: Valid period  #g
 
@@ -1346,19 +1344,19 @@ en:
         deleted_at: Deleted at  #g
         forest_types: Forest types  #g
         name: Name  #g
-        operator_document_countries: Operator document countries  #g
-        operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document FMU histories  #g
-        operator_document_fmus: Operator document FMUs  #g
-        operator_document_histories: Operator document histories  #g
-        operator_documents: Operator documents  #g
+        operator_document_countries: Producer document countries
+        operator_document_country_histories: Producer document country histories
+        operator_document_fmu_histories: Producer document FMU histories
+        operator_document_fmus: Producer document FMUs
+        operator_document_histories: Producer document histories
+        operator_documents: Producer documents
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_period: Valid period  #g
 
       required_operator_document_group:
-        required_operator_document_countries: Required operator document countries  #g
-        required_operator_document_fmus: Required operator document FMUs  #g
-        required_operator_documents: Required operator documents  #g
+        required_operator_document_countries: Required producer document countries
+        required_operator_document_fmus: Required producer document FMUs
+        required_operator_documents: Required producer documents
 
       required_operator_document_group/translation:
         name: :active_record.attributes.required_operator_document_group.name
@@ -1449,14 +1447,14 @@ en:
         last_sign_in_at: Last sign in at  #g
         last_sign_in_ip: Last sign in ip  #g
         locale: Locale  #g
-        managed_observers: Managed observers  #g
+        managed_observers: Managed monitors
         responsible_for_countries: Responsible for countries
         observation_documents: Observation documents  #g
         observation_reports: Observation reports  #g
         observations: Observations  #g
         observer: :activerecord.models.observer  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Operator document annexes  #g
+        operator_document_annexes: Producer document annexes
         permissions_accepted: Permissions accepted  #g
         permissions_request: Permissions request  #g
         remember_created_at: Remember created at  #g
@@ -1773,7 +1771,7 @@ en:
     admin: 'Admin'
     ngo: 'NGO'
     user: 'User'
-    operator: 'Operator'
+    operator: 'Producer'
     add_other_domain: 'Add a new domain'
     no_entries: 'No entries'
     select_file: 'Select file'
@@ -1796,11 +1794,11 @@ en:
     observations: 'Observations'
     species: 'Species'
     administration: 'Admin'
-    operators: 'Operators'
+    operators: 'Producers'
     observers: 'Monitors'
     laws: 'Laws'
     governments: 'Governments'
-    annex_operators: 'Annex (operators)'
+    annex_operators: 'Annex (producers)'
     annex_governances: 'Annex (governance)'
 
   users:
@@ -1824,7 +1822,7 @@ en:
     species: 'Species'
 
   operators:
-    operators: 'Operators'
+    operators: 'Producers'
 
   observers:
     observers: 'Monitors'
@@ -1839,7 +1837,7 @@ en:
     governments: 'Governments'
 
   annex_operators:
-    annex_operators: 'Annex (operators)'
+    annex_operators: 'Annex (producers)'
 
   annex_governances:
     annex_governances: 'Annex (governance)'
@@ -1916,7 +1914,7 @@ en:
     ccf: 'Forest Concession Contracts'
 
   filters:
-    operator: 'Operator'
+    operator: 'Producer'
     governance: 'Governance'
     unknown: 'Unknown'
     low: 'Low'

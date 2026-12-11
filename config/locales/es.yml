@@ -15,7 +15,7 @@ es:
     image: "Imagen"
     date: "Fecha"
     country: "País"
-    operator: "Operador"
+    operator: "Productor"
     type: "Tipo"
     admin_comment: "Comentario del administrador"
     map: "Mapa"
@@ -80,13 +80,13 @@ es:
     category_id: "Categoría"
     country_id: "País"
     fmu_id: "UGF"
-    operator_id: "Operador"
+    operator_id: "Productor"
     severity_id: "Gravedad"
     subcategory_id: "Subcategoría"
     mission_type: "Tipo de misión"
     observation_documents: "Evidencias"
-    operator_document_history: "Historial del documento del operador"
-    required_operator_document: "Documento de operador requerido"
+    operator_document_history: "Historial del documento del productor"
+    required_operator_document: "Documento de productor requerido"
     required_gov_document: "Documento gubernamental requerido"
     needs_revision: "Necesita revisión"
     public_summary_diff: "Cambio del resumen público"
@@ -162,7 +162,7 @@ es:
       version_info: "Información de versión"
       dependent_filters: "Filtros dependientes"
       required_gov_documents: "Documentos gubernamentales requeridos"
-      required_operator_documents: "Documentos de operador requeridos"
+      required_operator_documents: "Documentos de productor requeridos"
       producers: "Productores"
       subcategories: "Subcategorías"
       laws: "Leyes"
@@ -175,6 +175,7 @@ es:
       multiple: "Mostrando %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> de <b>%{total}</b> en total"
       multiple_without_total: "Mostrando %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b>"
       per_page: "Por página: "
+      go_to_page: "Ir a la página"
       entry:
         one: "entrada"
         other: "entradas"
@@ -315,7 +316,7 @@ es:
       user_activated: 'Usuario activado'
       user_deactivated: 'Usuario desactivado'
       permissions_changed: 'Permisos cambiados'
-      operator_activated: 'Operador activado'
+      operator_activated: 'Productor activado'
       new_shape: 'Nueva forma'
       current_shape: 'Forma actual'
       perform_qc: 'Realizar Control de Calidad'
@@ -398,7 +399,7 @@ es:
       logout: 'Cerrar sesión'
     dashboard_page:
       columns:
-        operator: 'Operador'
+        operator: 'Productor'
         name: 'Nombre'
         country: 'País'
         countries: 'Países'
@@ -453,7 +454,7 @@ es:
     observations_dashboard_page:
       name: 'Tablero de Observaciones'
       all_types: 'Todos los Tipos'
-      all_operators: 'Todos los Operadores'
+      all_operators: 'Todos los Productores'
       all_levels: 'Todos los Niveles'
       all_categories: 'Todas las Categorías'
       all_subcategories: 'Todas las Subcategorías'
@@ -470,7 +471,6 @@ es:
       confirm_delete: '¿Estás seguro de que quieres eliminar este FMU?'
       forest_type_warning: 'Cambiar el tipo de bosque actualizará la lista de documentos de esta FMU. Los documentos que no sean necesarios para el nuevo tipo de bosque se eliminarán, y deberán proporcionarse los nuevos documentos requeridos.'
     operator_page:
-      producer: 'Productor'
       producer_activated: 'Productor activado'
       producer_deactivated: 'Productor desactivado'
       confirm_deactivate: '¿Estás seguro de que quieres DESACTIVAR al productor %{name}?'
@@ -486,7 +486,7 @@ es:
       valid_documents: 'Documentos Válidos'
       pending_documents: 'Documentos Pendientes'
       invalid_documents: 'Documentos Inválidos'
-      operator_details: 'Detalles del Operador'
+      operator_details: 'Detalles del Productor'
       fa_id: 'UUID de Forest Atlas'
       score_history_table: 'Tabla de Historial de Puntuación'
       remove_logo: 'Eliminar logo'
@@ -495,7 +495,7 @@ es:
     required_operator_document_page:
       exists: 'Existe'
       publication_authorization: 'Autorización de Publicación'
-      details: 'Detalles de Documento Requerido del Operador'
+      details: 'Detalles de Documento Requerido del Productor'
       validity: 'Validez (días)'
     operator_documents_page:
       confirm_private: '¿Estás seguro de que quieres hacer PRIVADOS los documentos seleccionados?'
@@ -516,9 +516,9 @@ es:
       required: 'Documento Requerido'
       attachment: 'Adjunto'
       pending: 'Pendiente'
-      details: 'Detalles de Documento del Operador'
+      details: 'Detalles de Documento del Productor'
       annexes: 'Anexos'
-      operator_document_id: 'ID de Documento del Operador'
+      operator_document_id: 'ID de Documento del Productor'
       with_deleted: 'Con eliminados'
       reason_label: "Razón para marcar documento como \"no aplicable\""
       non_applicable: "No aplicable"
@@ -529,9 +529,9 @@ es:
       not_approved: 'No se pudo aprobar el anexo'
       rejected: 'Anexo rechazado'
       not_rejected: 'No se pudo rechazar el anexo'
-      operator_document: 'Documento del Operador'
+      operator_document: 'Documento del Productor'
       orphaned: 'Huérfano'
-      details: 'Detalles de Anexo de Documento del Operador'
+      details: 'Detalles de Anexo de Documento del Productor'
       comment: 'Motivo del rechazo'
       history_annexes: "Anexos del historial"
       history_version: "Versión del historial"
@@ -603,8 +603,6 @@ es:
       .shx — formato de índice shape; un índice posicional de la geometría de la característica para permitir búsquedas rápidas hacia adelante y hacia atrás {content-type: x-gis/x-shapefile}\\n
       .dbf — formato de atributo; atributos columnarios para cada shape, en formato dBase IV {content-type: application/octet-stream OR text/plain}\\n
       .prj — descripción de proyección, usando una representación de texto conocida de sistemas de referencia de coordenadas {content-type: text/plain OR application/text}"
-    js:
-      jump_to_page: 'Ir a página'
     sawmills_page:
       confirm_activate: "¿Seguro que quieres ACTIVAR el aserradero %{name}?"
     cms:
@@ -663,14 +661,14 @@ es:
         one: UGF  # Acrónimo (Unidad de Gestión Forestal)
         other: UGF
       fmu/translation: Traducción de UGF
-      fmu_operator: Operador de UGF
+      fmu_operator: Productor de UGF
       gov_document: Documento gubernamental
       gov_file: Archivo gubernamental
       government: Gobierno
       government/translation: Traducción de gobierno
       governments_observation: Observación de gobiernos
       habtm_countries: Países HABTM
-      habtm_observers: Observadores HABTM
+      habtm_observers: Monitores HABTM
       holding: Holding
       how_to: "Cómo hacer"
       how_to/translation: Traducción de "Cómo hacer"
@@ -683,23 +681,23 @@ es:
       observation/translation: Traducción de observación
       observation_document: Documento de observación
       observation_history: Historial de observación
-      observation_operator: Operador de observación
+      observation_operator: Productor de observación
       observation_report: Informe de observación
-      observation_report_observer: Observador de informe de observación
+      observation_report_observer: Monitor de informe de observación
       observation_report_statistic: Estadística de informe de observación
       observation_statistic: Estadística de observación
-      observer: Observador
-      observer/translation: Traducción de observador
-      observer_observation: Observación de observador
-      operator: Operador
-      operator_document: Documento de operador
-      operator_document_annex: Anexo de documento de operador
-      operator_document_country: País de documento de operador
-      operator_document_country_history: Historial de país de documento de operador
-      operator_document_fmu: UGF de documento de operador
-      operator_document_fmu_history: Historial de UGF de documento de operador
-      operator_document_history: Historial de documento de operador
-      operator_document_statistic: Estadística de documento de operador
+      observer: Monitor
+      observer/translation: Traducción de monitor
+      observer_observation: Observación de monitor
+      operator: Productor
+      operator_document: Documento de productor
+      operator_document_annex: Anexo de documento de productor
+      operator_document_country: País de documento de productor
+      operator_document_country_history: Historial de país de documento de productor
+      operator_document_fmu: UGF de documento de productor
+      operator_document_fmu_history: Historial de UGF de documento de productor
+      operator_document_history: Historial de documento de productor
+      operator_document_statistic: Estadística de documento de productor
       paper_trail/version: Versión de Paper Trail
       partner: Socio
       protected_area: Área protegida
@@ -707,17 +705,17 @@ es:
       required_gov_document/translation: Traducción de documento gubernamental requerido
       required_gov_document_group: Grupo de documentos gubernamentales requeridos
       required_gov_document_group/translation: Traducción de grupo de documentos gubernamentales requeridos
-      required_operator_document: Documento de operador requerido
-      required_operator_document/translation: Traducción de documento de operador requerido
-      required_operator_document_country: País de documento de operador requerido
-      required_operator_document_fmu: UGF de documento de operador requerido
+      required_operator_document: Documento de productor requerido
+      required_operator_document/translation: Traducción de documento de productor requerido
+      required_operator_document_country: País de documento de productor requerido
+      required_operator_document_fmu: UGF de documento de productor requerido
       required_operator_document_group:
-        one: Grupo de documentos de operador requeridos
-        other: Grupos de documentos de operador requeridos
-      required_operator_document_group/translation: Traducción de grupo de documentos de operador requeridos
+        one: Grupo de documentos de productor requeridos
+        other: Grupos de documentos de productor requeridos
+      required_operator_document_group/translation: Traducción de grupo de documentos de productor requeridos
       sawmill: Aserradero
-      score_operator_document: Puntuación de documento de operador
-      score_operator_observation: Puntuación de observación de operador
+      score_operator_document: Puntuación de documento de productor
+      score_operator_observation: Puntuación de observación de productor
       severity: Gravedad
       severity/translation: Traducción de gravedad
       species: Especies
@@ -799,7 +797,7 @@ es:
         country_centroid: Centroide del país
         country_links: Enlaces de país
         country_vpas: VPAs de país
-        fa_operators: Operadores FA
+        fa_operators: Productores FA
         fmus: UGF
         gov_documents: Documentos gubernamentales
         governments: Gobiernos
@@ -808,14 +806,14 @@ es:
         laws: Leyes
         name: Nombre
         observations: Observaciones
-        observers: Observadores
-        operators: Operadores
+        observers: Monitores
+        operators: Productores
         percentage_valid_documents: Porcentaje de documentos válidos
         region_centroid: Centroide de región
         region_name: Nombre de región
         region_iso: ISO de región
         required_gov_documents: Documentos gubernamentales requeridos
-        required_operator_documents: Documentos de operador requeridos
+        required_operator_documents: Documentos de productor requeridos
         species: Especies
         species_countries: Especies por países
         users: Usuarios
@@ -859,14 +857,14 @@ es:
         country: :activerecord.models.country
         deleted_at: Eliminado el
         fmu_operator: :activerecord.models.fmu_operator
-        fmu_operators: Operadores de UGF
+        fmu_operators: Productores de UGF
         forest_type: Tipo de bosque
         geojson: "GeoJSON"
         geometry: Geometría
         observations: Observaciones
         operator: :activerecord.models.operator
-        operator_document_fmus: UGF de documento de operador
-        operators: Operadores
+        operator_document_fmus: UGF de documento de productor
+        operators: Productores
         certification_fsc: "Forest Stewardship Council (FSC)"
         certification_fsc_cw: "Forest Stewardship Council - Controlled Wood (FSC-CW)"
         certification_ls: "LegalSource (LS)"
@@ -931,7 +929,7 @@ es:
         observer: :activerecord.models.observer
 
       holding:
-        operators: Operadores
+        operators: Productores
 
       law:
         written_infraction: 'Ilegalidad según la ley'
@@ -982,15 +980,15 @@ es:
         modified_user: :activerecord.models.modified_user
         monitor_comment: Comentario del monitor
         observation_documents: Documentos de observación
-        observation_operators: Operadores de observación
+        observation_operators: Productores de observación
         observation_report: :activerecord.models.observation_report
         observation_type: Tipo de observación
-        observer_observations: Observaciones de observador
-        observers: Observadores
+        observer_observations: Observaciones de monitor
+        observers: Monitores
         operator: :activerecord.models.operator
         publication_date: Fecha de publicación
         pv: PV
-        relevant_operators: Operadores relevantes
+        relevant_operators: Productores relevantes
         severity: :activerecord.models.severity
         species: Especies
         species_observations: Observaciones de especies
@@ -1053,9 +1051,9 @@ es:
       observation_report:
         attachment: Adjunto
         deleted_at: Eliminado el
-        observation_report_observers: Observadores de informe de observación
+        observation_report_observers: Monitores de informe de observación
         observations: Observaciones
-        observers: Observadores
+        observers: Monitores
         publication_date: Fecha de publicación
         title: Título
         user: :activerecord.models.user
@@ -1105,11 +1103,11 @@ es:
         information_name: Nombre de información
         information_phone: Teléfono de información
         is_active: Está activo
-        observation_report_observers: Observadores de informe de observación
+        observation_report_observers: Monitores de informe de observación
         observation_reports: Informes de observación
         observations: Observaciones
-        observer_observations: Observaciones de observador
-        observer_type: Tipo de observador
+        observer_observations: Observaciones de monitor
+        observer_type: Tipo de monitor
         organization_type: Tipo de organización
         public_info: Información pública
         users: Usuarios
@@ -1122,33 +1120,33 @@ es:
 
       operator:
         address: Dirección
-        all_fmu_operators: Todos los operadores de UGF
+        all_fmu_operators: Todos los productores de UGF
         all_fmus: Todos los UGF
         all_observations: Todas las observaciones
-        all_operator_documents: Todos los documentos de operador
+        all_operator_documents: Todos los documentos de productor
         approved: Aprobado
         country: :activerecord.models.country
         country_doc_rank: Rango de documento de país
-        country_operators: Operadores de país
+        country_operators: Productores de país
         details: 'Detalles'
-        fmu_operators: Operadores de UGF
+        fmu_operators: Productores de UGF
         fmus: UGF
         holding: :activerecord.models.holding
         is_active: Está activo
         logo: Logo
         observations: Observaciones
-        operator_document_countries: Países de documento de operador
-        operator_document_country_histories: Historiales de país de documento de operador
-        operator_document_fmu_histories: Historiales de UGF de documento de operador
-        operator_document_fmus: UGF de documento de operador
-        operator_document_histories: Historiales de documento de operador
-        operator_documents: Documentos de operador
-        operator_type: Tipo de operador
+        operator_document_countries: Países de documento de productor
+        operator_document_country_histories: Historiales de país de documento de productor
+        operator_document_fmu_histories: Historiales de UGF de documento de productor
+        operator_document_fmus: UGF de documento de productor
+        operator_document_histories: Historiales de documento de productor
+        operator_documents: Documentos de productor
+        operator_type: Tipo de productor
         sawmills: Aserraderos
         score_operator_document: :activerecord.models.score_operator_document
-        score_operator_documents: Puntuaciones de documentos de operador
+        score_operator_documents: Puntuaciones de documentos de productor
         score_operator_observation: :activerecord.models.score_operator_observation
-        score_operator_observations: Puntuaciones de observaciones de operador
+        score_operator_observations: Puntuaciones de observaciones de productor
         users: Usuarios
         website: Sitio web
 
@@ -1161,7 +1159,7 @@ es:
         note: Nota
         notifications: Notificaciones
         operator: :activerecord.models.operator
-        operator_document_annexes: Anexos de documento de operador
+        operator_document_annexes: Anexos de documento de productor
         public: Público
         reason: Razón
         required_operator_document: :activerecord.models.required_operator_document
@@ -1212,7 +1210,7 @@ es:
         note: Nota
         notifications: Notificaciones
         operator: :activerecord.models.operator
-        operator_document_annexes: Anexos de documento de operador
+        operator_document_annexes: Anexos de documento de productor
         public: Público
         reason: Razón
         required_operator_document: :activerecord.models.required_operator_document
@@ -1234,9 +1232,9 @@ es:
         note: Nota
         operator: :activerecord.models.operator
         operator_document: :activerecord.models.operator_document
-        operator_document_annexes: Anexos de documento de operador
-        operator_document_created_at: Documento de operador creado el
-        operator_document_updated_at: Documento de operador actualizado el
+        operator_document_annexes: Anexos de documento de productor
+        operator_document_created_at: Documento de productor creado el
+        operator_document_updated_at: Documento de productor actualizado el
         public: Público
         reason: Razón
         required_operator_document: :activerecord.models.required_operator_document
@@ -1257,7 +1255,7 @@ es:
         note: Nota
         notifications: Notificaciones
         operator: :activerecord.models.operator
-        operator_document_annexes: Anexos de documento de operador
+        operator_document_annexes: Anexos de documento de productor
         public: Público
         reason: Razón
         required_operator_document: :activerecord.models.required_operator_document
@@ -1279,9 +1277,9 @@ es:
         note: Nota
         operator: :activerecord.models.operator
         operator_document: :activerecord.models.operator_document
-        operator_document_annexes: Anexos de documento de operador
-        operator_document_created_at: Documento de operador creado el
-        operator_document_updated_at: Documento de operador actualizado el
+        operator_document_annexes: Anexos de documento de productor
+        operator_document_created_at: Documento de productor creado el
+        operator_document_updated_at: Documento de productor actualizado el
         public: Público
         reason: Razón
         required_operator_document: :activerecord.models.required_operator_document
@@ -1302,9 +1300,9 @@ es:
         note: Nota
         operator: :activerecord.models.operator
         operator_document: :activerecord.models.operator_document
-        operator_document_annexes: Anexos de documento de operador
-        operator_document_created_at: Documento de operador creado el
-        operator_document_updated_at: Documento de operador actualizado el
+        operator_document_annexes: Anexos de documento de productor
+        operator_document_created_at: Documento de productor creado el
+        operator_document_updated_at: Documento de productor actualizado el
         public: Público
         reason: Razón
         required_operator_document: :activerecord.models.required_operator_document
@@ -1388,12 +1386,12 @@ es:
         country: :activerecord.models.country
         deleted_at: Eliminado el
         forest_types: Tipos de bosque
-        operator_document_countries: Documentos de operador por país
-        operator_document_country_histories: Historiales de documentos de operador por país
-        operator_document_fmu_histories: Historiales de documentos de operador por UGF
-        operator_document_fmus: Documentos de operador por UGF
-        operator_document_histories: Historiales de documentos de operador
-        operator_documents: Documentos de operador
+        operator_document_countries: Documentos de productor por país
+        operator_document_country_histories: Historiales de documentos de productor por país
+        operator_document_fmu_histories: Historiales de documentos de productor por UGF
+        operator_document_fmus: Documentos de productor por UGF
+        operator_document_histories: Historiales de documentos de productor
+        operator_documents: Documentos de productor
         position: Posición
         required_operator_document_group: :activerecord.models.required_operator_document_group
         valid_period: Período válido
@@ -1407,12 +1405,12 @@ es:
         country: :activerecord.models.country
         deleted_at: Eliminado el
         forest_types: Tipos de bosque
-        operator_document_countries: Documentos de operador por país
-        operator_document_country_histories: Historiales de documentos de operador por país
-        operator_document_fmu_histories: Historiales de documentos de operador por UGF
-        operator_document_fmus: Documentos de operador por UGF
-        operator_document_histories: Historiales de documentos de operador
-        operator_documents: Documentos de operador
+        operator_document_countries: Documentos de productor por país
+        operator_document_country_histories: Historiales de documentos de productor por país
+        operator_document_fmu_histories: Historiales de documentos de productor por UGF
+        operator_document_fmus: Documentos de productor por UGF
+        operator_document_histories: Historiales de documentos de productor
+        operator_documents: Documentos de productor
         required_operator_document_group: :activerecord.models.required_operator_document_group
         valid_period: Período válido
 
@@ -1421,20 +1419,20 @@ es:
         country: :activerecord.models.country
         deleted_at: Eliminado el
         forest_types: Tipos de bosque
-        operator_document_countries: Documentos de operador por país
-        operator_document_country_histories: Historiales de documentos de operador por país
-        operator_document_fmu_histories: Historiales de documentos de operador por UGF
-        operator_document_fmus: Documentos de operador por UGF
-        operator_document_histories: Historiales de documentos de operador
-        operator_documents: Documentos de operador
+        operator_document_countries: Documentos de productor por país
+        operator_document_country_histories: Historiales de documentos de productor por país
+        operator_document_fmu_histories: Historiales de documentos de productor por UGF
+        operator_document_fmus: Documentos de productor por UGF
+        operator_document_histories: Historiales de documentos de productor
+        operator_documents: Documentos de productor
         position: Posición
         required_operator_document_group: :activerecord.models.required_operator_document_group
         valid_period: Período válido
 
       required_operator_document_group:
-        required_operator_document_countries: Documentos de operador requeridos por país
-        required_operator_document_fmus: Documentos de operador requeridos por UGF
-        required_operator_documents: Documentos de operador requeridos
+        required_operator_document_countries: Documentos de productor requeridos por país
+        required_operator_document_fmus: Documentos de productor requeridos por UGF
+        required_operator_documents: Documentos de productor requeridos
 
       sawmill:
         geojson: Geojson
@@ -1523,14 +1521,14 @@ es:
         last_sign_in_at: Último inicio de sesión el
         last_sign_in_ip: Última IP de inicio de sesión
         locale: Idioma
-        managed_observers: Observadores gestionados
+        managed_observers: Monitores gestionados
         responsible_for_countries: Responsable de países
         observation_documents: Documentos de observación
         observation_reports: Informes de observación
         observations: Observaciones
         observer: :activerecord.models.observer
         operator: :activerecord.models.operator
-        operator_document_annexes: Anexos de documento de operador
+        operator_document_annexes: Anexos de documento de productor
         permissions_accepted: Permisos aceptados
         permissions_request: Solicitud de permisos
         remember_created_at: Recordar creado el
@@ -1848,7 +1846,7 @@ es:
     admin: 'Administrador'
     ngo: 'ONG'
     user: 'Usuario'
-    operator: 'Operador'
+    operator: 'Productor'
     add_other_domain: 'Añadir un nuevo dominio'
     no_entries: 'Sin entradas'
     select_file: 'Seleccionar archivo'
@@ -1871,11 +1869,11 @@ es:
     observations: 'Observaciones'
     species: 'Especies'
     administration: 'Admin'
-    operators: 'Operadores'
+    operators: 'Productores'
     observers: 'Monitores'
     laws: 'Leyes'
     governments: 'Gobiernos'
-    annex_operators: 'Anexo (operadores)'
+    annex_operators: 'Anexo (productores)'
     annex_governances: 'Anexo (gobernanza)'
 
   users:
@@ -1899,7 +1897,7 @@ es:
     species: 'Especies'
 
   operators:
-    operators: 'Operadores'
+    operators: 'Productores'
 
   observers:
     observers: 'Monitores'
@@ -1914,7 +1912,7 @@ es:
     governments: 'Gobiernos'
 
   annex_operators:
-    annex_operators: 'Anexo (operadores)'
+    annex_operators: 'Anexo (productores)'
 
   annex_governances:
     annex_governances: 'Anexo (gobernanza)'
@@ -1990,7 +1988,7 @@ es:
     cdc: "Concesión de conservación"
 
   filters:
-    operator: 'Operador'
+    operator: 'Productor'
     governance: 'Gobernanza'
     unknown: 'Desconocido'
     low: 'Bajo'

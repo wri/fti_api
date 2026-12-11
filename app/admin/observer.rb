@@ -31,7 +31,7 @@ ActiveAdmin.register Observer, as: "Monitor" do
     column :updated_at
   end
 
-  index title: proc { I18n.t("activerecord.models.observer") } do
+  index do
     column :is_active
     column :public_info
     column :countries do |observer|

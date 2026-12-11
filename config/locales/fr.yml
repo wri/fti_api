@@ -177,6 +177,7 @@ fr:
       multiple: "Affichage de %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> sur un total de <b>%{total}</b>"
       multiple_without_total: "Affichage de %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b>"
       per_page: "Par page: "
+      go_to_page: "Aller à la page"
       entry:
         one: "entrée"
         other: "entrées"
@@ -300,7 +301,7 @@ fr:
       user_activated: 'User activated'
       user_deactivated: 'User deactivated'
       permissions_changed: 'Permissions changed'
-      operator_activated: 'Operator activated'
+      operator_activated: 'Exploitant activé'
       new_shape: 'Nouvelle forme'
       current_shape: 'Forme actuelle'
       perform_qc: 'Effectuer un contrôle qualité'
@@ -448,7 +449,6 @@ fr:
       evidence_removed: "Preuve supprimée!"
       evidence_must_be_recycled: "La preuve doit d'abord être déplacée vers la corbeille!"
     operator_page:
-      producer: "Exploitant"
       producer_activated: "Exploitant activé"
       producer_deactivated: "Exploitant désactivé"
       confirm_deactivate: "Êtes-vous sûr de vouloir DÉSACTIVER l'exploitant %{name}?"
@@ -592,8 +592,6 @@ fr:
         vi: 'Vietnamien'
         pt: 'Portugais'
         es: "Espagnol"
-    js:
-      jump_to_page: 'Aller à la page'
     sawmills_page:
       confirm_activate: "Voulez-vous vraiment ACTIVER la scierie %{name} ?"
     users_page:
@@ -1875,7 +1873,7 @@ fr:
     ccf: 'Contrats de concession forestière'
 
   filters:
-    operator: 'Operateur'
+    operator: 'Exploitant'
     governance: 'Gouvernance'
     unknown: 'Inconnu'
     low: 'Faible'
