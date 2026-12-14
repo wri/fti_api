@@ -760,8 +760,6 @@ en:
 
       donor:
         category: Category  #g
-        logo: logo  #g
-        priority: priority  #g
         website: Website  #g
 
       faq:
@@ -951,19 +949,14 @@ en:
       observation_history:
         category: :activerecord.models.category.one
         country: :activerecord.models.country  #g
-        deleted_at: deleted_at  #g
         evidence_type: Evidence type  #g
         fmu: :activerecord.models.fmu  #g
         fmu_forest_type: FMU forest type  #g
-        hidden: hidden  #g
-        is_active: is_active  #g
         location_accuracy: Location accuracy  #g
         observation: :activerecord.models.observation  #g
-        observation_created_at: observation_created_at  #g
         observation_type: Observation type  #g
         observation_updated_at: Observation updated at  #g
         operator: :activerecord.models.operator  #g
-        severity_level: severity_level  #g
         subcategory: :activerecord.models.subcategory  #g
         validation_status: Validation status  #g
 
@@ -1131,20 +1124,12 @@ en:
         annex_documents: Annex documents  #g
         deleted_at: Deleted at  #g
         document_file: :activerecord.models.document_file  #g
-        expire_date: expire_date  #g
         fmu: :activerecord.models.fmu  #g
         notifications: Notifications  #g
         operator: :activerecord.models.operator  #g
         operator_document_annexes: Producer document annexes
-        public: public  #g
-        reason: reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
         required_operator_document_country: :activerecord.models.required_operator_document_country  #g
-        response_date: response_date  #g
-        source: source  #g
-        source_info: source_info  #g
-        start_date: start_date  #g
-        status: status  #g
         uploaded_by: Uploaded by  #g
         user: :activerecord.models.user  #g
 
@@ -1174,26 +1159,18 @@ en:
         annex_documents: Annex documents  #g
         deleted_at: Deleted at  #g
         document_file: :activerecord.models.document_file  #g
-        expire_date: expire_date  #g
         fmu: :activerecord.models.fmu  #g
         notifications: Notifications  #g
         operator: :activerecord.models.operator  #g
         operator_document_annexes: Producer document annexes
-        public: public  #g
-        reason: reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
         required_operator_document_fmu: :activerecord.models.required_operator_document_fmu  #g
-        response_date: response_date  #g
-        source: source  #g
-        source_info: source_info  #g
-        start_date: start_date  #g
         status: Status  #g
         uploaded_by: Uploaded by  #g
         user: :activerecord.models.user  #g
 
       operator_document_fmu_history:
         annex_documents: Annex documents  #g
-        deleted_at: deleted_at  #g
         document_file: :activerecord.models.document_file  #g
         expire_date: Expire date  #g
         fmu: :activerecord.models.fmu  #g
@@ -1202,12 +1179,8 @@ en:
         operator_document_annexes: Producer document annexes
         operator_document_created_at: Producer document created at
         operator_document_updated_at: Producer document updated at
-        public: public  #g
         reason: Reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
-        response_date: response_date  #g
-        source: source  #g
-        source_info: source_info  #g
         start_date: Start date  #g
         status: Status  #g
         uploaded_by: Uploaded by  #g
