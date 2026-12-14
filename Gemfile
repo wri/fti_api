@@ -132,7 +132,6 @@ group :test do
   gem "cuprite"
   gem "database_cleaner"
   gem "factory_bot_rails"
-  gem "faker"
   gem "parallel_tests"
   gem "rspec-rails"
   gem "rspec-request_snapshot", github: "tsubik/rspec-request_snapshot", branch: "fix/ignore-order"

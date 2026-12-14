@@ -18,8 +18,8 @@
 
 FactoryBot.define do
   factory :country do
-    sequence(:name) { |n| "#{n} Country #{Faker::Address.country}" }
-    sequence(:iso) { |n| "#{n}#{Faker::Address.country_code}" }
+    sequence(:name) { |n| "#{n} Country" }
+    sequence(:iso) { |n| "C#{n}" }
     region_name { "Australia/New Zealand" }
     region_iso { "AZ" }
     is_active { true }
