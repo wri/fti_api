@@ -18,7 +18,6 @@ gem "activeadmin"
 gem "activeadmin-globalize", github: "tsubik/activeadmin-globalize", branch: "custom"
 gem "activeadmin_addons"
 
-gem "sass-rails"
 gem "sassc-rails"
 gem "uglifier"
 gem "sprockets-rails"
@@ -70,7 +69,6 @@ gem "acts_as_list"
 gem "globalize"
 
 # Auth and Omniauth
-gem "bcrypt"
 gem "cancancan"
 
 # Uploads
@@ -94,11 +92,9 @@ gem "google-cloud-translate"
 
 # Error Management
 gem "sentry-rails"
-gem "sentry-ruby"
 
 # Utilities
 gem "http"
-gem "nokogiri"
 gem "warning", require: false # for silencing certain warnings, will require before boot in warings_silencer.rb
 
 gem "countries", require: false # only in rake task, not in app code
@@ -154,4 +150,3 @@ gem "dotenv-rails"
 gem "puma"
 gem "rack-cors", groups: [:development, :e2e]
 gem "redis"
-gem "tzinfo-data"
