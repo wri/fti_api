@@ -51,7 +51,6 @@ gem "oj"
 gem "oj_mimic_json"
 
 # API Documentation
-gem "rspec_api_documentation", github: "tsubik/rspec_api_documentation", branch: "fix/open-api-parameter-format"
 gem "rswag-api"
 gem "rswag-ui"
 gem "ostruct" # rswag-ui requires it but does not declare it (removed from default gems in Ruby 4.0)
@@ -102,6 +101,7 @@ gem "device_detector" # for analytics bot detection
 
 group :development, :test do
   gem "debug", platforms: %i[mri windows]
+  gem "rspec_api_documentation", github: "tsubik/rspec_api_documentation", branch: "fix/open-api-parameter-format"
   gem "rubocop-rails", require: false
   gem "standard", require: false
 end
