@@ -153,9 +153,9 @@ GEM
       public_suffix (>= 2.0.2, < 8.0)
     airbrussh (1.6.2)
       sshkit (>= 1.6.1, != 1.7.0)
-    annotate (2.6.5)
-      activerecord (>= 2.3.0)
-      rake (>= 0.8.7)
+    annotaterb (4.26.0)
+      activerecord (>= 6.0.0)
+      activesupport (>= 6.0.0)
     arbre (1.7.0)
       activesupport (>= 3.0.0)
       ruby2_keywords (>= 0.0.2)
@@ -799,7 +799,7 @@ DEPENDENCIES
   activerecord-import
   activerecord-postgis-adapter
   acts_as_list
-  annotate
+  annotaterb
   benchmark
   bootsnap
   brakeman

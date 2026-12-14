@@ -107,7 +107,7 @@ group :development, :test do
 end
 
 group :development do
-  gem "annotate"
+  gem "annotaterb"
   gem "brakeman", require: false
   gem "bundler-audit", require: false
   gem "capistrano", "~> 3.6", require: false
