@@ -367,8 +367,6 @@ GEM
       os (>= 0.9, < 2.0)
       pstore (~> 0.1)
       signet (>= 0.16, < 2.a)
-    groupdate (6.8.0)
-      activesupport (>= 7.2)
     grpc (1.86.0)
       google-protobuf (>= 3.25, < 5.0)
       googleapis-common-protos-types (~> 1.0)
@@ -836,7 +834,6 @@ DEPENDENCIES
   gdal
   globalize
   google-cloud-translate
-  groupdate
   http
   i18n_generators
   jsonapi-resources!

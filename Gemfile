@@ -29,7 +29,6 @@ gem "activeadmin_quill_editor", "~> 1.0"
 
 # Graphs
 gem "chartkick"
-gem "groupdate"
 
 gem "devise"
 
