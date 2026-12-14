@@ -90,9 +90,6 @@ gem "rubyzip", "~> 3.6"
 gem "paper_trail"
 gem "diff-lcs"
 
-# Translations
-gem "google-cloud-translate"
-
 # Error Management
 gem "sentry-rails"
 gem "sentry-ruby"
