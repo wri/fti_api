@@ -2,6 +2,18 @@
 
 require "rails_helper"
 
+# == Schema Information
+#
+# Table name: observation_report_statistics
+#
+#  id          :integer          not null, primary key
+#  date        :date             not null
+#  country_id  :integer
+#  observer_id :integer
+#  total_count :integer          default(0)
+#  created_at  :datetime         not null
+#  updated_at  :datetime         not null
+#
 RSpec.describe ObservationReportStatistic, type: :model do
   let(:country) { create(:country) }
   let(:other_country) { create(:country) }

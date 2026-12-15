@@ -143,9 +143,7 @@ ActiveAdmin.setup do |config|
   # You can add before, after and around filters to all of your
   # Active Admin resources and pages from here.
   #
-  config.before_action do
-    left_sidebar!(collapsible: true, start_collapsed: false) if respond_to?(:left_sidebar!)
-  end
+  # config.before_action :do_something_awesome
 
   # Set default locale for active admin
   def set_admin_locale
@@ -372,6 +370,7 @@ ActiveAdmin.before_load do |app|
   ActiveAdmin::Views::ActiveFiltersSidebarContent.prepend ActiveAdmin::ActiveFiltersSidebarExtension
   ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FontPreloadExtension
   ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FlashToastsExtension
+  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::CollapsibleSidebarExtension
   ActiveAdmin::Views::PaginatedCollection.prepend ActiveAdmin::GoToPageExtension
   ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::CellClampExtension
   ActiveAdmin::ViewHelpers::DisplayHelper.prepend ActiveAdmin::EnumFormatExtension

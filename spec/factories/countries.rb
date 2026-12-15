@@ -10,16 +10,16 @@
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
 #  is_active        :boolean          default(FALSE), not null
-#  overview         :text
-#  vpa_overview     :text
 #  name             :string
 #  region_name      :string
+#  overview         :text
+#  vpa_overview     :text
 #
 
 FactoryBot.define do
   factory :country do
-    sequence(:name) { |n| "#{n} Country #{Faker::Address.country}" }
-    sequence(:iso) { |n| "#{n}#{Faker::Address.country_code}" }
+    sequence(:name) { |n| "#{n} Country" }
+    sequence(:iso) { |n| "C#{n}" }
     region_name { "Australia/New Zealand" }
     region_iso { "AZ" }
     is_active { true }
