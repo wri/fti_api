@@ -72,7 +72,7 @@ gem "mini_magick"
 
 # Mail
 gem "mjml-rails", "~> 4.0"
-gem "letter_opener_web"
+gem "letter_opener_web", groups: [:development, :e2e, :staging]
 gem "sendgrid-actionmailer"
 
 # File utilities
