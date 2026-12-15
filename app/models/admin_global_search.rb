@@ -115,7 +115,7 @@ class AdminGlobalSearch
   def translation_match(scope, model, attribute, extra: nil)
     translations = model.translation_class
     matching_ids = translations
-      .where("#{translations.table_name}.#{attribute} ILIKE ?", pattern)
+      .where(translations.arel_table[attribute].matches(pattern))
       .select(translations.reflect_on_association(:globalized_model).foreign_key)
     matching = scope.where(id: matching_ids)
     matching = matching.or(scope.where(extra, exact: @query)) if extra
