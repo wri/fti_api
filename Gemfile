@@ -21,8 +21,6 @@ gem "sassc-rails"
 gem "uglifier"
 gem "sprockets-rails"
 
-# Active Admin skins
-
 # WYSIWYG
 gem "activeadmin_quill_editor", "~> 1.0"
 
@@ -90,7 +88,6 @@ gem "sentry-rails"
 
 # Utilities
 gem "http"
-gem "warning", require: false # for silencing certain warnings, will require before boot in warings_silencer.rb
 
 gem "maxmind-geoip2"
 gem "device_detector" # for analytics bot detection
