@@ -92,7 +92,6 @@ gem "sentry-rails"
 gem "http"
 gem "warning", require: false # for silencing certain warnings, will require before boot in warings_silencer.rb
 
-gem "countries", require: false # only in rake task, not in app code
 gem "maxmind-geoip2"
 gem "device_detector" # for analytics bot detection
 
