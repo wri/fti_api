@@ -383,9 +383,6 @@ GEM
       domain_name (~> 0.5)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    i18n_generators (2.2.2)
-      activerecord (>= 3.0.0)
-      railties (>= 3.0.0)
     image_processing (2.2.2)
     inherited_resources (1.14.0)
       actionpack (>= 6.0)
@@ -813,7 +810,6 @@ DEPENDENCIES
   globalize
   google-cloud-translate
   http
-  i18n_generators
   jsonapi-resources!
   letter_opener_web
   maxmind-geoip2
