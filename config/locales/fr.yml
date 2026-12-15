@@ -178,7 +178,6 @@ fr:
       multiple: "Affichage de %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> sur un total de <b>%{total}</b>"
       multiple_without_total: "Affichage de %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b>"
       per_page: "Par page: "
-      go_to_page: "Aller à la page"
       entry:
         one: "entrée"
         other: "entrées"

@@ -1226,7 +1226,11 @@ table.index_table {
     order: 2;
   }
 
-  .pagination_go_to_page,
+  .download_links {
+    float: none;
+    order: 3;
+  }
+
   .pagination_per_page {
     display: flex;
     align-items: center;
@@ -1234,39 +1238,8 @@ table.index_table {
     color: $gray-500;
     font-size: 12.5px;
     white-space: nowrap;
-  }
-
-  .pagination_go_to_page {
-    order: 3;
-
-    input {
-      background: $surface;
-      border: 1px solid $gray-300;
-      border-radius: $radius-sm;
-      box-shadow: $shadow-xs;
-      box-sizing: border-box;
-      color: $gray-900;
-      font: inherit;
-      height: 30px;
-      padding: 4px 8px;
-      width: 72px;
-
-      &:focus {
-        border-color: $brand;
-        box-shadow: $focus-ring;
-        outline: none;
-      }
-    }
-  }
-
-  .download_links {
     float: none;
     order: 4;
-  }
-
-  .pagination_per_page {
-    float: none;
-    order: 5;
 
     .select2-container {
       width: auto !important;

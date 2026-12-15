@@ -21,7 +21,6 @@
 //= require table_cells
 //= require sticky_scrollbar
 //= require column_picker
-//= require go_to_page
 //= require dependent_filters
 //= require sentry
 //= require quality_controls
