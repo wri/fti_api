@@ -150,6 +150,7 @@ fr:
       "unset": "Non"
     main_content: "Veuillez implémenter %{model}#main_content pour afficher le contenu."
     logout: "Déconnexion"
+    toggle_sidebar: "Afficher ou masquer le panneau latéral"
     sidebars:
       filters: "Filtres"
       search_status: "Statut de la recherche"

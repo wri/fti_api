@@ -1,5 +1,18 @@
 # frozen_string_literal: true
 
+# == Schema Information
+#
+# Table name: page_sections
+#
+#  id         :bigint           not null, primary key
+#  page_id    :bigint           not null
+#  position   :integer          not null
+#  code       :string
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  title      :string
+#  body       :text
+#
 class PageSection < ApplicationRecord
   # each code makes the portal render a component after the section text
   CODES = %w[partners donors documents tools faqs related_pages].freeze

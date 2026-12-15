@@ -101,6 +101,7 @@ en:
       "unset": "No"
     main_content: "Please implement %{model}#main_content to display content."
     logout: "Logout"
+    toggle_sidebar: "Show or hide the sidebar"
     sidebars:
       filters: "Filters"
       search_status: "Search Status"

@@ -11,6 +11,7 @@
 #  metadata        :jsonb
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
+#  decision        :string           not null
 #
 class QualityControl < ApplicationRecord
   belongs_to :reviewable, polymorphic: true
