@@ -6,7 +6,8 @@ class AdminGlobalSearch
 
   LIMIT = 5
   MIN_TEXT_LENGTH = 2
-  ID_QUERY = /\A#?(\d{1,9})\z/
+  # a resource name before the ID narrows the lookup, e.g. "obs 2221"
+  ID_QUERY = /\A(?:(\p{L}[\p{L}' ]*?)\s+)?#?(\d{1,9})\z/
 
   SOURCES = [
     {
@@ -82,6 +83,10 @@ class AdminGlobalSearch
   def initialize(query, ability:)
     @query = query.to_s.strip
     @ability = ability
+    if (match = ID_QUERY.match(@query))
+      @queried_id = match[2].to_i
+      @queried_resource = normalize(match[1]) if match[1]
+    end
   end
 
   def groups
@@ -121,7 +126,7 @@ class AdminGlobalSearch
 
   def find_records(source)
     scope = base_scope(source[:model]).includes(source[:includes] || [])
-    records = id_query? ? scope.where(id: queried_id).to_a : []
+    records = id_lookup?(source) ? scope.where(id: @queried_id).to_a : []
     records += source[:search].call(scope, self).limit(LIMIT).to_a if text_query? && source[:search]
     records.uniq.first(LIMIT)
   end
@@ -143,11 +148,22 @@ class AdminGlobalSearch
   end
 
   def id_query?
-    ID_QUERY.match?(@query)
+    !@queried_id.nil?
   end
 
-  def queried_id
-    @query[ID_QUERY, 1].to_i
+  # matches a word start in the menu name, in the admin's language or English
+  def id_lookup?(source)
+    return false unless id_query?
+    return true unless @queried_resource
+
+    [I18n.locale, :en].uniq.any? do |locale|
+      menu_name = normalize(I18n.t("active_admin.menu.#{source[:menu]}", locale:))
+      menu_name.match?(/(?:\A|\s)#{Regexp.escape(@queried_resource)}/)
+    end
+  end
+
+  def normalize(text)
+    I18n.transliterate(text).downcase.squish
   end
 
   def text_query?

@@ -33,6 +33,37 @@ RSpec.describe Admin::GlobalSearchController, type: :controller do
       end
     end
 
+    context "with a resource name before the ID" do
+      let!(:observation) { create(:observation) }
+      let(:query) { "obs #{observation.id}" }
+
+      it "finds the record in that resource" do
+        expect(subject).to be_successful
+        expect(response.body).to include(admin_observation_path(observation))
+      end
+    end
+
+    context "with another resource name before the ID" do
+      let!(:observation) { create(:observation) }
+      let(:query) { "users #{observation.id}" }
+
+      it "does not look the ID up in other resources" do
+        expect(subject).to be_successful
+        expect(response.body).not_to include(admin_observation_path(observation))
+      end
+    end
+
+    context "with a resource name in the admin's language" do
+      let(:admin) { create(:admin, locale: "fr") }
+      let!(:government) { create(:government) }
+      let(:query) { "entites #{government.id}" }
+
+      it "matches the translated menu name without accents" do
+        expect(subject).to be_successful
+        expect(response.body).to include(admin_government_path(government))
+      end
+    end
+
     context "with a query that matches nothing" do
       let(:query) { "zzzz-nothing-matches" }
 
