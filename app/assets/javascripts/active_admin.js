@@ -9,6 +9,7 @@
 //= require header_nav
 //= require light_dismiss
 //= require scope_overflow
+//= require global_search
 //= require users
 //= require rod
 //= require fmu
@@ -21,7 +22,6 @@
 //= require table_cells
 //= require sticky_scrollbar
 //= require column_picker
-//= require go_to_page
 //= require dependent_filters
 //= require sentry
 //= require quality_controls

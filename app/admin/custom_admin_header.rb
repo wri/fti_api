@@ -144,6 +144,15 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
     current_user = @arbre_context.assigns[:current_user]
     div class: "c-nav user-nav" do
       div class: "list" do
+        ul class: "global-search-trigger" do
+          li do
+            button type: "button", class: "global-search-open" do
+              text_node '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'.html_safe
+              span t("active_admin.global_search.button"), class: "global-search-open__label"
+              kbd "Ctrl K", class: "global-search-open__shortcut"
+            end
+          end
+        end
         ul do
           li do
             a class: "user-menu-toggle", title: current_user.email do
@@ -170,6 +179,26 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
         end
       end
     end
+    global_search_dialog
     text_node helpers.render("active_admin/confirm_dialog")
+  end
+
+  private
+
+  def global_search_dialog
+    dialog id: "global-search",
+      class: "global-search",
+      title: t("active_admin.global_search.button"),
+      "data-url": admin_global_search_path,
+      "data-pages-title": t("active_admin.global_search.pages"),
+      "data-no-results": t("active_admin.global_search.no_results") do
+      input type: "search",
+        class: "global-search__input",
+        placeholder: t("active_admin.global_search.placeholder"),
+        autocomplete: "off",
+        "aria-label": t("active_admin.global_search.placeholder")
+      div class: "global-search__results"
+      div t("active_admin.global_search.help"), class: "global-search__help"
+    end
   end
 end

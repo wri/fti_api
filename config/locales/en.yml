@@ -129,7 +129,6 @@ en:
       multiple: "Displaying %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b> of <b>%{total}</b> in total"
       multiple_without_total: "Displaying %{model} <b>%{from}&nbsp;-&nbsp;%{to}</b>"
       per_page: "Per page: "
-      go_to_page: "Go to page"
       entry:
         one: "entry"
         other: "entries"
@@ -267,6 +266,12 @@ en:
       auto_translated_from: 'Auto translated from %{translated_from} locale'
       uploaded_file: 'Uploaded file: %{file_name}'
       quality_control: "Quality control"
+    global_search:
+      button: 'Search'
+      placeholder: 'Search producers, FMUs, users, or an ID…'
+      pages: 'Pages'
+      no_results: 'No results'
+      help: '↑ ↓ to move · Enter to open · Ctrl+Enter in a new tab · Esc to close'
     menu:
       dashboard:
         dashboard: 'Dashboard'
