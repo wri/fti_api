@@ -146,4 +146,3 @@ end
 gem "dotenv-rails"
 gem "puma"
 gem "rack-cors", groups: [:development, :e2e]
-gem "redis"

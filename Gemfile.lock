@@ -597,8 +597,6 @@ GEM
       rbs (>= 4.0.0)
       tsort
     redcarpet (3.6.1)
-    redis (6.1.1)
-      redis-client (= 0.31.0)
     redis-client (0.31.0)
       connection_pool
     regexp_parser (2.13.4)
@@ -847,7 +845,6 @@ DEPENDENCIES
   rack-cors
   rack-mini-profiler (~> 2.0)
   rails (~> 8.1.4)
-  redis
   rgeo
   rgeo-geojson
   rspec-rails
