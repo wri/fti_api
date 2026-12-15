@@ -270,21 +270,64 @@ body.active_admin .sidebar_section {
 
 }
 
-// Collapsible sidebar toggle (active_admin_sidebar plugin), drawn as a tab on the sidebar card
+// Sidebar left of the content (collapsible_sidebar_extension.rb), its toggle drawn as a tab on the sidebar card
 $sidebar-gutter: 32px;
 $sidebar-tab-width: 20px;
 $sidebar-tab-height: 46px; // card border + .panel > h3 (12px + 20px + 12px + 1px border)
 
-body.active_admin #active_admin_content.collapsible_sidebar.left_sidebar {
+body.active_admin #active_admin_content.with_sidebar {
+  #sidebar {
+    display: block;
+    margin-left: 0;
+    position: relative;
+  }
+
   #main_content_wrapper {
+    float: inherit;
     margin-left: $sidebar-width + $sidebar-gutter;
+    width: auto;
+
+    #main_content {
+      float: inherit;
+      margin: 0;
+
+      .tabs .comments .active_admin_comment {
+        clear: none;
+      }
+    }
+  }
+
+  .paginated_collection_contents {
+    clear: none;
+    float: left;
+    width: 100%;
+  }
+
+  .blank_slate_container,
+  .columns {
+    clear: none;
+  }
+
+  .table_tools:after {
+    clear: none;
+    padding-bottom: 16px;
+  }
+
+  .comments .active_admin_comment {
+    overflow: auto;
   }
 
   .sidebar_toggle_btn {
+    position: absolute;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: $sidebar-tab-width;
     height: $sidebar-tab-height;
     top: 0;
     right: -$sidebar-tab-width + 1px;
+    cursor: pointer;
     background: $gray-50;
     border: 1px solid $border-color;
     border-radius: 0 $radius $radius 0;
@@ -314,6 +357,15 @@ body.active_admin #active_admin_content.collapsible_sidebar.left_sidebar {
   }
 
   &.collapsed_sidebar {
+    #sidebar {
+      overflow: visible;
+      width: 0;
+
+      .sidebar_section {
+        display: none;
+      }
+    }
+
     #main_content_wrapper {
       margin-left: $sidebar-tab-width + 12px;
     }
@@ -340,9 +392,8 @@ $sidebar-stack-breakpoint: 900px;
     padding: 16px;
   }
 
-  body.active_admin #active_admin_content.left_sidebar,
-  body.active_admin #active_admin_content.collapsible_sidebar.left_sidebar,
-  body.active_admin #active_admin_content.collapsible_sidebar.collapsed_sidebar.left_sidebar {
+  body.active_admin #active_admin_content.with_sidebar,
+  body.active_admin #active_admin_content.with_sidebar.collapsed_sidebar {
     #sidebar {
       float: none;
       margin: 0 0 16px;
@@ -401,7 +452,7 @@ $sidebar-stack-breakpoint: 900px;
   }
 
   // The collapsed desktop state hides the sections; stacked, they are always listed
-  body.active_admin #active_admin_content.collapsible_sidebar.collapsed_sidebar.left_sidebar #sidebar .sidebar_section:not(#dependent_filters_sidebar_section) {
+  body.active_admin #active_admin_content.with_sidebar.collapsed_sidebar #sidebar .sidebar_section:not(#dependent_filters_sidebar_section) {
     display: block;
   }
 }

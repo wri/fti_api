@@ -1,11 +1,4 @@
 GIT
-  remote: https://github.com/activeadmin-plugins/active_admin_sidebar.git
-  revision: 495b42ba99b375ae4f979d4ce740d2143553f9ad
-  specs:
-    active_admin_sidebar (3.0.1)
-      activeadmin (>= 3.0, < 4.0)
-
-GIT
   remote: https://github.com/tsubik/activeadmin-globalize.git
   revision: 47d0004bbadd46bbac08e7f9d9f2531f8bffb431
   branch: custom
@@ -789,7 +782,6 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  active_admin_sidebar!
   activeadmin
   activeadmin-globalize!
   activeadmin_addons

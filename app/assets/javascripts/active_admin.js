@@ -16,7 +16,7 @@
 //= require translated_attributes
 //= require version_history
 //= require index-filters
-//= require active_admin_sidebar
+//= require collapsible_sidebar
 //= require sidebar_sections
 //= require table_cells
 //= require sticky_scrollbar
