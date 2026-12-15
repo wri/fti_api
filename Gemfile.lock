@@ -494,9 +494,6 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
-    oj (3.17.8)
-      bigdecimal (>= 3.0)
-    oj_mimic_json (1.0.1)
     openssl (4.0.2)
     optimist (3.2.1)
     orm_adapter (0.5.0)
@@ -826,8 +823,6 @@ DEPENDENCIES
   maxmind-geoip2
   mini_magick
   mjml-rails (~> 4.0)
-  oj
-  oj_mimic_json
   ostruct
   paper_trail
   parallel_tests
