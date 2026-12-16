@@ -17,20 +17,20 @@ describe "deactivate_inactive_users" do
   end
 
   it "sends warning emails to users inactive for at least 18 months" do
-    warned_user = create(:operator_user, last_sign_in_at: 18.months.ago - 1.day)
-    create(:operator_user, last_sign_in_at: 17.months.ago)
+    warned_user = create(:operator_user, current_sign_in_at: 18.months.ago - 1.day)
+    create(:operator_user, current_sign_in_at: 17.months.ago)
 
     expect { run_task }.to change { ActionMailer::Base.deliveries.count }.by(1)
 
     mail = ActionMailer::Base.deliveries.first
     expect(mail.to).to eq([warned_user.email])
-    expect(mail.text_part.decoded).to include(I18n.l(warned_user.last_sign_in_at.to_date + 2.years))
+    expect(mail.text_part.decoded).to include(I18n.l(warned_user.current_sign_in_at.to_date + 2.years))
   end
 
   it "does not send warning email again within one month" do
     create(
       :operator_user,
-      last_sign_in_at: 19.months.ago,
+      current_sign_in_at: 19.months.ago,
       last_inactivity_warning_sent_at: 20.days.ago
     )
 
@@ -40,7 +40,7 @@ describe "deactivate_inactive_users" do
   it "sends warning email again when one month has passed since last warning" do
     warned_user = create(
       :operator_user,
-      last_sign_in_at: 19.months.ago,
+      current_sign_in_at: 19.months.ago,
       last_inactivity_warning_sent_at: 1.month.ago - 1.day
     )
 
@@ -49,8 +49,8 @@ describe "deactivate_inactive_users" do
   end
 
   it "deactivates users inactive for 2 years or more" do
-    old_user = create(:operator_user, is_active: true, last_sign_in_at: 2.years.ago - 1.day, deactivated_at: nil)
-    active_user = create(:operator_user, is_active: true, last_sign_in_at: 1.year.ago)
+    old_user = create(:operator_user, is_active: true, current_sign_in_at: 2.years.ago - 1.day, deactivated_at: nil)
+    active_user = create(:operator_user, is_active: true, current_sign_in_at: 1.year.ago)
 
     expect { run_task }.to change { old_user.reload.is_active }.from(true).to(false)
     expect(active_user.reload.is_active).to eq(true)
@@ -61,7 +61,7 @@ describe "deactivate_inactive_users" do
   end
 
   it "uses created_at when user has never logged in" do
-    never_logged_user = create(:operator_user, last_sign_in_at: nil, created_at: 18.months.ago)
+    never_logged_user = create(:operator_user, current_sign_in_at: nil, created_at: 18.months.ago)
 
     expect { run_task }.to change { ActionMailer::Base.deliveries.count }.by(1)
 
@@ -88,7 +88,7 @@ describe "deactivate_inactive_users" do
     recently_activated_user = create(
       :operator_user,
       is_active: true,
-      last_sign_in_at: 2.years.ago - 1.day,
+      current_sign_in_at: 2.years.ago - 1.day,
       last_activated_at: 1.month.ago
     )
 
@@ -100,7 +100,7 @@ describe "deactivate_inactive_users" do
     previously_activated_user = create(
       :operator_user,
       is_active: true,
-      last_sign_in_at: 2.years.ago - 1.day,
+      current_sign_in_at: 2.years.ago - 1.day,
       last_activated_at: 2.months.ago - 1.day,
       deactivated_at: nil
     )

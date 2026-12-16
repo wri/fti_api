@@ -121,6 +121,9 @@ namespace :scheduler do
     warned_users = 0
     deactivated_users = 0
 
+    # Devise's last_sign_in_at is the sign-in before the latest one
+    last_seen_at = "COALESCE(users.current_sign_in_at, users.created_at)"
+
     disablable_users = User.where(is_active: true)
       .where.not(email: "webuser@example.com")
       .joins(:user_permission)
@@ -129,12 +132,12 @@ namespace :scheduler do
 
     time = Benchmark.ms do
       warning_users = disablable_users
-        .where("COALESCE(last_sign_in_at, users.created_at) <= ?", warning_threshold)
-        .where("COALESCE(last_sign_in_at, users.created_at) > ?", deactivation_threshold)
+        .where("#{last_seen_at} <= ?", warning_threshold)
+        .where("#{last_seen_at} > ?", deactivation_threshold)
         .where("last_inactivity_warning_sent_at IS NULL OR last_inactivity_warning_sent_at <= ?", warning_cooldown)
 
       warning_users.find_each do |user|
-        disable_date = (user.last_sign_in_at || user.created_at).to_date + 2.years
+        disable_date = (user.current_sign_in_at || user.created_at).to_date + 2.years
         I18n.with_locale(user.locale.presence || I18n.default_locale) do
           UserMailer.inactive_account_warning(user, disable_date).deliver_now
         end
@@ -143,7 +146,7 @@ namespace :scheduler do
       end
 
       users_to_deactivate = disablable_users
-        .where("COALESCE(last_sign_in_at, users.created_at) <= ?", deactivation_threshold)
+        .where("#{last_seen_at} <= ?", deactivation_threshold)
 
       users_to_deactivate.find_each do |user|
         user.update!(is_active: false, deactivated_at: Time.zone.now)
