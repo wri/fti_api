@@ -68,6 +68,22 @@ describe "deactivate_inactive_users" do
     expect(ActionMailer::Base.deliveries.first.to).to eq([never_logged_user.email])
   end
 
+  # Devise moves the previous sign-in into last_sign_in_at, so a single sign-in after a long gap leaves it old
+  context "when the user signed in recently after a long gap" do
+    it "does not deactivate the user" do
+      user = create(:operator_user, is_active: true, last_sign_in_at: 3.years.ago, current_sign_in_at: 1.month.ago)
+
+      expect { run_task }.not_to change { user.reload.is_active }
+      expect(ActionMailer::Base.deliveries).to be_empty
+    end
+
+    it "does not warn the user" do
+      create(:operator_user, last_sign_in_at: 20.months.ago, current_sign_in_at: 1.day.ago)
+
+      expect { run_task }.not_to change { ActionMailer::Base.deliveries.count }
+    end
+  end
+
   it "does not warn or deactivate users within the activation grace period" do
     recently_activated_user = create(
       :operator_user,
