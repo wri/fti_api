@@ -53,11 +53,11 @@ ActiveAdmin.register ObservationReport do
 
   config.clear_action_items!
 
-  action_item :edit_report, only: [:show] do
+  action_item :edit_report, only: [:show], if: -> { authorized?(:update, observation_report) } do
     link_to I18n.t("active_admin.shared.edit_report"), edit_admin_observation_report_path(observation_report)
   end
 
-  action_item :delete_report, only: [:show], unless: -> { observation_report.deleted? } do
+  action_item :delete_report, only: [:show], if: -> { !observation_report.deleted? && authorized?(:destroy, observation_report) } do
     link_to I18n.t("active_admin.shared.delete_report"), admin_observation_report_path(observation_report),
       method: :delete, data: {confirm: ObservationReportDecorator.new(observation_report).delete_confirmation_text}
   end

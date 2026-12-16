@@ -72,7 +72,7 @@ ActiveAdmin.register Observation do
     redirect_to admin_observation_path(resource), notice: I18n.t("active_admin.shared.translating_entity")
   end
 
-  action_item :force_translations, only: :show do
+  action_item :force_translations, only: :show, if: proc { authorized?(:force_translations, resource) } do
     dropdown_menu I18n.t("active_admin.shared.force_translations") do
       I18n.available_locales.sort.each do |locale|
         item I18n.t("locales.#{locale}"), force_translations_admin_observation_path(observation, translate_from: locale)
@@ -81,7 +81,7 @@ ActiveAdmin.register Observation do
   end
 
   member_action :reject, method: [:get, :post] do
-    unless resource.published? && current_user.admin?
+    unless resource.published?
       flash[:notice] = I18n.t("active_admin.observations_page.observation_cannot_be_rejected")
       render js: "window.location.reload();" and return
     end
@@ -102,7 +102,7 @@ ActiveAdmin.register Observation do
     end
   end
 
-  action_item :reject, only: :show, if: proc { resource.published? && current_user.admin? } do
+  action_item :reject, only: :show, if: proc { resource.published? && authorized?(:reject, resource) } do
     link_to I18n.t("active_admin.reject"), reject_admin_observation_path(resource, open_existing: true), remote: true
   end
 
@@ -112,14 +112,14 @@ ActiveAdmin.register Observation do
 
   # Bulk actions should be available only if this env flag is set to `true`
   if ENV.fetch("BULK_EDIT_OBSERVATIONS", "TRUE").upcase == "TRUE"
-    batch_action :hide, confirm: proc { I18n.t("active_admin.observations_page.bulk_hide") } do |ids|
+    batch_action :hide, if: proc { authorized?(:batch_action, Observation) }, confirm: proc { I18n.t("active_admin.observations_page.bulk_hide") } do |ids|
       batch_action_collection.find(ids).each do |observation|
         observation.update(hidden: true)
       end
       redirect_to collection_path, notice: I18n.t("active_admin.observations_page.hidden")
     end
 
-    batch_action :unhide, confirm: proc { I18n.t("active_admin.observations_page.bulk_unhide") } do |ids|
+    batch_action :unhide, if: proc { authorized?(:batch_action, Observation) }, confirm: proc { I18n.t("active_admin.observations_page.bulk_unhide") } do |ids|
       batch_action_collection.find(ids).each do |observation|
         observation.update(hidden: false)
       end
@@ -397,7 +397,7 @@ ActiveAdmin.register Observation do
   end
 
   form do |f|
-    allow_override = current_user.user_permission.user_role == "admin"
+    allow_override = current_user.admin?
     visibility = {input_html: {disabled: !allow_override}}
 
     f.semantic_errors(*f.object.errors.attribute_names)

@@ -52,18 +52,37 @@ RSpec.describe Admin::ObservationsController, type: :controller do
           expect(response).to be_successful
         end
 
-        context "when observation is not published and user is not admin" do
-          let(:staff) { create(:staff) }
+        context "when observation is not published" do
           let(:observation) { create(:observation, force_status: "Created") }
+
+          it "shows a notice and reloads the page" do
+            expect(response).to be_successful
+            expect(flash[:notice]).to eq(I18n.t("active_admin.observations_page.observation_cannot_be_rejected"))
+          end
+        end
+
+        context "when signed in as staff" do
+          let(:monitor) { create(:observer) }
+          let(:observation) { create(:observation, observation_report: create(:observation_report, observers: [monitor])) }
+          let(:permission_sets) { %w[observations_qa] }
+          let(:staff) { create(:staff, permission_sets: permission_sets, qc1_observers: [monitor]) }
 
           before do
             sign_in staff
             get :reject, params: {id: observation.id}, xhr: true, format: :js
           end
 
-          it "shows a notice and reloads the page" do
+          it "renders the reject form for observations of assigned monitors" do
             expect(response).to be_successful
-            expect(flash[:notice]).to eq(I18n.t("active_admin.observations_page.observation_cannot_be_rejected"))
+            expect(flash[:notice]).to be_nil
+          end
+
+          context "without observations QA" do
+            let(:permission_sets) { [] }
+
+            it "is denied" do
+              expect(response).to redirect_to(admin_dashboard_path)
+            end
           end
         end
       end

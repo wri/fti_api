@@ -24,7 +24,7 @@ ActiveAdmin.register Operator, as: "Producer" do
 
   config.clear_action_items!
 
-  action_item :toggle_active, only: [:show], if: -> { !resource.special_unknown? } do
+  action_item :toggle_active, only: [:show], if: -> { !resource.special_unknown? && authorized?(:activate, resource) } do
     if resource.is_active
       link_to I18n.t("shared.deactivate"), deactivate_admin_producer_path(resource),
         method: :put, data: {confirm: I18n.t("active_admin.operator_page.confirm_deactivate", name: resource.name)}
@@ -34,18 +34,18 @@ ActiveAdmin.register Operator, as: "Producer" do
     end
   end
 
-  action_item :edit, only: [:show], if: -> { !resource.special_unknown? } do
+  action_item :edit, only: [:show], if: -> { !resource.special_unknown? && authorized?(:update, resource) } do
     link_to I18n.t("active_admin.operator_page.edit"), edit_admin_producer_path(resource)
   end
 
-  action_item :delete, only: [:show], if: -> { resource.can_hard_delete? } do
+  action_item :delete, only: [:show], if: -> { resource.can_hard_delete? && authorized?(:destroy, resource) } do
     link_to I18n.t("active_admin.operator_page.delete"),
       admin_producer_path(resource),
       method: :delete,
       data: {confirm: I18n.t("active_admin.operator_page.confirm_delete")}
   end
 
-  action_item :new, only: [:index] do
+  action_item :new, only: [:index], if: -> { authorized?(:new, Operator) } do
     link_to I18n.t("active_admin.operator_page.new"), new_admin_producer_path
   end
 
@@ -55,7 +55,7 @@ ActiveAdmin.register Operator, as: "Producer" do
     redirect_to admin_producer_path(resource), notice: I18n.t("active_admin.shared.translating_entity")
   end
 
-  action_item :force_translations, only: :show do
+  action_item :force_translations, only: :show, if: proc { authorized?(:force_translations, resource) } do
     dropdown_menu I18n.t("active_admin.shared.force_translations") do
       I18n.available_locales.sort.each do |locale|
         item I18n.t("locales.#{locale}"), force_translations_admin_producer_path(producer, translate_from: locale)
@@ -111,7 +111,7 @@ ActiveAdmin.register Operator, as: "Producer" do
     end
     column(:created_at) { |o| o.created_at.to_date }
     column(I18n.t("active_admin.shared.actions")) do |operator|
-      next if operator.special_unknown?
+      next if operator.special_unknown? || !authorized?(:activate, operator)
 
       if operator.is_active
         link_to I18n.t("shared.deactivate"), deactivate_admin_producer_path(operator),

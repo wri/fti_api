@@ -44,14 +44,18 @@ ActiveAdmin.register ObservationDocument, as: "Evidence" do
 
     actions defaults: false do |evidence|
       if evidence.deleted?
-        item I18n.t("active_admin.shared.restore"), restore_admin_evidence_path(evidence), method: :put
-        item I18n.t("active_admin.shared.remove_completely"), really_destroy_admin_evidence_path(evidence),
-          method: :delete, data: {confirm: I18n.t("active_admin.shared.sure_want_to_remove")}
+        if authorized?(:restore, evidence)
+          item I18n.t("active_admin.shared.restore"), restore_admin_evidence_path(evidence), method: :put
+          item I18n.t("active_admin.shared.remove_completely"), really_destroy_admin_evidence_path(evidence),
+            method: :delete, data: {confirm: I18n.t("active_admin.shared.sure_want_to_remove")}
+        end
       else
         item I18n.t("active_admin.shared.view"), admin_evidence_path(evidence)
-        item I18n.t("active_admin.shared.edit"), edit_admin_evidence_path(evidence)
-        item I18n.t("active_admin.shared.delete"), admin_evidence_path(evidence),
-          method: :delete, data: {confirm: I18n.t("active_admin.shared.sure_want_to_recycle")}
+        item I18n.t("active_admin.shared.edit"), edit_admin_evidence_path(evidence) if authorized?(:update, evidence)
+        if authorized?(:destroy, evidence)
+          item I18n.t("active_admin.shared.delete"), admin_evidence_path(evidence),
+            method: :delete, data: {confirm: I18n.t("active_admin.shared.sure_want_to_recycle")}
+        end
       end
     end
   end

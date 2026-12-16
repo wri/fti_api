@@ -38,8 +38,7 @@ ActiveAdmin.register Fmu do
   end
 
   member_action :download_shapefile, method: :get do
-    fmu = Fmu.find(params[:id])
-    download_shapefiles([fmu])
+    download_shapefiles([resource])
   end
 
   action_item :download_shapefile, only: :show do
@@ -79,7 +78,8 @@ ActiveAdmin.register Fmu do
   end
 
   collection_action :download_filtered_shapefiles, method: :get do
-    fmus = Fmu.ransack(params.dig(:q)).result(distinct: true).includes(:fmu_geometry)
+    authorize! :read, Fmu
+    fmus = Fmu.accessible_by(active_admin_authorization.cancan_ability).ransack(params.dig(:q)).result(distinct: true).includes(:fmu_geometry)
     download_shapefiles(fmus)
   end
 

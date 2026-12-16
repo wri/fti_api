@@ -33,7 +33,7 @@ ActiveAdmin.register GovDocument do
 
   config.clear_action_items!
 
-  action_item :edit_gov_document, only: [:show] do
+  action_item :edit_gov_document, only: [:show], if: -> { authorized?(:update, resource) } do
     link_to I18n.t("active_admin.shared.edit_document"), edit_resource_path(resource)
   end
 

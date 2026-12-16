@@ -109,8 +109,8 @@ ActiveAdmin.register Observer, as: "Monitor" do
     end
     unless f.object.new_record?
       f.inputs I18n.t("active_admin.shared.quality_control") do
-        f.input :responsible_qc1, as: :select, collection: User.with_roles([:admin, :staff, :ngo_manager]).filter_actives
-        f.input :responsible_qc2, as: :select, collection: User.with_roles([:admin, :staff, :ngo_manager]).filter_actives
+        f.input :responsible_qc1, as: :select, collection: User.qc_candidates.filter_actives
+        f.input :responsible_qc2, as: :select, collection: User.qc_candidates.filter_actives
       end
     end
     f.inputs Observer.human_attribute_name(:public_info) do

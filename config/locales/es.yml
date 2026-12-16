@@ -315,7 +315,6 @@ es:
       document_rejected: 'Documento rechazado'
       user_activated: 'Usuario activado'
       user_deactivated: 'Usuario desactivado'
-      permissions_changed: 'Permisos cambiados'
       operator_activated: 'Productor activado'
       new_shape: 'Nueva forma'
       current_shape: 'Forma actual'
@@ -395,7 +394,6 @@ es:
       user_management:
         user_management: 'Gestión de usuarios'
         users: 'Usuarios'
-        access_control: 'Control de acceso'
         comments: 'Comentarios'
         notifications:
           notifications: 'Notificaciones'

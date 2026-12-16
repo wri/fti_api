@@ -100,6 +100,14 @@ FactoryBot.define do
     factory :staff do
       sequence(:email) { |n| "staff#{n}@example.com" }
       user_role { "staff" }
+
+      transient do
+        permission_sets { [] }
+      end
+
+      after(:build) do |staff, evaluator|
+        staff.user_permission.permission_sets = evaluator.permission_sets
+      end
     end
 
     factory :government_user do

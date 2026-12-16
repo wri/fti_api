@@ -300,7 +300,6 @@ fr:
       document_rejected: 'Document rejeté'
       user_activated: 'User activated'
       user_deactivated: 'User deactivated'
-      permissions_changed: 'Permissions changed'
       operator_activated: 'Exploitant activé'
       new_shape: 'Nouvelle forme'
       current_shape: 'Forme actuelle'
@@ -380,7 +379,6 @@ fr:
       user_management:
         user_management: 'Gestion des utilisateurs'
         users: 'Utilisateurs'
-        access_control: "Contrôle d'accès"
         notifications:
           notifications: 'Notifications'
           notification_groups: 'Groupes de notifications'

@@ -1,6 +1,5 @@
 //= require active_admin/base
 //= require activeadmin_addons/all
-//= require access_control
 //= require editor
 //= require dialog
 //= require confirm_dialog

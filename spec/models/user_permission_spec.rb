@@ -62,23 +62,14 @@ RSpec.describe UserPermission, type: :model do
     end
 
     describe "staff" do
-      let(:user) { create(:staff, qc1_observers: [@observer1]) }
+      let(:user) { create(:staff, permission_sets: %w[observations_qa], qc1_observers: [@observer1]) }
 
       it { is_expected.to be_able_to(:manage, user) }
+      it { is_expected.not_to be_able_to(:update, create(:admin)) }
 
-      it { is_expected.to be_able_to(:cru, QualityControl.new(reviewable: @observation1)) }
-      it { is_expected.not_to be_able_to(:delete, QualityControl.new(reviewable: @observation1)) }
-      it { is_expected.not_to be_able_to(:cru, QualityControl.new(reviewable: @observation2)) }
-      it { is_expected.not_to be_able_to(:delete, QualityControl.new(reviewable: @observation2)) }
-      it { is_expected.not_to be_able_to(:delete, QualityControl.new) }
-
-      context "with a permissions override for users" do
-        before { user.user_permission.update!(permissions: {user: {manage: {}}, severity: {cru: {}}}) }
-
-        it { is_expected.to be_able_to(:update, user) }
-        it { is_expected.not_to be_able_to(:update, create(:admin)) }
-        it { is_expected.to be_able_to(:update, Severity.new) }
-      end
+      # staff rights live in BackofficeAbility; the API only gives them their own account
+      it { is_expected.not_to be_able_to(:update, @observation1) }
+      it { is_expected.not_to be_able_to(:create, QualityControl.new(reviewable: @observation1)) }
     end
 
     describe "ngo_manager" do

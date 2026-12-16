@@ -254,7 +254,6 @@ en:
       document_rejected: 'Document rejected'
       user_activated: 'User activated'
       user_deactivated: 'User deactivated'
-      permissions_changed: 'Permissions changed'
       operator_activated: 'Producer activated'
       new_shape: 'New shape'
       current_shape: 'Current shape'
@@ -334,7 +333,6 @@ en:
       user_management:
         user_management: 'User management'
         users: 'Users'
-        access_control: 'Access control'
         notifications:
           notifications: 'Notifications'
           notification_groups: 'Notification groups'

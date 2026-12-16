@@ -129,16 +129,20 @@ RSpec.describe Admin::GlobalSearchController, type: :controller do
     end
   end
 
-  context "when signed in as bo_manager" do
-    let(:bo_manager) { create(:bo_manager, first_name: "Searchable", last_name: "Manager") }
+  context "when signed in as staff" do
+    let(:staff) do
+      create(:staff, first_name: "Searchable", last_name: "Manager",
+        permission_sets: %w[private_sector], responsible_for_countries: [operator.country])
+    end
+    let!(:other_operator) { create(:operator, name: "Searchable Elsewhere") }
     let(:query) { "searchable" }
 
-    before { sign_in bo_manager }
+    before { sign_in staff }
 
     it "returns only records the user can read" do
       expect(subject).to be_successful
       expect(response.body).to include("Searchable Timber", "Searchable Manager")
-      expect(response.body).not_to include("Searchable Person")
+      expect(response.body).not_to include("Searchable Person", "Searchable Elsewhere")
     end
   end
 

@@ -8,7 +8,7 @@ RSpec.describe Admin::UsersController, type: :controller do
 
   render_views
 
-  context "when signed in as super admin" do
+  context "when signed in as admin" do
     before { sign_in admin }
 
     describe "PUT unlock" do
@@ -114,15 +114,19 @@ RSpec.describe Admin::UsersController, type: :controller do
       expect(staff.responsible_for_countries).to be_empty
     end
 
-    context "with a permissions override granting user management" do
-      before { staff.user_permission.update!(permissions: {user: {manage: {}}}) }
+    it "cannot update another user" do
+      put :update, params: {id: admin.id, user: {email: "taken-over@example.com"}}
 
-      it "cannot update another user" do
-        put :update, params: {id: admin.id, user: {email: "taken-over@example.com"}}
+      expect(response).to redirect_to(admin_dashboard_path)
+      expect(admin.reload.email).not_to eq("taken-over@example.com")
+    end
 
-        expect(response).to redirect_to(admin_dashboard_path)
-        expect(admin.reload.email).not_to eq("taken-over@example.com")
-      end
+    it "lists only itself" do
+      get :index
+
+      expect(response).to be_successful
+      expect(response.body).to include(staff.email)
+      expect(response.body).not_to include(admin.email)
     end
   end
 end

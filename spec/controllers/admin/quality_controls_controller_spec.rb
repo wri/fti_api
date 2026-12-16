@@ -50,4 +50,32 @@ RSpec.describe Admin::QualityControlsController, type: :controller do
       end
     end
   end
+
+  context "when signed in as observations QA staff" do
+    let(:monitor) { create(:observer) }
+    let(:staff) { create(:staff, permission_sets: %w[observations_qa], qc2_observers: [monitor]) }
+    let!(:observation) { create(:observation, observation_report: create(:observation_report, observers: [monitor]), validation_status: "QC2 in progress") }
+    let!(:other_observation) { create(:observation, validation_status: "QC2 in progress") }
+
+    before { sign_in staff }
+
+    it "opens the QC form for observations of assigned monitors" do
+      get :new, params: {quality_control: {reviewable_id: observation.id, reviewable_type: "Observation"}}
+
+      expect(response).to be_successful
+    end
+
+    it "cannot open the QC form for other observations" do
+      get :new, params: {quality_control: {reviewable_id: other_observation.id, reviewable_type: "Observation"}}
+
+      expect(response).to redirect_to(admin_dashboard_path)
+    end
+
+    it "cannot submit a QC as another reviewer" do
+      params = {reviewable_id: observation.id, reviewable_type: "Observation", reviewer_id: admin.id, decision: "Rejected", comment: "Comment"}
+
+      expect { post :create, params: {quality_control: params} }.not_to change(QualityControl, :count)
+      expect(response).to redirect_to(admin_dashboard_path)
+    end
+  end
 end
