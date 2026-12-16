@@ -267,7 +267,7 @@ ActiveAdmin.register OperatorDocument do
       f.input :source_info
       f.input :status, include_blank: false, collection: OperatorDocument.human_enum_options(:status)
       f.input :admin_comment
-      f.input :public
+      f.input :public, hint: I18n.t("active_admin.operator_documents_page.public_hint")
       f.inputs for: [:document_file_attributes, f.object.document_file || DocumentFile.new] do |df|
         df.input :attachment, hint: preview_file_tag(df.object.attachment)
       end

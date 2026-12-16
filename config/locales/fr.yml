@@ -486,6 +486,7 @@ fr:
       private_confirmed: 'Les documents sont maintenant confidentiels!'
       confirm_public: 'Voulez-vous vraiment rendre les documents sélectionnés PUBLICS?'
       public_confirmed: 'Les documents sont maintenant publics!'
+      public_hint: "Ne compte que tant que le producteur n'a pas d'autorisation de publication approuvée : un document public est alors affiché malgré tout. Une fois l'autorisation de publication approuvée, tous les documents du producteur sont publics, quelle que soit la valeur de ce champ."
       confirm_company: 'Voulez-vous vraiment définir la source des documents sélectionnés comme ENTREPRISE'
       company_confirmed: 'Les documents ont été définis sur "source: ENTREPRISE"'
       confirm_fa: 'Êtes-vous sûr de vouloir définir la source des documents sélectionnés comme FOREST ATLAS?'

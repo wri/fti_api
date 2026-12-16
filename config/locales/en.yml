@@ -439,6 +439,7 @@ en:
       private_confirmed: 'Documents are now private!'
       confirm_public: 'Are you sure you want to make the selected documents PUBLIC?'
       public_confirmed: 'Documents are now public!'
+      public_hint: 'Only matters while the producer has no approved publication authorization: a public document is then shown anyway. Once the publication authorization is approved, all documents of the producer are public, whatever this flag says.'
       confirm_company: 'Are you sure you want to set the source of the selected documents as COMPANY?'
       company_confirmed: 'Documents were set to "source: COMPANY"'
       confirm_fa: 'Are you sure you want to set the source of the selected documents as FOREST ATLAS?'

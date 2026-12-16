@@ -502,6 +502,7 @@ es:
       private_confirmed: '¡Los documentos ahora son privados!'
       confirm_public: '¿Estás seguro de que quieres hacer PÚBLICOS los documentos seleccionados?'
       public_confirmed: '¡Los documentos ahora son públicos!'
+      public_hint: 'Solo cuenta mientras el productor no tenga una autorización de publicación aprobada: en ese caso, un documento público se muestra de todos modos. Una vez aprobada la autorización de publicación, todos los documentos del productor son públicos, independientemente de este campo.'
       confirm_company: '¿Estás seguro de que quieres establecer la fuente de los documentos seleccionados como COMPAÑÍA?'
       company_confirmed: 'Los documentos se establecieron como "fuente: COMPAÑÍA"'
       confirm_fa: '¿Estás seguro de que quieres establecer la fuente de los documentos seleccionados como FOREST ATLAS?'
