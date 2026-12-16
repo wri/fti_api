@@ -10,7 +10,7 @@ module OperatorDocumentable
       :status, :created_at, :updated_at,
       :attachment, :operator_id, :required_operator_document_id,
       :fmu_id, :uploaded_by, :reason, :response_date,
-      :public, :source_info, :admin_comment,
+      :public, :publicly_visible, :source_info, :admin_comment,
       :source_operator_document_id, :source_annex_id
     attribute :source_type, delegate: :source
 
@@ -30,6 +30,11 @@ module OperatorDocumentable
 
     def admin_comment
       can_see_document? ? @model.admin_comment : nil
+    end
+
+    # the public flag alone does not say it: a signed publication authorization makes all documents public
+    def publicly_visible
+      document_public?
     end
 
     def source_type

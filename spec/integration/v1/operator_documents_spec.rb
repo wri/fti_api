@@ -71,6 +71,7 @@ module V1
           returned_document = parsed_data.find { |d| d[:id] == @signature_document.id.to_s }[:attributes]
 
           expect(returned_document[:status]).to eq("doc_not_provided")
+          expect(returned_document[:"publicly-visible"]).to be(false)
         end
       end
 
@@ -111,6 +112,8 @@ module V1
             expect(returned_document[:"updated-at"]).not_to be_nil
             expect(returned_document[:"created-at"]).not_to be_nil
             expect(returned_document[:attachment]).to eq({url: @doc_valid_private.document_file.attachment.url})
+            expect(returned_document[:public]).to be(false)
+            expect(returned_document[:"publicly-visible"]).to be(true)
 
             invalid_doc = parsed_data.find { |d| d[:id] == @doc_invalid.id.to_s }[:attributes]
             expect(invalid_doc[:status]).to eq("doc_not_provided")
@@ -132,6 +135,7 @@ module V1
             expect(returned_document[:"response-date"]).to be_nil
             expect(returned_document[:"updated-at"]).to be_nil
             expect(returned_document[:"created-at"]).to be_nil
+            expect(returned_document[:"publicly-visible"]).to be(false)
 
             invalid_doc = parsed_data.find { |d| d[:id] == @doc_invalid.id.to_s }[:attributes]
             expect(invalid_doc[:status]).to eq("doc_not_provided")
