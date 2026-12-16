@@ -8,71 +8,71 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
   PINNED_COOKIE = "admin_nav_pinned"
   OPEN_GROUPS_COOKIE = "admin_nav_groups"
 
+  # A link is shown when the user can read its subject (none: always, :admin: admins only), a group when any link is
   MENU = [
     {id: "dashboard", label: "dashboard.dashboard", icon: :dashboard, items: [
       {label: "dashboard.start_page", path: :admin_dashboard_path},
-      {label: "dashboard.producer_documents_dashboard", path: :admin_producer_documents_dashboards_path},
-      {label: "dashboard.observation_reports_dashboard", path: :admin_observation_reports_dashboards_path},
-      {label: "dashboard.observations_dashboard", path: :admin_observations_dashboards_path}
+      {label: "dashboard.producer_documents_dashboard", path: :admin_producer_documents_dashboards_path, subject: "OperatorDocumentStatistic"},
+      {label: "dashboard.observation_reports_dashboard", path: :admin_observation_reports_dashboards_path, subject: "ObservationReportStatistic"},
+      {label: "dashboard.observations_dashboard", path: :admin_observations_dashboards_path, subject: "ObservationStatistic"}
     ]},
     {id: "independent_monitoring", label: "independent_monitoring.independent_monitoring", icon: :monitoring, items: [
-      {label: "independent_monitoring.monitors", path: :admin_monitors_path},
-      {label: "independent_monitoring.observations", path: :admin_observations_path},
-      {label: "independent_monitoring.reports", path: :admin_observation_reports_path},
-      {label: "independent_monitoring.evidence", path: :admin_evidences_path},
+      {label: "independent_monitoring.monitors", path: :admin_monitors_path, subject: "Observer"},
+      {label: "independent_monitoring.observations", path: :admin_observations_path, subject: "Observation"},
+      {label: "independent_monitoring.reports", path: :admin_observation_reports_path, subject: "ObservationReport"},
+      {label: "independent_monitoring.evidence", path: :admin_evidences_path, subject: "ObservationDocument"},
       {id: "independent_monitoring.settings", label: "independent_monitoring.settings.settings", items: [
-        {label: "independent_monitoring.settings.categories", path: :admin_categories_path},
-        {label: "independent_monitoring.settings.subcategories", path: :admin_subcategories_path},
-        {label: "independent_monitoring.settings.severities", path: :admin_severities_path},
-        {label: "independent_monitoring.settings.laws", path: :admin_laws_path},
-        {label: "independent_monitoring.settings.government_entities", path: :admin_governments_path},
-        {label: "independent_monitoring.settings.species", path: :admin_species_index_path}
+        {label: "independent_monitoring.settings.categories", path: :admin_categories_path, subject: "Category"},
+        {label: "independent_monitoring.settings.subcategories", path: :admin_subcategories_path, subject: "Subcategory"},
+        {label: "independent_monitoring.settings.severities", path: :admin_severities_path, subject: "Severity"},
+        {label: "independent_monitoring.settings.laws", path: :admin_laws_path, subject: "Law"},
+        {label: "independent_monitoring.settings.government_entities", path: :admin_governments_path, subject: "Government"},
+        {label: "independent_monitoring.settings.species", path: :admin_species_index_path, subject: "Species"}
       ]}
     ]},
     {id: "private_sector", label: "private_sector.private_sector", icon: :private_sector, items: [
-      {label: "private_sector.holdings", path: :admin_holdings_path},
-      {label: "private_sector.producers", path: :admin_producers_path},
-      {label: "private_sector.sawmills", path: :admin_sawmills_path},
-      {label: "private_sector.document_categories", path: :admin_required_operator_document_groups_path},
-      {label: "private_sector.required_documents", path: :admin_required_operator_documents_path},
+      {label: "private_sector.holdings", path: :admin_holdings_path, subject: "Holding"},
+      {label: "private_sector.producers", path: :admin_producers_path, subject: "Operator"},
+      {label: "private_sector.sawmills", path: :admin_sawmills_path, subject: "Sawmill"},
+      {label: "private_sector.document_categories", path: :admin_required_operator_document_groups_path, subject: "RequiredOperatorDocumentGroup"},
+      {label: "private_sector.required_documents", path: :admin_required_operator_documents_path, subject: "RequiredOperatorDocument"},
       {id: "private_sector.producer_documents", label: "private_sector.producer_documents.producer_documents", items: [
-        {label: "private_sector.producer_documents.producer_documents", path: :admin_operator_documents_path},
-        {label: "private_sector.producer_documents.producer_documents_history", path: :admin_operator_document_histories_path}
+        {label: "private_sector.producer_documents.producer_documents", path: :admin_operator_documents_path, subject: "OperatorDocument"},
+        {label: "private_sector.producer_documents.producer_documents_history", path: :admin_operator_document_histories_path, subject: "OperatorDocumentHistory"}
       ]},
-      {label: "private_sector.annexes", path: :admin_operator_document_annexes_path},
+      {label: "private_sector.annexes", path: :admin_operator_document_annexes_path, subject: "OperatorDocumentAnnex"},
       {id: "private_sector.settings", label: "private_sector.settings.settings", items: [
-        {label: "private_sector.settings.countries", path: :admin_countries_path},
-        {label: "private_sector.settings.protected_areas", path: :admin_protected_areas_path},
-        {label: "private_sector.settings.fmus", path: :admin_fmus_path},
-        {label: "private_sector.settings.fmu_allocations", path: :admin_fmu_operators_path}
+        {label: "private_sector.settings.countries", path: :admin_countries_path, subject: "Country"},
+        {label: "private_sector.settings.protected_areas", path: :admin_protected_areas_path, subject: "ProtectedArea"},
+        {label: "private_sector.settings.fmus", path: :admin_fmus_path, subject: "Fmu"},
+        {label: "private_sector.settings.fmu_allocations", path: :admin_fmu_operators_path, subject: "FmuOperator"}
       ]}
     ]},
     {id: "government_sector", label: "government_sector.government_sector", icon: :government, items: [
-      {label: "government_sector.required_document_group", path: :admin_required_gov_document_groups_path},
-      {label: "government_sector.required_documents", path: :admin_required_gov_documents_path},
-      {label: "government_sector.documents", path: :admin_gov_documents_path},
-      {label: "government_sector.links", path: :admin_country_links_path},
-      {label: "government_sector.vpas", path: :admin_country_vpas_path}
+      {label: "government_sector.required_document_group", path: :admin_required_gov_document_groups_path, subject: "RequiredGovDocumentGroup"},
+      {label: "government_sector.required_documents", path: :admin_required_gov_documents_path, subject: "RequiredGovDocument"},
+      {label: "government_sector.documents", path: :admin_gov_documents_path, subject: "GovDocument"},
+      {label: "government_sector.links", path: :admin_country_links_path, subject: "CountryLink"},
+      {label: "government_sector.vpas", path: :admin_country_vpas_path, subject: "CountryVpa"}
     ]},
     {id: "static_content", label: "static_content.static_content", icon: :static_content, items: [
-      {label: "static_content.newsletters", path: :admin_newsletters_path},
-      {label: "static_content.pages", path: :admin_pages_path},
-      {label: "static_content.partners", path: :admin_partners_path},
-      {label: "static_content.donors", path: :admin_donors_path},
+      {label: "static_content.newsletters", path: :admin_newsletters_path, subject: "Newsletter"},
+      {label: "static_content.pages", path: :admin_pages_path, subject: "Page"},
+      {label: "static_content.partners", path: :admin_partners_path, subject: "Partner"},
+      {label: "static_content.donors", path: :admin_donors_path, subject: "Donor"},
       {id: "static_content.help_page", label: "static_content.help_page.help_page", items: [
-        {label: "static_content.help_page.faqs", path: :admin_faqs_path},
-        {label: "static_content.help_page.how_tos", path: :admin_how_tos_path},
-        {label: "static_content.help_page.tools", path: :admin_tools_path},
-        {label: "static_content.help_page.tutorials", path: :admin_tutorials_path},
-        {label: "static_content.help_page.uploaded_documents", path: :admin_uploaded_documents_path}
+        {label: "static_content.help_page.faqs", path: :admin_faqs_path, subject: "Faq"},
+        {label: "static_content.help_page.how_tos", path: :admin_how_tos_path, subject: "HowTo"},
+        {label: "static_content.help_page.tools", path: :admin_tools_path, subject: "Tool"},
+        {label: "static_content.help_page.tutorials", path: :admin_tutorials_path, subject: "Tutorial"},
+        {label: "static_content.help_page.uploaded_documents", path: :admin_uploaded_documents_path, subject: "UploadedDocument"}
       ]}
     ]},
     {id: "user_management", label: "user_management.user_management", icon: :users, items: [
-      {label: "user_management.users", path: :admin_users_path},
-      {label: "user_management.access_control", path: :admin_access_control_path},
+      {label: "user_management.users", path: :admin_users_path, subject: :admin},
       {id: "user_management.notifications", label: "user_management.notifications.notifications", items: [
-        {label: "user_management.notifications.notification_groups", path: :admin_notification_groups_path},
-        {label: "user_management.notifications.notifications", path: :admin_notifications_path}
+        {label: "user_management.notifications.notification_groups", path: :admin_notification_groups_path, subject: "NotificationGroup"},
+        {label: "user_management.notifications.notifications", path: :admin_notifications_path, subject: "Notification"}
       ]}
     ]}
   ].freeze
@@ -91,13 +91,14 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
 
   def build(_namespace, _menu)
     add_class("is-nav-pinned") if pinned?
+    @menu = visible_items(MENU)
     @current_path = current_menu_path
 
     build_top_bar
     aside id: "side-nav", class: "side-nav", "aria-label": t("active_admin.shared.menu"),
       "data-pin-label": pin_label(false), "data-unpin-label": pin_label(true) do
       nav class: "side-nav__menu" do
-        MENU.each { |group| build_group(group) }
+        @menu.each { |group| build_group(group) }
       end
     end
     div class: "side-nav__backdrop"
@@ -254,7 +255,7 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
   def pinned_group
     return unless pinned?
 
-    @pinned_group ||= MENU.find { contains_current?(it) } || MENU.first
+    @pinned_group ||= @menu.find { contains_current?(it) } || @menu.first
   end
 
   def open_groups
@@ -270,12 +271,30 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
     request_path = helpers.request.path
     return admin_dashboard_path if request_path == admin_root_path
 
-    menu_paths(MENU).map { helpers.public_send(it) }
+    menu_paths(@menu).map { helpers.public_send(it) }
       .select { |path| request_path == path || request_path.start_with?("#{path}/") }
       .max_by(&:length)
   end
 
   def menu_paths(items)
     items.flat_map { |item| item[:items] ? menu_paths(item[:items]) : [item[:path]] }
+  end
+
+  def visible_items(items)
+    items.filter_map do |item|
+      if item[:items]
+        children = visible_items(item[:items])
+        item.merge(items: children) if children.any?
+      elsif item_visible?(item[:subject])
+        item
+      end
+    end
+  end
+
+  def item_visible?(subject)
+    return true if subject.nil?
+    return @arbre_context.assigns[:current_user].admin? if subject == :admin
+
+    helpers.authorized?(:read, subject.constantize)
   end
 end

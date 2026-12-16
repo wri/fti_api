@@ -30,7 +30,7 @@ Rails.application.routes.draw do
     mount Sidekiq::Web => "/admin/sidekiq"
     mount LetterOpenerWeb::Engine, at: "/admin/letter_opener"
   else
-    authenticate :user, ->(user) { user&.user_permission&.user_role == "admin" } do
+    authenticate :user, ->(user) { user&.admin? && user.is_active? } do
       mount Sidekiq::Web => "/admin/sidekiq"
       mount LetterOpenerWeb::Engine, at: "/admin/letter_opener" if Rails.env.staging?
     end

@@ -40,11 +40,11 @@ ActiveAdmin.register OperatorDocumentAnnex do
     end
   end
 
-  action_item :reject, only: :show, if: proc { resource.rejectable? && params[:version].blank? } do
+  action_item :reject, only: :show, if: proc { resource.rejectable? && params[:version].blank? && authorized?(:reject, resource) } do
     link_to I18n.t("active_admin.reject"), reject_admin_operator_document_annex_path(resource, open_existing: true), remote: true
   end
 
-  action_item :approve, only: :show, if: proc { resource.approvable? && params[:version].blank? } do
+  action_item :approve, only: :show, if: proc { resource.approvable? && params[:version].blank? && authorized?(:approve, resource) } do
     approve_confirmation = I18n.t("active_admin.operator_documents_page.approve_confirmation", name: resource.name)
     link_to I18n.t("active_admin.approve"), approve_admin_operator_document_annex_path(resource), method: :put, data: {confirm: approve_confirmation}
   end

@@ -270,6 +270,7 @@ ActiveAdmin.setup do |config|
 
   config.namespace :admin do |admin|
     admin.download_links = [:csv, :json]
+    admin.cancan_ability_class = "BackofficeAbility"
   end
 
   # == Pagination
@@ -357,6 +358,7 @@ ActiveAdmin.setup do |config|
 end
 
 ActiveAdmin.before_load do |app|
+  ActiveAdmin::ResourceController.prepend ActiveAdmin::ReauthorizeOnSaveExtension
   ActiveAdmin::Views::Pages::Show.prepend ActiveAdmin::PaperTrail::ShowPageExtension
   ActiveAdmin::ResourceDSL.include ActiveAdmin::DependentFiltersExtension
   ActiveAdmin::ResourceDSL.include ActiveAdmin::IndexChartExtension::DSL

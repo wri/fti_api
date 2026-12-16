@@ -19,7 +19,7 @@ ActiveAdmin.register Newsletter do
     redirect_to admin_newsletter_path(resource), notice: I18n.t("active_admin.shared.translating_entity")
   end
 
-  action_item :force_translations, only: :show do
+  action_item :force_translations, only: :show, if: proc { authorized?(:force_translations, resource) } do
     dropdown_menu I18n.t("active_admin.shared.force_translations") do
       I18n.available_locales.sort.each do |locale|
         item I18n.t("locales.#{locale}"), force_translations_admin_newsletter_path(newsletter, translate_from: locale)

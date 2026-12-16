@@ -11,6 +11,9 @@ module Roleable
     scope :filter_ngos, -> { joins(:user_permission).where(user_permissions: {user_role: "ngo"}) }
     scope :filter_operators, -> { joins(:user_permission).where(user_permissions: {user_role: "operator"}) }
     scope :filter_users, -> { joins(:user_permission).where(user_permissions: {user_role: "user"}) }
+    scope :with_permission_set, ->(set) { joins(:user_permission).where(user_permissions: {user_role: "staff"}).where("? = ANY(user_permissions.permission_sets)", set.to_s) }
+    scope :qc_candidates, -> { joins(:user_permission).where(user_permissions: {user_role: %w[admin ngo_manager]}).or(with_permission_set(:observations_qa)) }
+    scope :responsible_admin_candidates, -> { joins(:user_permission).where(user_permissions: {user_role: "admin"}).or(with_permission_set(:private_sector)) }
 
     def admin?
       user_permission.user_role.in?("admin")
@@ -18,6 +21,10 @@ module Roleable
 
     def staff?
       user_permission.user_role.in?("staff")
+    end
+
+    def backoffice_user?
+      is_active? && (admin? || staff?)
     end
 
     def holding?
@@ -73,7 +80,7 @@ module Roleable
     private
 
     def set_permissions
-      create_user_permission(user_role: :user, permissions: {user: {id: [:manage]}, observation: {all: [:read]}})
+      create_user_permission(user_role: :user)
     end
   end
 
