@@ -133,14 +133,6 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
       end
     end
 
-    menu_label = I18n.t("active_admin.shared.menu")
-    button type: "button", class: "nav-toggle", title: menu_label, "aria-label": menu_label, "aria-expanded": "false" do
-      text_node <<~SVG.html_safe
-        <svg class="nav-toggle__open" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <svg class="nav-toggle__close" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      SVG
-    end
-
     current_user = @arbre_context.assigns[:current_user]
     div class: "c-nav user-nav" do
       div class: "list" do
@@ -179,6 +171,15 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
         end
       end
     end
+
+    menu_label = I18n.t("active_admin.shared.menu")
+    button type: "button", class: "nav-toggle", title: menu_label, "aria-label": menu_label, "aria-expanded": "false" do
+      text_node <<~SVG.html_safe
+        <svg class="nav-toggle__open" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="nav-toggle__close" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      SVG
+    end
+
     global_search_dialog
     text_node helpers.render("active_admin/confirm_dialog")
   end

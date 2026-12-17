@@ -175,7 +175,7 @@ body.active_admin .custom_admin_header {
     justify-content: center;
     width: 36px;
     height: 36px;
-    margin-left: auto;
+    margin: 0;
     padding: 0;
     background: transparent;
     border: 0;
@@ -304,8 +304,13 @@ body.active_admin .custom_admin_header {
     flex-wrap: nowrap;
     padding: 0 16px;
 
+    // logo on the left; user menu and hamburger on the right
     .nav-toggle {
       display: inline-flex;
+    }
+
+    .user-nav {
+      margin-left: auto;
     }
 
     .c-nav:not(.user-nav) {
@@ -381,6 +386,25 @@ body.active_admin .custom_admin_header {
 
     &.is-nav-open .c-nav:not(.user-nav) > .list {
       display: flex;
+    }
+  }
+
+  // Phones: only the tree, cropped from the left of the logo, and tighter spacing, so the header fits on one row
+  @media (max-width: 480px) {
+    column-gap: 10px;
+    padding: 0 12px;
+
+    // the tree is the first 36.5px of the logo at this height; the text starts at 45.5px
+    .logo img {
+      width: 38px;
+      object-fit: cover;
+      object-position: left;
+    }
+
+    .env {
+      font-size: 9px;
+      letter-spacing: 0.02em;
+      padding: 1px 6px;
     }
   }
 }
