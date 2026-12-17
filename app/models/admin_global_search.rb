@@ -14,7 +14,7 @@ class AdminGlobalSearch
       model: Operator,
       menu: "private_sector.producers",
       includes: {country: :translations},
-      search: ->(scope, s) { s.column_match(scope, "operators.name", extra: "operators.fa_id ILIKE :exact") },
+      search: ->(scope, s) { s.column_match(scope, "operators.name", extra: "LOWER(operators.fa_id) = LOWER(:exact)") },
       title: ->(operator) { operator.name },
       details: ->(operator) { [operator.country&.name, operator.fa_id.presence && "FA #{operator.fa_id}"] }
     },
@@ -30,7 +30,7 @@ class AdminGlobalSearch
       menu: "private_sector.producer_documents.producer_documents",
       includes: [:operator, :fmu, :required_operator_document],
       title: ->(document) { "##{document.id} #{document.required_operator_document&.name}" },
-      details: ->(document) { [document.operator&.name, document.fmu&.name, document.status&.humanize] }
+      details: ->(document) { [document.operator&.name, document.fmu&.name, document.class.human_enum_name(:status, document.status)] }
     },
     {
       model: Fmu,
@@ -45,28 +45,28 @@ class AdminGlobalSearch
       menu: "independent_monitoring.monitors",
       search: ->(scope, s) { s.column_match(scope, "observers.name") },
       title: ->(observer) { observer.name },
-      details: ->(observer) { [observer.observer_type] }
+      details: ->(observer) { [Observer.translated_type(observer.observer_type)] }
     },
     {
       model: User,
       menu: "user_management.users",
       includes: :user_permission,
-      search: ->(scope, s) { s.column_match(scope, "CONCAT_WS(' ', users.first_name, users.last_name)", extra: "users.name ILIKE :pattern OR users.email ILIKE :pattern") },
+      search: ->(scope, s) { s.user_match(scope) },
       title: ->(user) { user.name },
-      details: ->(user) { [user.email, user.user_permission&.user_role] }
+      details: ->(user) { [user.email, UserPermission.human_enum_name(:user_role, user.user_permission&.user_role)] }
     },
     {
       model: ObservationReport,
       menu: "independent_monitoring.reports",
       search: ->(scope, s) { s.column_match(scope, "observation_reports.title") },
       title: ->(report) { report.title },
-      details: ->(report) { [report.publication_date&.to_date] }
+      details: ->(report) { [report.publication_date && I18n.l(report.publication_date.to_date)] }
     },
     {
       model: Country,
       menu: "private_sector.settings.countries",
       includes: :translations,
-      search: ->(scope, s) { s.translation_match(scope, Country, :name, extra: "countries.iso ILIKE :exact") },
+      search: ->(scope, s) { s.translation_match(scope, Country, :name, extra: "LOWER(countries.iso) = LOWER(:exact)") },
       title: ->(country) { country.name },
       details: ->(country) { [country.iso] }
     },
@@ -110,6 +110,16 @@ class AdminGlobalSearch
     scope
       .where(condition, pattern:, exact: @query)
       .order(Arel.sql(ActiveRecord::Base.sanitize_sql_array(["#{column} ILIKE ? DESC, #{column}", prefix_pattern])))
+  end
+
+  # organization accounts are titled by their producer or monitor (User#organization_name)
+  def user_match(scope)
+    column_match(
+      scope.left_joins(:operator, :observer),
+      "CONCAT_WS(' ', users.first_name, users.last_name)",
+      extra: "users.name ILIKE :pattern OR users.email ILIKE :pattern OR " \
+        "(users.organization_account AND (operators.name ILIKE :pattern OR observers.name ILIKE :pattern))"
+    )
   end
 
   def translation_match(scope, model, attribute, extra: nil)

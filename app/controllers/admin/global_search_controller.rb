@@ -10,4 +10,11 @@ class Admin::GlobalSearchController < ApplicationController
     @groups = AdminGlobalSearch.new(params[:q], ability: current_ability).groups
     render layout: false
   end
+
+  private
+
+  # the admin panel's ability, not CanCan's default Ability
+  def current_ability
+    @current_ability ||= ActiveAdmin.application.namespaces[:admin].cancan_ability_class.constantize.new(current_user)
+  end
 end

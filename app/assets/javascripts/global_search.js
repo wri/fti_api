@@ -17,7 +17,9 @@ $(document).ready(function() {
   let timer = null;
   let request = null;
   let activeIndex = -1;
-  // Enter pressed before the results for the typed query were in: { newTab }
+  let shownQuery = '';
+  // Enter pressed before the results for the typed query were in: { newTab, tab }. The new tab is opened
+  // during the key press, as browsers may block one opened later.
   let pendingOpen = null;
 
   // { title, path: 'Private sector › Settings › FMUs', href } for every link of the main menu
@@ -26,20 +28,26 @@ $(document).ready(function() {
     return [...links].map(link => {
       const labels = [];
       for (let item = link.closest('li'); item; item = item.parentElement.closest('li')) {
-        labels.unshift(item.querySelector(':scope > a').textContent.trim());
+        const label = item.querySelector(':scope > a');
+        if (label) labels.unshift(label.textContent.trim());
       }
       return { title: labels[labels.length - 1], path: labels.join(' › '), href: link.getAttribute('href') };
     });
   }
 
+  // lowercase without accents: "parametres" finds "Paramètres"
+  function normalize(text) {
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
   function matchPages(query) {
     if (!query) return [];
 
-    const normalized = query.toLowerCase();
+    const normalized = normalize(query);
     const tokens = normalized.split(/\s+/);
-    const rank = page => (page.title.toLowerCase().startsWith(normalized) ? 0 : 1);
+    const rank = page => (normalize(page.title).startsWith(normalized) ? 0 : 1);
     return pages
-      .filter(page => tokens.every(token => page.path.toLowerCase().includes(token)))
+      .filter(page => tokens.every(token => normalize(page.path).includes(token)))
       .sort((a, b) => rank(a) - rank(b) || a.title.length - b.title.length)
       .slice(0, MAX_PAGES);
   }
@@ -72,27 +80,36 @@ $(document).ready(function() {
     newTab ? window.open(link.href, '_blank') : window.location.assign(link.href);
   }
 
+  function openPending() {
+    const { newTab, tab } = pendingOpen;
+    const link = resultLinks()[activeIndex];
+    pendingOpen = null;
+    if (!newTab) return openLink(link, false);
+    if (tab) link ? tab.location.assign(link.href) : tab.close();
+  }
+
   function render(query, html) {
     const matched = matchPages(query);
     results.replaceChildren();
     if (matched.length) results.append(buildPagesGroup(matched));
     results.insertAdjacentHTML('beforeend', html);
+    results.scrollTop = 0;
     empty.hidden = !query || resultLinks().length > 0;
+    shownQuery = query;
     setActive(0, false);
-
-    if (pendingOpen) {
-      const { newTab } = pendingOpen;
-      pendingOpen = null;
-      openLink(resultLinks()[activeIndex], newTab);
-    }
+    if (pendingOpen) openPending();
   }
 
-  function search() {
+  function cancelSearch() {
     clearTimeout(timer);
     timer = null;
     if (request) request.abort();
     request = null;
     dialog.classList.remove('is-loading');
+  }
+
+  function search() {
+    cancelSearch();
 
     const query = input.value.trim();
     if (query.length < 2 && !ID_QUERY.test(query)) return render(query, '');
@@ -100,8 +117,12 @@ $(document).ready(function() {
     const controller = new AbortController();
     request = controller;
     dialog.classList.add('is-loading');
-    // a failed search shows only the matching pages
-    fetch(`${dialog.dataset.url}?q=${encodeURIComponent(query)}`, { headers: { Accept: 'text/html' }, signal: controller.signal })
+    // X-Requested-With: an ended session gets a 401 instead of a redirect to the login page.
+    // A failed search shows only the matching pages.
+    fetch(`${dialog.dataset.url}?q=${encodeURIComponent(query)}`, {
+      headers: { Accept: 'text/html', 'X-Requested-With': 'XMLHttpRequest' },
+      signal: controller.signal
+    })
       .then(response => (response.ok ? response.text() : ''))
       .catch(() => '')
       .then(html => {
@@ -113,27 +134,36 @@ $(document).ready(function() {
   }
 
   function openActive(newTab) {
-    if (timer || request) {
-      pendingOpen = { newTab };
-      if (timer) search();
-    } else {
-      openLink(resultLinks()[activeIndex], newTab);
-    }
+    if (!timer && !request) return openLink(resultLinks()[activeIndex], newTab);
+
+    pendingOpen = { newTab, tab: newTab ? window.open('', '_blank') : null };
+    if (timer) search();
   }
 
   function open() {
     if (!dialog.open) dialog.showModal();
     input.focus();
     input.select();
+    // results of a search cancelled by closing the dialog
+    if (input.value.trim() !== shownQuery) search();
   }
 
   $(document).on('click', '.global-search-open', open);
 
   document.addEventListener('keydown', event => {
+    // already handled, e.g. Quill's link shortcut in the HTML editors
+    if (event.defaultPrevented) return;
+
     if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       open();
     }
+  });
+
+  dialog.addEventListener('close', () => {
+    cancelSearch();
+    if (pendingOpen && pendingOpen.tab) pendingOpen.tab.close();
+    pendingOpen = null;
   });
 
   input.addEventListener('input', () => {
@@ -146,6 +176,8 @@ $(document).ready(function() {
       case 'ArrowDown': setActive(activeIndex + 1, true); break;
       case 'ArrowUp': setActive(activeIndex - 1, true); break;
       case 'Enter': openActive(event.ctrlKey || event.metaKey); break;
+      // a search input's Escape would only clear the query
+      case 'Escape': dialog.close(); break;
       default: return;
     }
     event.preventDefault();

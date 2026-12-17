@@ -271,7 +271,7 @@ en:
       placeholder: 'Search producers, FMUs, users, or an ID…'
       pages: 'Pages'
       no_results: 'No results'
-      help: '↑ ↓ to move · Enter to open · Ctrl+Enter in a new tab · Esc to close'
+      help: '↑ ↓ to move · Enter to open · %{modifier}+Enter in a new tab · Esc to close'
     menu:
       dashboard:
         dashboard: 'Dashboard'

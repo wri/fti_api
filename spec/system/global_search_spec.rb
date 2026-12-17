@@ -41,6 +41,25 @@ RSpec.describe "Admin: Global search", type: :system do
     expect(page).to have_current_path(admin_fmu_operators_path)
   end
 
+  it "closes on the first Escape while a query is typed" do
+    click_button "Search"
+    find("#global-search .global-search__input").send_keys("Searchable")
+    expect(page).to have_css("#global-search .global-search__result", text: "Searchable Timber")
+    find("#global-search .global-search__input").send_keys(:escape)
+
+    expect(page).to have_no_css("#global-search[open]")
+  end
+
+  it "leaves Ctrl K inside an HTML editor to the editor's link shortcut" do
+    visit new_admin_tool_path
+    editor = find(".ql-editor", match: :first)
+    editor.click
+    editor.send_keys("Tutorial", [:control, "a"], [:control, "k"])
+
+    expect(page).to have_css(".ql-tooltip.ql-editing")
+    expect(page).to have_no_css("#global-search[open]")
+  end
+
   it "shows a message when nothing matches" do
     click_button "Search"
     find("#global-search .global-search__input").send_keys("zzzz-nothing-matches")
