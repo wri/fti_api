@@ -9,6 +9,7 @@
 //= require header_nav
 //= require light_dismiss
 //= require scope_overflow
+//= require global_search
 //= require users
 //= require rod
 //= require fmu

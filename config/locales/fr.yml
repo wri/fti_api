@@ -313,6 +313,12 @@ fr:
       auto_translated_from: 'Traduit automatiquement à partir de la locale %{translated_from}'
       uploaded_file: 'Fichier téléchargé : %{file_name}'
       quality_control: "Contrôle qualité"
+    global_search:
+      button: 'Rechercher'
+      placeholder: 'Rechercher des producteurs, UGF, utilisateurs ou un ID…'
+      pages: 'Pages'
+      no_results: 'Aucun résultat'
+      help: '↑ ↓ pour naviguer · Entrée pour ouvrir · %{modifier}+Entrée dans un nouvel onglet · Échap pour fermer'
     menu:
       dashboard:
         dashboard: 'Tableau de bord'
