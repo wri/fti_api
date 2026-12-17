@@ -123,6 +123,42 @@ a.table_tools_button:hover,
       }
     }
   }
+
+  // Tablets and phones: compact (the side padding follows the content's, see $sidebar-stack-breakpoint)
+  @media (max-width: 1024px) {
+    gap: 8px 16px;
+    padding-top: 12px;
+    padding-bottom: 14px;
+
+    h2 {
+      font-size: 20px;
+      line-height: 26px;
+    }
+
+    .breadcrumb {
+      margin-bottom: 0;
+    }
+  }
+
+  // Phones: smaller actions; wrapped under the title they start on the left
+  @media (max-width: 480px) {
+    gap: 8px 12px;
+    padding-top: 10px;
+    padding-bottom: 12px;
+
+    .action_items {
+      gap: 6px;
+      justify-content: flex-start;
+
+      span.action_item {
+        & > a,
+        & > .dropdown_menu > a {
+          font-size: 13px;
+          padding: 6px 10px;
+        }
+      }
+    }
+  }
 }
 
 // ---------------------------------------------------------------- Flash
@@ -390,6 +426,11 @@ $sidebar-stack-breakpoint: 900px;
 @media (max-width: $sidebar-stack-breakpoint) {
   body.active_admin #active_admin_content {
     padding: 16px;
+  }
+
+  body.active_admin #title_bar {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   body.active_admin #active_admin_content.with_sidebar,
@@ -920,6 +961,28 @@ a.table_tools_button,
     height: 15px;
     margin: 0;
     width: 15px;
+  }
+}
+
+// Tablets and phones: the picker shows only its icon and count, so the tools fit on one row;
+// the label stays for screen readers
+@media (max-width: 1024px) {
+  .column-picker__label {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+}
+
+// Phones: scopes get the first row, batch actions and the picker the second
+@media (max-width: 480px) {
+  .table_tools .scopes,
+  .table_tools:has(.column-picker) .scopes {
+    flex: 1 1 100%;
+    order: -1;
   }
 }
 
@@ -1700,6 +1763,22 @@ $form-stack-breakpoint: 768px;
     .form-input-hint {
       margin-left: 0;
     }
+  }
+}
+
+// Dashboard columns: wide panel tables scroll inside their panel, and on phones the columns stack
+// (ActiveAdmin sets their width and margin inline)
+$columns-stack-breakpoint: 640px;
+
+body.active_admin .columns .panel_contents {
+  overflow-x: auto;
+}
+
+@media (max-width: $columns-stack-breakpoint) {
+  body.active_admin .columns > .column {
+    float: none;
+    width: 100% !important;
+    margin-right: 0 !important;
   }
 }
 

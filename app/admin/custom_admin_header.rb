@@ -133,23 +133,15 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
       end
     end
 
-    menu_label = I18n.t("active_admin.shared.menu")
-    button type: "button", class: "nav-toggle", title: menu_label, "aria-label": menu_label, "aria-expanded": "false" do
-      text_node <<~SVG.html_safe
-        <svg class="nav-toggle__open" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <svg class="nav-toggle__close" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      SVG
-    end
-
     current_user = @arbre_context.assigns[:current_user]
     div class: "c-nav user-nav" do
       div class: "list" do
         ul class: "global-search-trigger" do
           li do
-            button type: "button", class: "global-search-open" do
+            button type: "button", class: "global-search-open", "aria-label": t("active_admin.global_search.button") do
               text_node '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'.html_safe
               span t("active_admin.global_search.button"), class: "global-search-open__label"
-              kbd "Ctrl K", class: "global-search-open__shortcut"
+              kbd "#{shortcut_modifier} K", class: "global-search-open__shortcut"
             end
           end
         end
@@ -179,6 +171,15 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
         end
       end
     end
+
+    menu_label = I18n.t("active_admin.shared.menu")
+    button type: "button", class: "nav-toggle", title: menu_label, "aria-label": menu_label, "aria-expanded": "false" do
+      text_node <<~SVG.html_safe
+        <svg class="nav-toggle__open" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="nav-toggle__close" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      SVG
+    end
+
     global_search_dialog
     text_node helpers.render("active_admin/confirm_dialog")
   end
@@ -186,19 +187,20 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
   private
 
   def global_search_dialog
-    dialog id: "global-search",
-      class: "global-search",
-      title: t("active_admin.global_search.button"),
-      "data-url": admin_global_search_path,
-      "data-pages-title": t("active_admin.global_search.pages"),
-      "data-no-results": t("active_admin.global_search.no_results") do
+    dialog id: "global-search", class: "global-search", title: t("active_admin.global_search.button"), "data-url": admin_global_search_path do
       input type: "search",
         class: "global-search__input",
         placeholder: t("active_admin.global_search.placeholder"),
         autocomplete: "off",
         "aria-label": t("active_admin.global_search.placeholder")
       div class: "global-search__results"
-      div t("active_admin.global_search.help"), class: "global-search__help"
+      para t("active_admin.global_search.no_results"), class: "global-search__empty", hidden: true
+      div t("active_admin.global_search.help", modifier: shortcut_modifier), class: "global-search__help"
+      text_node helpers.render("admin/global_search/templates")
     end
+  end
+
+  def shortcut_modifier
+    helpers.request.user_agent.to_s.match?(/Mac|iPhone|iPad/) ? "⌘" : "Ctrl"
   end
 end

@@ -44,6 +44,7 @@ en:
     observation_documents: "Evidence"
     public_summary_diff: "Public summary change"
     private_summary_diff: "Private summary change"
+    concern_opinion_translated_from: "Comments from the producer or the government entities translated from"
   active_admin:
     true: 'True'
     false: 'False'
@@ -271,7 +272,7 @@ en:
       placeholder: 'Search producers, FMUs, users, or an ID…'
       pages: 'Pages'
       no_results: 'No results'
-      help: '↑ ↓ to move · Enter to open · Ctrl+Enter in a new tab · Esc to close'
+      help: '↑ ↓ to move · Enter to open · %{modifier}+Enter in a new tab · Esc to close'
     menu:
       dashboard:
         dashboard: 'Dashboard'
@@ -887,26 +888,26 @@ en:
         name: Name  #g
 
       observation:
-        actions_taken: Actions taken  #g
+        actions_taken: "Actions taken by the producer or the government"
         country: :activerecord.models.country  #g
         deleted_at: Deleted at  #g
         evidence_on_report: Evidence on report  #g
         evidence_type: Evidence type  #g
         non_concession_activity: Producer conducts activities in a concession that is attributed to another producer
         fmu: :activerecord.models.fmu  #g
-        governments: Governments  #g
+        governments: "Government entities"
         governments_observations: Governments observations  #g
         hidden: Hidden  #g
         is_active: Is active  #g
-        is_physical_place: Is physical place  #g
+        is_physical_place: "Did this observation occur at a physical place?"
         lat: "Latitude"
-        law: :activerecord.models.law  #g
+        law: "Illegality as written by law"
         lng: "Longitude"
         location_accuracy: Location accuracy  #g
         location_information: Location information  #g
-        modified_user: :activerecord.models.modified_user  #g
+        modified_user: "Last modification by"
         monitor_comment: Monitor comment  #g
-        observation_documents: Observation documents  #g
+        observation_documents: "Evidence"
         observation_operators: Observation producers
         observation_report: :activerecord.models.observation_report  #g
         observation_type: Observation type  #g
@@ -914,7 +915,7 @@ en:
         observers: Monitors
         operator: :activerecord.models.operator  #g
         publication_date: Publication date  #g
-        pv: "PV"
+        pv: "Citation"
         relevant_operators: Relevant producers
         severity: :activerecord.models.severity  #g
         species: Species  #g
@@ -922,7 +923,7 @@ en:
         subcategory: :activerecord.models.subcategory  #g
         user: :activerecord.models.user  #g
         validation_status: Validation status  #g
-        concern_opinion: Concern opinion  #g
+        concern_opinion: "Comments from the producer or the government entities"
         litigation_status: Litigation status  #g
         validation_statuses: :activerecord.enums.observation.statuses
         evidence_types:
@@ -933,9 +934,10 @@ en:
           "Estimated location": "Estimated location"
           "GPS coordinates extracted from photo": "GPS coordinates extracted from photo"
           "Accurate GPS coordinates": "Accurate GPS coordinates"
+        details: "Observation details"
 
       observation/translation:
-        concern_opinion: :active_record.attributes.observation.concern_opinion
+        concern_opinion: :"activerecord.attributes.observation.concern_opinion"
         litigation_status: :active_record.attributes.observation.litigation_status
 
       observation_document:
@@ -1242,7 +1244,7 @@ en:
         event: Event  #g
         item: :activerecord.models.item  #g
         item_type: Item type  #g
-        locale: Locale  #g
+        locale: "Language"
         object: Object  #g
         object_changes: Object changes  #g
         whodunnit: Whodunnit  #g
@@ -1362,7 +1364,7 @@ en:
       score_operator_observation:
         current: Current  #g
         date: Date  #g
-        obs_per_visit: Obs per visit  #g
+        obs_per_visit: "Observations per visit"
         operator: :activerecord.models.operator  #g
         score: Score  #g
 
@@ -1425,10 +1427,10 @@ en:
         is_active: Is active  #g
         last_sign_in_at: Last sign in at  #g
         last_sign_in_ip: Last sign in ip  #g
-        locale: Locale  #g
+        locale: "Language"
         managed_observers: Managed monitors
         responsible_for_countries: Responsible for countries
-        observation_documents: Observation documents  #g
+        observation_documents: "Evidence"
         observation_reports: Observation reports  #g
         observations: Observations  #g
         observer: :activerecord.models.observer  #g
@@ -1813,7 +1815,7 @@ en:
     laws: 'Laws'
 
   governments:
-    governments: 'Governments'
+    governments: "Government entities"
 
   annex_operators:
     annex_operators: 'Annex (producers)'

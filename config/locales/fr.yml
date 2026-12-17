@@ -38,11 +38,11 @@ fr:
     details_translated_from: "Détails traduits depuis"
     title_translated_from: "Titre traduit depuis"
     short_description_translated_from: "Description courte traduite depuis"
-    concern_opinion_translated_from: "Avis de préoccupation traduit depuis"
+    concern_opinion_translated_from: "Commentaires de l'exploitant ou de l'administration traduits de"
     litigation_status_translated_from: "Évolution du contentieux traduite depuis"
     evidence_on_report_translated_from: "Preuve dans le rapport traduite depuis"
     evidence_on_report: "Preuve dans le rapport"
-    concern_opinion: "Avis de préoccupation"
+    concern_opinion: "Commentaires de l'exploitant ou de l'administration"
     reviewer: "Évaluateur"
     decision: "Décision"
     passed?: "Validé ?"
@@ -315,10 +315,10 @@ fr:
       quality_control: "Contrôle qualité"
     global_search:
       button: 'Rechercher'
-      placeholder: 'Rechercher des producteurs, UFA, utilisateurs ou un ID…'
+      placeholder: 'Rechercher des producteurs, UGF, utilisateurs ou un ID…'
       pages: 'Pages'
       no_results: 'Aucun résultat'
-      help: '↑ ↓ pour naviguer · Entrée pour ouvrir · Ctrl+Entrée dans un nouvel onglet · Échap pour fermer'
+      help: '↑ ↓ pour naviguer · Entrée pour ouvrir · %{modifier}+Entrée dans un nouvel onglet · Échap pour fermer'
     menu:
       dashboard:
         dashboard: 'Tableau de bord'
@@ -608,9 +608,9 @@ fr:
       responsible_for_countries_hint: "Les administrateurs responsables d'un pays recevront des notifications à propos des documents du secteur privé pour ce pays."
     cms:
       position_hint: "Laisser vide pour le placer en dernier"
-      about_code_hint: "Doit être « partners » pour la section Partenaires et « donors » pour la section Donateurs"
+      about_code_hint: "Doit être « partners » pour la section Partenaires et « donors » pour la section Bailleurs"
       no_component: "Aucun"
-      section_code_hint: "Affiche un composant du portail après le texte de la section. Le titre et le contenu sont alors facultatifs"
+      section_code_hint: "Affiche un composant du portail après le texte de la section. Le titre et le contenu sont alors optionnels"
       protected_slug_hint: "Le portail renvoie vers cette page, le slug ne peut pas être modifié"
       available_in_languages_hint: "Laisser vide pour rendre la page disponible dans toutes les langues"
   activerecord:
@@ -731,7 +731,7 @@ fr:
       about_page_entry:
         code: 'Code'
         title: 'Titre'
-        body: 'Corps'
+        body: "Contenu"
 
       annex_document:
         documentable_type: 'Type documentable'
@@ -769,7 +769,7 @@ fr:
         country: 'Pays'
 
       document_file:
-        attachment: 'Attachement'
+        attachment: "Pièce jointe"
 
       donor:
         website: 'site Internet'
@@ -880,26 +880,26 @@ fr:
         days: Journées  #g
 
       observation:
-        actions_taken: Les mesures prises  #g
+        actions_taken: "Mesures prises par l'exploitant ou l'administration"
         country: :activerecord.models.country  #g
         deleted_at: Supprimé le #g
-        evidence_on_report: Preuve sur le rapport  #g
+        evidence_on_report: "Preuve dans le rapport"
         evidence_type: Type de preuve  #g
         fmu: :activerecord.models.fmu  #g
-        non_concession_activity: "L'exploitant exerce des activités dans une concession attribuée à un autre exploitant"
-        governments: "Administrations"
+        non_concession_activity: "L'exploitant mène des activités dans une concession attribuée à un autre exploitant"
+        governments: "Entités de l'administration"
         governments_observations: "Observations des administrations"
         hidden: Invisible  #g
         is_active: Actif ? #g
-        is_physical_place: Est un lieu physique  #g
+        is_physical_place: "Cette observation a-t-elle eu lieu à un endroit physique ?"
         lat: "Latitude"
-        law: :activerecord.models.law  #g
+        law: "Infraction telle que nommée dans la loi"
         lng: "Longitude"
         location_accuracy: Précision de localisation  #g
-        location_information: Information de Lieu  #g
-        modified_user: :activerecord.models.modified_user  #g
-        monitor_comment: Surveiller le commentaire  #g
-        observation_documents: Documents d'observation  #g
+        location_information: "Information de localisation"
+        modified_user: "Dernière modification par"
+        monitor_comment: "Commentaire de l'observateur"
+        observation_documents: "Preuves"
         observation_operators: Exploitants d'observation  #g
         observation_report: :activerecord.models.observation_report  #g
         observation_type: Type d'observation  #g
@@ -907,7 +907,7 @@ fr:
         observers: Observateurs  #g
         operator: :activerecord.models.operator  #g
         publication_date: Date de publication  #g
-        pv: "PV"
+        pv: "Procès-verbal"
         relevant_operators: Exploitants concernés  #g
         severity: :activerecord.models.severity  #g
         species: Espèces  #g
@@ -915,7 +915,7 @@ fr:
         subcategory: :activerecord.models.subcategory  #g
         user: :activerecord.models.user  #g
         validation_status: Statut #g
-        concern_opinion: Avis de préoccupation  #g
+        concern_opinion: "Commentaires de l'exploitant ou de l'administration"
         litigation_status: "Évolution du contentieux"
         validation_statuses: :activerecord.enums.observation.statuses
         evidence_types:
@@ -926,6 +926,7 @@ fr:
           "Estimated location": "Localisation approximative"
           "GPS coordinates extracted from photo": "Coordonnées GPS extraites de la photo"
           "Accurate GPS coordinates": "Coordonnées GPS précises"
+        details: "Détails de l'observation"
 
       observation/translation:
        concern_opinion: :activerecord.attributes.observation.concern_opinion
@@ -933,7 +934,7 @@ fr:
 
       observation_document:
         attachment: Pièce jointe  #g
-        deleted_at: Supprimé à  #g
+        deleted_at: "Supprimé le"
         observation: :activerecord.models.observation  #g
         user: :activerecord.models.user  #g
         document_types:
@@ -1257,7 +1258,7 @@ fr:
         event: Événement  #g
         item: :activerecord.models.item  #g
         item_type: Type d'élément  #g
-        locale: Lieu  #g
+        locale: "Langue"
         object: Chose  #g
         object_changes: Modifications d'objet  #g
         whodunnit: polar  #g
@@ -1367,7 +1368,7 @@ fr:
       score_operator_observation:
         current: "Actuel"
         date: Date  #g
-        obs_per_visit: Obs par visite  #g
+        obs_per_visit: "Observations par visite"
         operator: :activerecord.models.operator  #g
         score: Score  #g
 
@@ -1400,7 +1401,7 @@ fr:
         species: :activerecord.models.species  #g
 
       species_observation:
-        deleted_at: Supprimé à  #g
+        deleted_at: "Supprimé le"
         observation: :activerecord.models.observation  #g
         species: :activerecord.models.species  #g
 
@@ -1431,10 +1432,10 @@ fr:
         is_active: Actif ? #g
         last_sign_in_at: Dernière connexion à  #g
         last_sign_in_ip: IP de la dernière connexion  #g
-        locale: Lieu  #g
+        locale: "Langue"
         managed_observers: Observateurs gérés  #g
         responsible_for_countries: Responsable des pays
-        observation_documents: Documents d'observation  #g
+        observation_documents: "Preuves"
         observation_reports: Rapports d'observation  #g
         observations: Observations  #g
         observer: :activerecord.models.observer  #g
@@ -1799,7 +1800,7 @@ fr:
     laws: 'Lois'
 
   governments:
-    governments: "Administrations"
+    governments: "Entités de l'administration"
 
   annex_operators:
     annex_operators: 'Annexe (exploitants)'

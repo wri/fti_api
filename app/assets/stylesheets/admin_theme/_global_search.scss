@@ -56,6 +56,20 @@ body.active_admin .global-search-open:focus-visible {
   line-height: 18px;
 }
 
+// Phones: icon only, or the avatar wraps below the header
+@media (max-width: 640px) {
+  body.active_admin .global-search-open,
+  body.active_admin .global-search-open:not(.disabled):hover,
+  body.active_admin .global-search-open:not(.disabled):active {
+    padding: 0 9px;
+  }
+
+  .global-search-open__label,
+  .global-search-open__shortcut {
+    display: none;
+  }
+}
+
 dialog.global-search {
   width: 640px;
   max-width: 90vw;
@@ -107,7 +121,8 @@ dialog.global-search input.global-search__input {
   }
 }
 
-.global-search__group-title {
+// scoped: body.active_admin h3 sets the heading colour
+dialog.global-search .global-search__group-title {
   margin: 0;
   padding: 10px 20px 4px;
   color: $gray-500;
@@ -123,7 +138,6 @@ a.global-search__result {
   margin: 0 8px;
   padding: 6px 12px;
   border-radius: $radius-sm;
-  color: $gray-900;
   text-decoration: none;
 
   &.is-active {
@@ -135,7 +149,9 @@ a.global-search__result {
   }
 }
 
+// coloured here, not on the link: the header's link colour rule outranks it
 .global-search__result-title {
+  color: $gray-900;
   font-size: 13.5px;
   font-weight: 500;
 }
@@ -147,7 +163,7 @@ a.global-search__result {
 
 .global-search__empty {
   margin: 0;
-  padding: 16px 20px;
+  padding: 20px 20px 24px;
   color: $gray-500;
 }
 

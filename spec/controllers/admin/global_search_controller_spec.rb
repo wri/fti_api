@@ -81,6 +81,52 @@ RSpec.describe Admin::GlobalSearchController, type: :controller do
         expect(response.body.strip).to be_empty
       end
     end
+
+    context "with LIKE wildcards" do
+      let!(:other_operator) { create(:operator, name: "Other Timber", fa_id: "FA-1") }
+      let(:query) { "%%" }
+
+      it "matches them literally" do
+        expect(subject).to be_successful
+        expect(response.body).not_to include("Other Timber")
+      end
+    end
+
+    context "with a trailing backslash" do
+      let(:query) { "timber\\" }
+
+      it "does not fail" do
+        expect(subject).to be_successful
+      end
+    end
+
+    context "with an organization account" do
+      let!(:organization_user) { create(:operator_user, operator:, first_name: nil, last_name: nil, organization_account: true) }
+      let(:query) { "searchable timber" }
+
+      it "matches it by its producer name" do
+        expect(subject).to be_successful
+        expect(response.body).to include(admin_user_path(organization_user))
+      end
+    end
+
+    context "with a producer document" do
+      let!(:document) { create(:operator_document_fmu, force_status: "doc_not_provided") }
+      let(:query) { "##{document.id}" }
+
+      it "shows the translated status" do
+        expect(subject).to be_successful
+        expect(response.body).to include(document.class.human_enum_name(:status, "doc_not_provided"))
+        expect(response.body).not_to include("Doc not provided")
+      end
+    end
+  end
+
+  context "when not signed in" do
+    it "answers a search request with 401, not the login page" do
+      get :index, params: {q: "searchable"}, xhr: true
+      expect(response).to have_http_status(:unauthorized)
+    end
   end
 
   context "when signed in as bo_manager" do
