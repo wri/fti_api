@@ -38,11 +38,11 @@ fr:
     details_translated_from: "Détails traduits depuis"
     title_translated_from: "Titre traduit depuis"
     short_description_translated_from: "Description courte traduite depuis"
-    concern_opinion_translated_from: "Avis de préoccupation traduit depuis"
+    concern_opinion_translated_from: "Commentaires de l'exploitant ou de l'administration traduits de"
     litigation_status_translated_from: "Évolution du contentieux traduite depuis"
     evidence_on_report_translated_from: "Preuve dans le rapport traduite depuis"
     evidence_on_report: "Preuve dans le rapport"
-    concern_opinion: "Avis de préoccupation"
+    concern_opinion: "Commentaires de l'exploitant ou de l'administration"
     reviewer: "Évaluateur"
     decision: "Décision"
     passed?: "Validé ?"
@@ -608,9 +608,9 @@ fr:
       responsible_for_countries_hint: "Les administrateurs responsables d'un pays recevront des notifications à propos des documents du secteur privé pour ce pays."
     cms:
       position_hint: "Laisser vide pour le placer en dernier"
-      about_code_hint: "Doit être « partners » pour la section Partenaires et « donors » pour la section Donateurs"
+      about_code_hint: "Doit être « partners » pour la section Partenaires et « donors » pour la section Bailleurs"
       no_component: "Aucun"
-      section_code_hint: "Affiche un composant du portail après le texte de la section. Le titre et le contenu sont alors facultatifs"
+      section_code_hint: "Affiche un composant du portail après le texte de la section. Le titre et le contenu sont alors optionnels"
       protected_slug_hint: "Le portail renvoie vers cette page, le slug ne peut pas être modifié"
       available_in_languages_hint: "Laisser vide pour rendre la page disponible dans toutes les langues"
   activerecord:
@@ -915,7 +915,7 @@ fr:
         subcategory: :activerecord.models.subcategory  #g
         user: :activerecord.models.user  #g
         validation_status: Statut #g
-        concern_opinion: Avis de préoccupation  #g
+        concern_opinion: "Commentaires de l'exploitant ou de l'administration"
         litigation_status: "Évolution du contentieux"
         validation_statuses: :activerecord.enums.observation.statuses
         evidence_types:
