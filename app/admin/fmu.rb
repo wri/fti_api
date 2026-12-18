@@ -52,8 +52,8 @@ ActiveAdmin.register Fmu do
     fmu_operator_attributes: [:id, :operator_id, :start_date, :end_date]
 
   filter :id, as: :select
-  filter :country, as: :select, label: proc { I18n.t("activerecord.models.country.one") }, collection: -> { Country.joins(:fmus).by_name_asc.distinct }
-  filter :operator_in_all, as: :select, label: proc { Fmu.human_attribute_name(:operator) }, collection: -> { Operator.order(:name) }
+  filter :country, as: :select, label: proc { I18n.t("activerecord.models.country.one") }, collection: -> { limit_to_access_countries(Country.joins(:fmus).by_name_asc.distinct) }
+  filter :operator_in_all, as: :select, label: proc { Fmu.human_attribute_name(:operator) }, collection: -> { limit_to_access_countries(Operator.order(:name)) }
   filter :name_cont,
     as: :select, label: proc { Fmu.human_attribute_name(:name) },
     collection: -> { Fmu.by_name_asc.pluck(:name) }
@@ -187,7 +187,7 @@ ActiveAdmin.register Fmu do
       column max_width: "500px" do
         f.inputs I18n.t("active_admin.shared.fmu_details") do
           f.input :name
-          f.input :country, input_html: {disabled: object.persisted?}, required: true
+          f.input :country, collection: access_country_options(Country.by_name_asc, f.object.country), input_html: {disabled: object.persisted?}, required: true
           f.input :forest_type, as: :select,
             collection: ForestType::TYPES.map { |key, _v| [ForestType.label(key), key] },
             input_html: {disabled: object.persisted? && object.country&.iso != "COD"}
@@ -211,7 +211,7 @@ ActiveAdmin.register Fmu do
 
         f.inputs I18n.t("activerecord.models.operator"), for: [:fmu_operator, f.object.fmu_operator || FmuOperator.new] do |fo|
           fo.input :operator_id, label: Operator.human_attribute_name(:name), as: :select,
-            collection: Operator.active.map { |o| [o.name, o.id] },
+            collection: access_country_options(Operator.active, f.object.fmu_operator&.operator).map { |o| [o.name, o.id] },
             input_html: {disabled: object.persisted?}, required: false
           fo.input :start_date, input_html: {disabled: object.persisted?}, required: false
           fo.input :end_date, input_html: {disabled: object.persisted?}

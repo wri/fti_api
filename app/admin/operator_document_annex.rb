@@ -123,15 +123,15 @@ ActiveAdmin.register OperatorDocumentAnnex do
   filter :operator_document_required_operator_document_name_or_operator_document_histories_required_operator_document_name_eq,
     as: :select,
     label: proc { I18n.t("active_admin.operator_document_annexes_page.operator_document") },
-    collection: -> { RequiredOperatorDocument.order(:name).pluck(:name).uniq }
+    collection: -> { limit_to_access_countries(RequiredOperatorDocument.order(:name)).pluck(:name).uniq }
   filter :operator_document_operator_name_or_operator_document_histories_operator_name_eq,
     as: :select,
     label: proc { I18n.t("activerecord.models.operator") },
-    collection: -> { Operator.order(:name).pluck(:name) }
+    collection: -> { limit_to_access_countries(Operator.order(:name)).pluck(:name) }
   filter :operator_document_fmu_name_or_operator_document_histories_fmu_name_eq,
     as: :select,
     label: -> { I18n.t("activerecord.models.fmu.one") },
-    collection: -> { Fmu.by_name_asc.pluck(:name) }
+    collection: -> { limit_to_access_countries(Fmu.by_name_asc).pluck(:name) }
   filter :status, as: :select, collection: -> { OperatorDocumentAnnex.human_enum_options(:status, database_values: true) }
   filter :updated_at
 

@@ -137,10 +137,10 @@ ActiveAdmin.register Operator, as: "Producer" do
 
   filter :country,
     as: :select,
-    collection: -> { Country.joins(:operators).by_name_asc.distinct }
+    collection: -> { limit_to_access_countries(Country.joins(:operators).by_name_asc.distinct) }
   filter :id,
     as: :select, label: -> { Operator.human_attribute_name(:name) },
-    collection: -> { Operator.order(:name).pluck(:name, :id) }
+    collection: -> { limit_to_access_countries(Operator.order(:name)).pluck(:name, :id) }
   filter :fa_id_present, as: :boolean, label: proc { I18n.t("active_admin.operator_page.with_fa_uuid") }
   filter :fmus_id_null, as: :boolean, label: proc { I18n.t("active_admin.operator_page.fmus_id_null") }
 
@@ -217,7 +217,7 @@ ActiveAdmin.register Operator, as: "Producer" do
       f.input :holding, as: :select
       f.input :fa_id, as: :string, label: I18n.t("active_admin.operator_page.with_fa_uuid")
       f.input :operator_type, as: :select, collection: Operator.translated_types
-      f.input :country, input_html: {disabled: edit}
+      f.input :country, collection: access_country_options(Country.by_name_asc, f.object.country), input_html: {disabled: edit}
 
       if f.object.logo.present?
         f.input :logo, as: :file, hint: image_tag(f.object.logo.url(:thumbnail))
@@ -226,10 +226,10 @@ ActiveAdmin.register Operator, as: "Producer" do
         f.input :logo, as: :file
       end
       f.input :website
-      available_fmus = Fmu.filter_by_free
+      available_fmus = limit_to_access_countries(Fmu.filter_by_free)
       if edit
         available_fmus = []
-        Fmu.filter_by_free.find_each { |x| available_fmus << x }
+        limit_to_access_countries(Fmu.filter_by_free).find_each { |x| available_fmus << x }
         f.object.fmus.find_each { |x| available_fmus << x }
         f.input :fmus, collection: available_fmus, input_html: {disabled: true}
       else

@@ -212,4 +212,30 @@ RSpec.describe Admin::ObservationsController, type: :controller do
       end
     end
   end
+
+  context "when signed in as observations QA staff" do
+    let(:country) { create(:country) }
+    let(:other_country) { create(:country) }
+    let!(:observation) { create(:observation, country: country, operator: create(:operator, country: country)) }
+    let!(:other_observation) { create(:observation, country: other_country, operator: create(:operator, country: other_country)) }
+    let(:staff) { create(:staff, permission_sets: %w[observations_qa], access_country_ids: [country.id]) }
+
+    before do
+      sign_in staff
+      get :index
+    end
+
+    it "offers only access countries and their producers in filters" do
+      page = response.parsed_body
+      expect(page.css("#q_country_id option").map(&:text)).to include(country.name)
+      expect(page.css("#q_country_id option").map(&:text)).not_to include(other_country.name)
+      expect(page.css("#q_operator_id option").map(&:text)).to include(observation.operator.name)
+      expect(page.css("#q_operator_id option").map(&:text)).not_to include(other_observation.operator.name)
+    end
+
+    it "does not offer user filters" do
+      expect(response.parsed_body.at_css("#q_user_id")).to be_nil
+      expect(response.parsed_body.at_css("#q_modified_user_id")).to be_nil
+    end
+  end
 end

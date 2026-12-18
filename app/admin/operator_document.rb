@@ -232,11 +232,11 @@ ActiveAdmin.register OperatorDocument do
   filter :required_operator_document_country_id,
     label: proc { I18n.t("activerecord.models.country.one") },
     as: :select,
-    collection: -> { Country.joins(:required_operator_documents).by_name_asc.distinct }
+    collection: -> { limit_to_access_countries(Country.joins(:required_operator_documents).by_name_asc.distinct) }
   filter :required_operator_document,
-    collection: -> { RequiredOperatorDocument.with_generic.includes(country: :translations).order(:country_id, :name).map { |r| [r.name_with_country, r.id] } }
-  filter :operator, as: :select, collection: -> { Operator.by_name_asc }
-  filter :fmu, as: :select, label: -> { I18n.t("activerecord.models.fmu.other") }, collection: -> { Fmu.by_name_asc }
+    collection: -> { limit_to_access_countries(RequiredOperatorDocument.with_generic).includes(country: :translations).order(:country_id, :name).map { |r| [r.name_with_country, r.id] } }
+  filter :operator, as: :select, collection: -> { limit_to_access_countries(Operator.by_name_asc) }
+  filter :fmu, as: :select, label: -> { I18n.t("activerecord.models.fmu.other") }, collection: -> { limit_to_access_countries(Fmu.by_name_asc) }
   filter :status, as: :select, collection: -> { OperatorDocument.human_enum_options(:status, database_values: true) }
   filter :type, as: :select, collection: -> { OperatorDocument.type_options }
   filter :source, as: :select, collection: -> { OperatorDocument.human_enum_options(:source, database_values: true) }
@@ -259,8 +259,8 @@ ActiveAdmin.register OperatorDocument do
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
     f.inputs I18n.t("active_admin.operator_documents_page.details") do
-      f.input :required_operator_document, input_html: {disabled: true}
-      f.input :operator, input_html: {disabled: true}
+      f.input :required_operator_document, collection: [f.object.required_operator_document].compact, input_html: {disabled: true}
+      f.input :operator, collection: [f.object.operator].compact, input_html: {disabled: true}
       f.input :type, as: :select, collection: OperatorDocument.type_options, include_blank: false, input_html: {disabled: true}
       f.input :uploaded_by, default: OperatorDocument.uploaded_bies[:admin], collection: OperatorDocument.human_enum_options(:uploaded_by)
       f.input :source, collection: OperatorDocument.human_enum_options(:source)
