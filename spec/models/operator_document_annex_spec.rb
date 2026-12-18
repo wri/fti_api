@@ -56,14 +56,14 @@ RSpec.describe OperatorDocumentAnnex, type: :model do
     let(:operator_document) { create(:operator_document_country, operator: operator) }
 
     context "when changing annex status to pending" do
-      let!(:responsible_admin) { create(:admin, responsible_for_countries: [operator.country]) }
+      let!(:notified_admin) { create(:admin, document_notification_countries: [operator.country]) }
       let!(:annex) { build(:operator_document_annex, operator_document: operator_document) }
 
       subject { annex.save! }
 
-      it "sends an email to all responsible admins" do
+      it "sends an email to all users notified about the country documents" do
         expect { subject }.to have_enqueued_mail(OperatorDocumentAnnexMailer, :admin_document_pending).exactly(1).times
-          .and have_enqueued_mail(OperatorDocumentAnnexMailer, :admin_document_pending).with(annex, responsible_admin)
+          .and have_enqueued_mail(OperatorDocumentAnnexMailer, :admin_document_pending).with(annex, notified_admin)
       end
     end
 

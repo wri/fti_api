@@ -41,13 +41,13 @@ RSpec.describe Admin::ProducersController, type: :controller do
   context "when signed in as private sector staff" do
     let(:country) { create(:country) }
     let(:other_country) { create(:country) }
-    let(:staff) { create(:staff, permission_sets: %w[private_sector], country_ids: [country.id]) }
+    let(:staff) { create(:staff, permission_sets: %w[private_sector], access_country_ids: [country.id]) }
     let!(:operator) { create(:operator, country: country) }
     let!(:other_operator) { create(:operator, country: other_country) }
 
     before { sign_in staff }
 
-    it "updates producers of responsible countries" do
+    it "updates producers of access countries" do
       put :update, params: {id: operator.id, operator: {website: "https://example.com"}}
 
       expect(operator.reload.website).to eq("https://example.com")
@@ -72,7 +72,7 @@ RSpec.describe Admin::ProducersController, type: :controller do
       expect(response).to be_successful
     end
 
-    it "creates producers only in responsible countries" do
+    it "creates producers only in access countries" do
       expect {
         post :create, params: {operator: {name: "Other country producer", operator_type: "Logging company", country_id: other_country.id}}
       }.not_to change(Operator, :count)

@@ -154,8 +154,8 @@ class Operator < ApplicationRecord
     users.or(holding_users)
   end
 
-  def responsible_admins
-    country&.responsible_admins || User.none
+  def document_notification_users
+    country&.document_notification_users || User.none
   end
 
   def can_hard_delete?

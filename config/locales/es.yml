@@ -55,13 +55,13 @@ es:
     decision: "Decisión"
     passed?: "¿Aprobado?"
     performed_at: "Realizado el"
-    responsible_admins: "Administradores responsables"
     overview: "Resumen"
     vpa_overview: "Resumen VPA"
     responsible_qc1: "Responsable QC1"
     responsible_qc2: "Responsable QC2"
-    qc1_observers: "Monitores QC1"
-    qc2_observers: "Monitores QC2"
+    qc1_observers: "QC1 para monitores"
+    qc2_observers: "QC2 para monitores"
+    document_notification_users: "Notificaciones de documentos"
     organization_account: "Cuenta de organización"
     web_url: "Sitio web"
     cites_id: "ID CITES"
@@ -576,14 +576,20 @@ es:
       needs_revision_hint: 'El monitor será notificado de que la observación necesita revisión con sugerencias propuestas. El monitor aún puede publicar la observación o enviarla nuevamente para QC.'
       quality_controls: "Controles de calidad"
       no_quality_controls: "No se ha realizado ningún control de calidad para esta observación"
+    countries_page:
+      document_notification_users_hint: "Usuarios que reciben un correo cuando un documento de productor de este país espera revisión."
     users_page:
-      responsible_for_countries_hint: Los administradores responsables de países recibirán notificaciones relacionadas con el sector privado en estos países.
       activation: "Activación"
       confirm_activate: "¿Seguro que quieres ACTIVAR al usuario %{name}?"
       confirm_deactivate: "¿Seguro que quieres DESACTIVAR al usuario %{name}?"
       qc_observers_hint: "La persona de QC actual aparece entre paréntesis. Asignar una nueva persona de QC reemplaza a la actual."
-      permission_sets_hint: "Áreas del back-office para el personal. El sector privado y el control de calidad de observaciones solo cubren los países de abajo."
-      country_ids_hint: "El personal solo ve los datos del sector privado y de las observaciones de estos países. No es lo mismo que los países de los que el usuario es responsable, que solo deciden quién recibe notificaciones."
+      permission_sets_hint: "Áreas del back-office en las que este miembro del personal puede trabajar."
+      access_country_ids_hint: "El sector privado y el control de calidad de observaciones solo cubren estos países."
+      document_notification_countries_hint: "Recibe un correo cuando un documento de productor de estos países espera revisión."
+      sections:
+        profile: "Perfil"
+        access: "Acceso"
+        notifications: "Notificaciones"
     quality_control_page:
       performed_qc: 'Control de Calidad realizado con decisión: %{decision}'
       title: "Control de Calidad para %{reviewable_type} #%{reviewable_id}"
@@ -1516,7 +1522,7 @@ es:
 
       user:
         api_key: :activerecord.models.api_key
-        country: :activerecord.models.country
+        country: "País de origen"
         current_sign_in_at: Último inicio de sesión
         current_sign_in_ip: IP actual de inicio de sesión
         deactivated_at: Desactivado el
@@ -1528,7 +1534,7 @@ es:
         last_sign_in_ip: Última IP de inicio de sesión
         locale: Idioma
         managed_observers: Monitores gestionados
-        responsible_for_countries: Responsable de países
+        document_notification_countries: "Notificaciones de documentos para"
         observation_documents: Documentos de observación
         observation_reports: Informes de observación
         observations: Observaciones
@@ -1556,7 +1562,7 @@ es:
           government: "Gobierno"
           holding: "Holding"
         permission_sets: "Conjuntos de permisos"
-        country_ids: "Países"
+        access_country_ids: "Países con acceso"
 
     enums:
       user_permission:

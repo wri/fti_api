@@ -2,13 +2,13 @@
 #
 # Table name: user_permissions
 #
-#  id              :integer          not null, primary key
-#  user_id         :integer
-#  user_role       :integer          default("user"), not null
-#  permissions     :jsonb
-#  created_at      :datetime         not null
-#  updated_at      :datetime         not null
-#  permission_sets :string           default([]), not null, is an Array
+#  id                 :integer          not null, primary key
+#  user_id            :integer
+#  user_role          :integer          default("user"), not null
+#  created_at         :datetime         not null
+#  updated_at         :datetime         not null
+#  permission_sets    :string           default([]), not null, is an Array
+#  access_country_ids :integer          default([]), not null, is an Array
 #
 
 require "rails_helper"
@@ -52,26 +52,26 @@ RSpec.describe UserPermission, type: :model do
 
     it "keeps existing countries for staff, without blanks and duplicates" do
       user_permission.user_role = "staff"
-      user_permission.country_ids = ["", country.id.to_s, country.id]
+      user_permission.access_country_ids = ["", country.id.to_s, country.id]
 
       expect(user_permission).to be_valid
-      expect(user_permission.country_ids).to eq([country.id])
+      expect(user_permission.access_country_ids).to eq([country.id])
     end
 
     it "rejects unknown countries" do
       user_permission.user_role = "staff"
-      user_permission.country_ids = [country.id, -1]
+      user_permission.access_country_ids = [country.id, -1]
 
       expect(user_permission).not_to be_valid
-      expect(user_permission.errors[:country_ids]).to be_present
+      expect(user_permission.errors[:access_country_ids]).to be_present
     end
 
     it "clears countries for roles other than staff" do
       user_permission.user_role = "admin"
-      user_permission.country_ids = [country.id]
+      user_permission.access_country_ids = [country.id]
 
       expect(user_permission).to be_valid
-      expect(user_permission.country_ids).to be_empty
+      expect(user_permission.access_country_ids).to be_empty
     end
   end
 

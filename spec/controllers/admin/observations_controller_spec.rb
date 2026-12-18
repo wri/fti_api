@@ -65,7 +65,7 @@ RSpec.describe Admin::ObservationsController, type: :controller do
           let(:monitor) { create(:observer) }
           let(:observation) { create(:observation, observation_report: create(:observation_report, observers: [monitor])) }
           let(:permission_sets) { %w[observations_qa] }
-          let(:staff) { create(:staff, permission_sets: permission_sets, country_ids: [observation.country_id]) }
+          let(:staff) { create(:staff, permission_sets: permission_sets, access_country_ids: [observation.country_id]) }
 
           before do
             sign_in staff

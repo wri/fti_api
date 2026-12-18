@@ -12,10 +12,10 @@ ActiveAdmin.register User do
     permitted += [:observer_id, :operator_id, :holding_id,
       {qc1_observer_ids: [], qc2_observer_ids: [],
        managed_observer_ids: [],
-       responsible_for_country_ids: []}]
+       document_notification_country_ids: []}]
     next permitted if params[:id].present? && params[:id].to_s == current_user.id.to_s
 
-    permitted + [:is_active, {user_permission_attributes: [:id, :user_role, {permission_sets: []}, {country_ids: []}]}]
+    permitted + [:is_active, {user_permission_attributes: [:id, :user_role, {permission_sets: []}, {access_country_ids: []}]}]
   end
 
   filter :country, as: :select, collection: -> { Country.joins(:users).by_name_asc.distinct }
@@ -124,13 +124,13 @@ ActiveAdmin.register User do
         row UserPermission.human_attribute_name(:permission_sets) do |user|
           user.user_permission.permission_sets.map { UserPermission.human_permission_set(it) }.join(", ")
         end
-        row UserPermission.human_attribute_name(:country_ids) do |user|
-          Country.where(id: user.user_permission.country_ids).by_name_asc.map(&:name).join(", ")
+        row UserPermission.human_attribute_name(:access_country_ids) do |user|
+          Country.where(id: user.user_permission.access_country_ids).by_name_asc.map(&:name).join(", ")
         end
       end
       row :holding if resource.holding?
       row :operator if resource.operator?
-      row :responsible_for_countries if resource.admin? || resource.staff?
+      row :document_notification_countries if resource.admin? || resource.staff?
       row :observer if resource.ngo? || resource.ngo_manager?
       # row :managed_observers if resource.ngo? || resource.ngo_manager? || resource.admin?
       row :qc1_observers if resource.admin? || resource.staff? || resource.ngo_manager?
@@ -154,8 +154,20 @@ ActiveAdmin.register User do
     can_change_access = editor_is_admin && f.object != current_user
 
     f.semantic_errors(*f.object.errors.attribute_names)
-    f.inputs do
-      if editor_is_admin
+    f.inputs I18n.t("active_admin.users_page.sections.profile") do
+      f.input :name, input_html: {disabled: true}
+      f.input :first_name
+      f.input :last_name
+      f.input :organization_account
+      f.input :email
+      f.input :country, collection: Country.includes(:translations)
+      f.input :locale, as: :select, collection: I18n.available_locales
+      f.input :password
+      f.input :password_confirmation
+    end
+
+    if editor_is_admin
+      f.inputs I18n.t("active_admin.users_page.sections.access") do
         f.object.build_user_permission if f.object.user_permission.nil?
         f.semantic_fields_for :user_permission do |p|
           p.input :user_role, as: :select, collection: UserPermission.human_enum_options(:user_role), include_blank: false,
@@ -164,14 +176,16 @@ ActiveAdmin.register User do
             collection: UserPermission::PERMISSION_SETS.map { [UserPermission.human_permission_set(it), it] },
             hint: I18n.t("active_admin.users_page.permission_sets_hint"),
             disabled: can_change_access ? [] : UserPermission::PERMISSION_SETS
-          p.input :country_ids, as: :select, multiple: true,
+          p.input :access_country_ids, as: :select, multiple: true,
             collection: Country.active.by_name_asc.map { [it.name, it.id] },
-            hint: I18n.t("active_admin.users_page.country_ids_hint"),
+            hint: I18n.t("active_admin.users_page.access_country_ids_hint"),
             input_html: {disabled: !can_change_access}
         end
         f.input :observer
         # TODO: remove if removing managed_observers
         # f.input :managed_observers
+        f.input :operator
+        f.input :holding
         f.input :qc1_observers,
           as: :select,
           hint: I18n.t("active_admin.users_page.qc_observers_hint"),
@@ -180,20 +194,13 @@ ActiveAdmin.register User do
           as: :select,
           hint: I18n.t("active_admin.users_page.qc_observers_hint"),
           collection: Observer.includes(:responsible_qc2).by_name_asc.map { |o| [o.responsible_qc2.present? ? "#{o.name} (QC: #{o.responsible_qc2.name})" : o.name, o.id] }
-        f.input :operator
-        f.input :holding
-        f.input :responsible_for_countries, hint: I18n.t("active_admin.users_page.responsible_for_countries_hint"), collection: Country.active.order(:name)
+        f.input :is_active if can_change_access
       end
-      f.input :country, collection: Country.includes(:translations)
-      f.input :locale, as: :select, collection: I18n.available_locales
-      f.input :name, input_html: {disabled: true}
-      f.input :first_name
-      f.input :last_name
-      f.input :organization_account
-      f.input :email
-      f.input :password
-      f.input :password_confirmation
-      f.input :is_active if can_change_access
+
+      f.inputs I18n.t("active_admin.users_page.sections.notifications"), id: "user-notifications" do
+        f.input :document_notification_countries, collection: Country.active.by_name_asc,
+          hint: I18n.t("active_admin.users_page.document_notification_countries_hint")
+      end
     end
     f.actions
   end

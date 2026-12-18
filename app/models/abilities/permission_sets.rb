@@ -3,7 +3,7 @@
 module Abilities
   # Backoffice rules for staff, one method per UserPermission::PERMISSION_SETS entry.
   # Only hash conditions: ActiveAdmin scopes index pages with accessible_by.
-  # Country-scoped sets use the staff member's access countries (user_permissions.country_ids).
+  # Country-scoped sets use the staff member's access countries (user_permissions.access_country_ids).
   module PermissionSets
     QC_IN_PROGRESS = ["QC1 in progress", "QC2 in progress"].freeze
 
@@ -21,7 +21,7 @@ module Abilities
     end
 
     def observations_qa_rules(user)
-      country_ids = user.user_permission.country_ids
+      country_ids = user.user_permission.access_country_ids
 
       can [:read, :update, :reject, :force_translations], Observation, country_id: country_ids
       can :start_qc, Observation, country_id: country_ids, observers: {id: user.reviewable_observer_ids}
@@ -35,7 +35,7 @@ module Abilities
     end
 
     def private_sector_rules(user)
-      country_ids = user.user_permission.country_ids
+      country_ids = user.user_permission.access_country_ids
 
       can [:read, :update, :approve, :reject, :perform_qc, :batch_action], OperatorDocument, operator: {country_id: country_ids}
       can :read, OperatorDocumentHistory, operator: {country_id: country_ids}

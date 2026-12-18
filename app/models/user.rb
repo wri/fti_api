@@ -65,7 +65,7 @@ class User < ApplicationRecord
   has_many :qc2_observers, inverse_of: :responsible_qc2, class_name: "Observer", dependent: :nullify
 
   has_and_belongs_to_many :managed_observers, join_table: "observer_managers", class_name: "Observer", dependent: :destroy
-  has_and_belongs_to_many :responsible_for_countries, join_table: "country_responsible_admins", class_name: "Country", dependent: :destroy
+  has_and_belongs_to_many :document_notification_countries, join_table: "country_responsible_admins", class_name: "Country", dependent: :destroy
 
   belongs_to :observer, optional: true
   belongs_to :operator, optional: true

@@ -47,13 +47,13 @@ fr:
     decision: "Décision"
     passed?: "Validé ?"
     performed_at: "Effectué le"
-    responsible_admins: "Administrateurs responsables"
     overview: "Aperçu"
     vpa_overview: "Aperçu APV"
     responsible_qc1: "Responsable du CQ1"
     responsible_qc2: "Responsable du CQ2"
-    qc1_observers: "Observateurs CQ1"
-    qc2_observers: "Observateurs CQ2"
+    qc1_observers: "CQ1 pour les observateurs"
+    qc2_observers: "CQ2 pour les observateurs"
+    document_notification_users: "Notifications de documents"
     organization_account: "Compte institutionnel"
     web_url: "Site web"
     cites_id: "Identifiant CITES"
@@ -598,14 +598,20 @@ fr:
         es: "Espagnol"
     sawmills_page:
       confirm_activate: "Voulez-vous vraiment ACTIVER la scierie %{name} ?"
+    countries_page:
+      document_notification_users_hint: "Utilisateurs qui reçoivent un e-mail quand un document de producteur de ce pays attend une validation."
     users_page:
       activation: "Activation"
       confirm_activate: "Voulez-vous vraiment ACTIVER l'utilisateur %{name} ?"
       confirm_deactivate: "Voulez-vous vraiment DÉSACTIVER l'utilisateur %{name} ?"
       qc_observers_hint: "La personne actuellement responsable du CQ est indiquée entre parenthèses. La sélection d'une nouvelle personne responsable du CQ remplace celle qui est actuellement sélectionnée."
-      responsible_for_countries_hint: "Les administrateurs responsables d'un pays recevront des notifications à propos des documents du secteur privé pour ce pays."
-      permission_sets_hint: "Domaines du back-office pour le personnel. Le secteur privé et le contrôle qualité des observations ne couvrent que les pays ci-dessous."
-      country_ids_hint: "Le personnel ne voit que les données du secteur privé et des observations de ces pays. À ne pas confondre avec les pays dont l’utilisateur est responsable, qui ne servent qu’aux notifications."
+      permission_sets_hint: "Domaines du back-office dans lesquels ce membre du personnel peut travailler."
+      access_country_ids_hint: "Le secteur privé et le contrôle qualité des observations ne couvrent que ces pays."
+      document_notification_countries_hint: "Reçoit un e-mail quand un document de producteur de ces pays attend une validation."
+      sections:
+        profile: "Profil"
+        access: "Accès"
+        notifications: "Notifications"
     cms:
       position_hint: "Laisser vide pour le placer en dernier"
       about_code_hint: "Doit être « partners » pour la section Partenaires et « donors » pour la section Bailleurs"
@@ -1422,7 +1428,7 @@ fr:
         file: "Fichier"
 
       user:
-        country: :activerecord.models.country  #g
+        country: "Pays d’origine"
         current_sign_in_at: Dernière connexion à
         current_sign_in_ip: IP de connexion actuelle  #g
         deactivated_at: Désactivé à  #g
@@ -1434,7 +1440,7 @@ fr:
         last_sign_in_ip: IP de la dernière connexion  #g
         locale: "Langue"
         managed_observers: Observateurs gérés  #g
-        responsible_for_countries: Responsable des pays
+        document_notification_countries: "Notifications de documents pour"
         observation_documents: "Preuves"
         observation_reports: Rapports d'observation  #g
         observations: Observations  #g
@@ -1462,7 +1468,7 @@ fr:
           government: "Administration"
           holding: "Holding"
         permission_sets: "Ensembles d’autorisations"
-        country_ids: "Pays"
+        access_country_ids: "Pays accessibles"
 
     enums:
       user_permission:

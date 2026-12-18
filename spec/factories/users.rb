@@ -103,12 +103,12 @@ FactoryBot.define do
 
       transient do
         permission_sets { [] }
-        country_ids { [] }
+        access_country_ids { [] }
       end
 
       after(:build) do |staff, evaluator|
         staff.user_permission.permission_sets = evaluator.permission_sets
-        staff.user_permission.country_ids = evaluator.country_ids
+        staff.user_permission.access_country_ids = evaluator.access_country_ids
       end
     end
 

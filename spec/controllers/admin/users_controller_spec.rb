@@ -49,10 +49,10 @@ RSpec.describe Admin::UsersController, type: :controller do
 
       it "assigns permission sets and access countries to staff" do
         country = create(:country)
-        put :update, params: {id: user.id, user: {user_permission_attributes: {id: user.user_permission.id, user_role: "staff", permission_sets: ["", "observations_qa", "content"], country_ids: ["", country.id]}}}
+        put :update, params: {id: user.id, user: {user_permission_attributes: {id: user.user_permission.id, user_role: "staff", permission_sets: ["", "observations_qa", "content"], access_country_ids: ["", country.id]}}}
 
         expect(user.reload.user_permission.permission_sets).to eq(%w[observations_qa content])
-        expect(user.user_permission.country_ids).to eq([country.id])
+        expect(user.user_permission.access_country_ids).to eq([country.id])
       end
 
       it "ignores own role and active status" do
@@ -97,7 +97,7 @@ RSpec.describe Admin::UsersController, type: :controller do
       expect(response).to be_successful
       expect(response.body).not_to include("user_user_permission_attributes_user_role")
       expect(response.body).not_to include("user_is_active")
-      expect(response.body).not_to include("user_responsible_for_country_ids")
+      expect(response.body).not_to include("user_document_notification_country_ids")
       expect(response.body).not_to include("user_qc1_observer_ids")
     end
 
@@ -105,7 +105,7 @@ RSpec.describe Admin::UsersController, type: :controller do
       country = create(:country)
       put :update, params: {id: staff.id, user: {
         first_name: "Changed",
-        responsible_for_country_ids: [country.id],
+        document_notification_country_ids: [country.id],
         user_permission_attributes: {id: staff.user_permission.id, user_role: "admin", permission_sets: %w[content]}
       }}
 
@@ -113,7 +113,7 @@ RSpec.describe Admin::UsersController, type: :controller do
       expect(staff.first_name).to eq("Changed")
       expect(staff.user_permission.user_role).to eq("staff")
       expect(staff.user_permission.permission_sets).to be_empty
-      expect(staff.responsible_for_countries).to be_empty
+      expect(staff.document_notification_countries).to be_empty
     end
 
     it "cannot update another user" do

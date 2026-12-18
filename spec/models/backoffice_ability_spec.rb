@@ -51,16 +51,16 @@ RSpec.describe BackofficeAbility do
     let(:other_country) { create(:country) }
     let(:assigned_monitor) { create(:observer, countries: [country]) }
     let(:other_monitor) { create(:observer, countries: [other_country]) }
-    let(:user) { create(:staff, permission_sets: %w[observations_qa], country_ids: [country.id], qc1_observers: [assigned_monitor]) }
+    let(:user) { create(:staff, permission_sets: %w[observations_qa], access_country_ids: [country.id], qc1_observers: [assigned_monitor]) }
     let!(:observation) { create(:observation, country: country, observation_report: create(:observation_report, observers: [assigned_monitor])) }
     let!(:unassigned_observation) { create(:observation, country: country, observation_report: create(:observation_report, observers: [other_monitor])) }
     let!(:other_country_observation) { create(:observation, country: other_country, observation_report: create(:observation_report, observers: [assigned_monitor])) }
 
     it "reads and edits observations of its countries only" do
       %i[read update reject force_translations].each do |action|
-        expect(ability).to be_able_to(action, observation), action
-        expect(ability).to be_able_to(action, unassigned_observation), action
-        expect(ability).not_to be_able_to(action, other_country_observation), action
+        expect(ability).to be_able_to(action, observation), action.to_s
+        expect(ability).to be_able_to(action, unassigned_observation), action.to_s
+        expect(ability).not_to be_able_to(action, other_country_observation), action.to_s
       end
       expect(Observation.accessible_by(ability)).to contain_exactly(observation, unassigned_observation)
     end
@@ -90,7 +90,7 @@ RSpec.describe BackofficeAbility do
 
     it "cannot delete, restore or hide observations" do
       %i[destroy really_destroy restore batch_action].each do |action|
-        expect(ability).not_to be_able_to(action, observation), action
+        expect(ability).not_to be_able_to(action, observation), action.to_s
       end
     end
 
@@ -110,14 +110,14 @@ RSpec.describe BackofficeAbility do
   end
 
   describe "staff without access countries" do
-    let(:user) { create(:staff, permission_sets: %w[observations_qa private_sector], responsible_for_countries: [create(:country)]) }
+    let(:user) { create(:staff, permission_sets: %w[observations_qa private_sector], document_notification_countries: [create(:country)]) }
 
     before do
       create(:observation)
       create(:operator_document)
     end
 
-    it "sees no country-scoped data, even for countries it is responsible for" do
+    it "sees no country-scoped data, even for countries it gets notifications for" do
       expect(Observation.accessible_by(ability)).to be_empty
       expect(OperatorDocument.accessible_by(ability)).to be_empty
       expect(Operator.accessible_by(ability)).to be_empty
@@ -131,12 +131,12 @@ RSpec.describe BackofficeAbility do
     let(:other_operator) { create(:operator, country: other_country) }
     let!(:document) { create(:operator_document, operator: operator, force_status: "doc_pending") }
     let!(:other_document) { create(:operator_document, operator: other_operator, force_status: "doc_pending") }
-    let(:user) { create(:staff, permission_sets: %w[private_sector], country_ids: [country.id], responsible_for_countries: [other_country]) }
+    let(:user) { create(:staff, permission_sets: %w[private_sector], access_country_ids: [country.id], document_notification_countries: [other_country]) }
 
-    it "reviews documents of its countries only, not of countries it is responsible for" do
+    it "reviews documents of its access countries only, not of countries it gets notifications for" do
       %i[read update approve reject perform_qc batch_action].each do |action|
-        expect(ability).to be_able_to(action, document), action
-        expect(ability).not_to be_able_to(action, other_document), action
+        expect(ability).to be_able_to(action, document), action.to_s
+        expect(ability).not_to be_able_to(action, other_document), action.to_s
       end
       expect(OperatorDocument.accessible_by(ability)).to contain_exactly(document)
       expect(ability).not_to be_able_to(:destroy, document)
@@ -171,12 +171,12 @@ RSpec.describe BackofficeAbility do
     let(:other_operator) { create(:operator, country: other_country) }
     let(:fmu) { create(:fmu, country: country) }
     let(:other_fmu) { create(:fmu, country: other_country) }
-    let(:user) { create(:staff, permission_sets: %w[private_sector], country_ids: [country.id], responsible_for_countries: [other_country]) }
+    let(:user) { create(:staff, permission_sets: %w[private_sector], access_country_ids: [country.id], document_notification_countries: [other_country]) }
 
     it "manages producers of its countries without deleting them" do
       %i[read update activate deactivate].each do |action|
-        expect(ability).to be_able_to(action, operator), action
-        expect(ability).not_to be_able_to(action, other_operator), action
+        expect(ability).to be_able_to(action, operator), action.to_s
+        expect(ability).not_to be_able_to(action, other_operator), action.to_s
       end
       expect(ability).not_to be_able_to(:destroy, operator)
       expect(Operator.accessible_by(ability)).to include(operator)
