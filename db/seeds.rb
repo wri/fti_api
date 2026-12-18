@@ -22,6 +22,9 @@ common_fields = {password: "Supersecret1", password_confirmation: "Supersecret1"
 admin = User.create_with(**common_fields, first_name: "Admin").find_or_create_by!(email: "admin@example.com") do |user|
   user.build_user_permission(user_role: "admin")
 end
+staff = User.create_with(**common_fields, first_name: "Staff").find_or_create_by!(email: "staff@example.com") do |user|
+  user.build_user_permission(user_role: "staff", permission_sets: %w[observations_qa private_sector])
+end
 User.create_with(**common_fields, first_name: "User").find_or_create_by(email: "user@example.com") do |user|
   user.build_user_permission(user_role: "user")
 end
@@ -61,7 +64,9 @@ ngo_manager.update!(observer: ogf)
 ngo_reviewer.update!(observer: ocean, qc1_observers: [ogf, foder])
 ngo_reviewer.update!(observer: ocean, qc2_observers: [ogf, foder])
 government.update!(country: cameroon)
-admin.update!(responsible_for_countries: [cameroon, congo])
+admin.update!(document_notification_countries: [cameroon, congo])
+staff.update!(document_notification_countries: [cameroon])
+staff.user_permission.update!(access_country_ids: [cameroon.id])
 
 Observer.find_each { |o| o.update!(responsible_qc2: admin) }
 # document files are missing from public/uploads too, and annex file names are derived from them, so do these first

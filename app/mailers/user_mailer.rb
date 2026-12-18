@@ -36,7 +36,7 @@ class UserMailer < ApplicationMailer
   private
 
   def generate_reset_url(user)
-    if user.admin?
+    if user.admin? || user.staff?
       edit_user_password_url(reset_password_token: generate_reset_token(user))
     elsif user.ngo_manager? || user.ngo?
       ENV["OBSERVATIONS_TOOL_URL"] + "/reset-password?reset_password_token=" + generate_reset_token(user)
@@ -46,7 +46,7 @@ class UserMailer < ApplicationMailer
   end
 
   def generate_app_url(user)
-    if user.admin? || user.bo_manager?
+    if user.admin? || user.staff?
       admin_root_url
     elsif user.observation_tool_user?
       ENV["OBSERVATIONS_TOOL_URL"]

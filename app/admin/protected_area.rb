@@ -11,7 +11,7 @@ ActiveAdmin.register ProtectedArea do
   filter :name
   filter :country,
     as: :select,
-    collection: -> { Country.active.with_translations(I18n.locale) }
+    collection: -> { limit_to_access_countries(Country.active.with_translations(I18n.locale)) }
 
   index do
     column :id
@@ -29,7 +29,7 @@ ActiveAdmin.register ProtectedArea do
       column max_width: "500px" do
         f.inputs I18n.t("active_admin.details", model: I18n.t("activerecord.models.protected_area")) do
           f.input :wdpa_pid
-          f.input :country
+          f.input :country, collection: access_country_options(Country.by_name_asc, f.object.country)
           f.input :name
         end
       end

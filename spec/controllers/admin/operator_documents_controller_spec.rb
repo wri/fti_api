@@ -84,4 +84,51 @@ RSpec.describe Admin::OperatorDocumentsController, type: :controller do
       expect(response).to redirect_to(admin_operator_document_path(doc))
     end
   end
+
+  context "when signed in as private sector staff" do
+    let(:country) { create(:country) }
+    let(:other_country) { create(:country) }
+    let(:staff) { create(:staff, permission_sets: %w[private_sector], access_country_ids: [country.id]) }
+    let!(:doc) { create(:operator_document_country, operator: create(:operator, country: country), force_status: "doc_pending") }
+    let!(:other_doc) { create(:operator_document_country, operator: create(:operator, country: other_country), force_status: "doc_pending") }
+
+    before { sign_in staff }
+
+    it "lists documents of access countries only" do
+      get :index
+
+      expect(response).to be_successful
+      page = response.parsed_body
+      expect(page.at_css("a[href='#{admin_operator_document_path(doc)}']")).to be_present
+      expect(page.at_css("a[href='#{admin_operator_document_path(other_doc)}']")).to be_nil
+    end
+
+    it "offers only producers of access countries in filters" do
+      get :index
+
+      options = response.parsed_body.css("#q_operator_id option").map(&:text)
+      expect(options).to include(doc.operator.name)
+      expect(options).not_to include(other_doc.operator.name)
+    end
+
+    it "approves documents of access countries" do
+      put :approve, params: {id: doc.id}
+
+      expect(doc.reload.status).to eq("doc_valid")
+    end
+
+    it "cannot approve documents of other countries" do
+      put :approve, params: {id: other_doc.id}
+
+      expect(response).to redirect_to(admin_dashboard_path)
+      expect(other_doc.reload.status).to eq("doc_pending")
+    end
+
+    it "cannot move a document to a producer of another country" do
+      put :update, params: {id: doc.id, operator_document: {operator_id: other_doc.operator_id}}
+
+      expect(response).to redirect_to(admin_dashboard_path)
+      expect(doc.reload.operator_id).not_to eq(other_doc.operator_id)
+    end
+  end
 end

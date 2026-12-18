@@ -36,14 +36,14 @@ ActiveAdmin.register Sawmill do
   scope -> { I18n.t("active_admin.shared.inactive") }, :inactive
 
   filter :operator, label: proc { I18n.t("filters.operator") }, as: :select,
-    collection: -> { Operator.joins(:sawmills).order(name: :asc) }
+    collection: -> { limit_to_access_countries(Operator.joins(:sawmills).order(name: :asc)) }
   filter :name
 
   form do |f|
     edit = !f.object.new_record?
     f.semantic_errors(*f.object.errors.attribute_names)
     f.inputs I18n.t("active_admin.details", model: f.object.class.model_name.human) do
-      f.input :operator, input_html: {disabled: edit}
+      f.input :operator, collection: access_country_options(Operator.order(:name), f.object.operator), input_html: {disabled: edit}
       f.input :name
       f.input :lat
       f.input :lng

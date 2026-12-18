@@ -72,7 +72,7 @@ ActiveAdmin.register Observation do
     redirect_to admin_observation_path(resource), notice: I18n.t("active_admin.shared.translating_entity")
   end
 
-  action_item :force_translations, only: :show do
+  action_item :force_translations, only: :show, if: proc { authorized?(:force_translations, resource) } do
     dropdown_menu I18n.t("active_admin.shared.force_translations") do
       I18n.available_locales.sort.each do |locale|
         item I18n.t("locales.#{locale}"), force_translations_admin_observation_path(observation, translate_from: locale)
@@ -81,7 +81,7 @@ ActiveAdmin.register Observation do
   end
 
   member_action :reject, method: [:get, :post] do
-    unless resource.published? && current_user.admin?
+    unless resource.published?
       flash[:notice] = I18n.t("active_admin.observations_page.observation_cannot_be_rejected")
       render js: "window.location.reload();" and return
     end
@@ -102,7 +102,7 @@ ActiveAdmin.register Observation do
     end
   end
 
-  action_item :reject, only: :show, if: proc { resource.published? && current_user.admin? } do
+  action_item :reject, only: :show, if: proc { resource.published? && authorized?(:reject, resource) } do
     link_to I18n.t("active_admin.reject"), reject_admin_observation_path(resource, open_existing: true), remote: true
   end
 
@@ -112,14 +112,14 @@ ActiveAdmin.register Observation do
 
   # Bulk actions should be available only if this env flag is set to `true`
   if ENV.fetch("BULK_EDIT_OBSERVATIONS", "TRUE").upcase == "TRUE"
-    batch_action :hide, confirm: proc { I18n.t("active_admin.observations_page.bulk_hide") } do |ids|
+    batch_action :hide, if: proc { authorized?(:batch_action, Observation) }, confirm: proc { I18n.t("active_admin.observations_page.bulk_hide") } do |ids|
       batch_action_collection.find(ids).each do |observation|
         observation.update(hidden: true)
       end
       redirect_to collection_path, notice: I18n.t("active_admin.observations_page.hidden")
     end
 
-    batch_action :unhide, confirm: proc { I18n.t("active_admin.observations_page.bulk_unhide") } do |ids|
+    batch_action :unhide, if: proc { authorized?(:batch_action, Observation) }, confirm: proc { I18n.t("active_admin.observations_page.bulk_unhide") } do |ids|
       batch_action_collection.find(ids).each do |observation|
         observation.update(hidden: false)
       end
@@ -159,21 +159,21 @@ ActiveAdmin.register Observation do
     as: :select,
     input_html: {multiple: true},
     collection: -> { Observation.human_enum_options(:validation_status, database_values: true) }
-  filter :country, as: :select, collection: -> { Country.with_observations.by_name_asc }
-  filter :operator, as: :select, collection: -> { Operator.by_name_asc }
-  filter :fmu, as: :select, collection: -> { Fmu.by_name_asc }
-  filter :governments, as: :select, label: -> { Government.human_attribute_name(:government_entity) }, collection: -> { Government.by_entity_asc }
+  filter :country, as: :select, collection: -> { limit_to_access_countries(Country.with_observations.by_name_asc) }
+  filter :operator, as: :select, collection: -> { limit_to_access_countries(Operator.by_name_asc) }
+  filter :fmu, as: :select, collection: -> { limit_to_access_countries(Fmu.by_name_asc) }
+  filter :governments, as: :select, label: -> { Government.human_attribute_name(:government_entity) }, collection: -> { limit_to_access_countries(Government.by_entity_asc) }
   filter :subcategory_category_id, label: -> { I18n.t("activerecord.models.category") }, as: :select, collection: -> { Category.by_name_asc }
   filter :subcategory, as: :select, label: -> { I18n.t("activerecord.models.subcategory") }, collection: -> { Subcategory.by_name_asc }
   filter :severity_level, as: :select, collection: -> {
     [[I18n.t("filters.unknown"), 0], [I18n.t("filters.low"), 1], [I18n.t("filters.medium"), 2], [I18n.t("filters.high"), 3]]
   }
-  filter :observers, as: :select, label: -> { I18n.t("activerecord.models.observer") }, collection: -> { Observer.by_name_asc }
+  filter :observers, as: :select, label: -> { I18n.t("activerecord.models.observer") }, collection: -> { limit_to_access_countries(Observer.by_name_asc) }
   filter :observation_report,
     label: -> { I18n.t("activerecord.models.observation_report") }, as: :select,
-    collection: -> { ObservationReport.order(:title) }
-  filter :user, label: -> { I18n.t("active_admin.observations_page.created_user") }, as: :select, collection: -> { User.includes(:user_permission, :operator, :observer, country: :translations).order(:name) }
-  filter :modified_user, label: -> { I18n.t("active_admin.observations_page.modified_user") }, as: :select, collection: -> { User.includes(:user_permission, :operator, :observer, country: :translations).order(:name) }
+    collection: -> { limit_to_access_countries(ObservationReport.order(:title)) }
+  filter :user, if: proc { current_user.admin? }, label: -> { I18n.t("active_admin.observations_page.created_user") }, as: :select, collection: -> { User.includes(:user_permission, :operator, :observer, country: :translations).order(:name) }
+  filter :modified_user, if: proc { current_user.admin? }, label: -> { I18n.t("active_admin.observations_page.modified_user") }, as: :select, collection: -> { User.includes(:user_permission, :operator, :observer, country: :translations).order(:name) }
   filter :is_active
   filter :publication_date
   filter :updated_at
@@ -397,7 +397,7 @@ ActiveAdmin.register Observation do
   end
 
   form do |f|
-    allow_override = current_user.user_permission.user_role == "admin"
+    allow_override = current_user.admin?
     visibility = {input_html: {disabled: !allow_override}}
 
     f.semantic_errors(*f.object.errors.attribute_names)
@@ -461,10 +461,10 @@ ActiveAdmin.register Observation do
             ["#{it.country.name} - #{it.subcategory.name} - #{it.written_infraction}", it.id]
           }
       else
-        f.input :country, input_html: {disabled: true}
-        f.input :operator, input_html: {disabled: true} if f.object.observation_type == "operator"
+        f.input :country, collection: [f.object.country].compact, input_html: {disabled: true}
+        f.input :operator, collection: [f.object.operator].compact, input_html: {disabled: true} if f.object.observation_type == "operator"
         f.input :non_concession_activity, input_html: {disabled: true} if f.object.observation_type == "operator" && (f.object.country.nil? || f.object.non_concession_activity_enabled?)
-        f.input :fmu, input_html: {disabled: true} if f.object.observation_type == "operator"
+        f.input :fmu, collection: [f.object.fmu].compact, input_html: {disabled: true} if f.object.observation_type == "operator"
         f.input :subcategory, input_html: {disabled: true}
         f.input :severity, as: :string, input_html: {
           disabled: true, value: "#{f.object.severity&.level} - #{f.object.severity&.details&.first(80)}"
@@ -474,17 +474,17 @@ ActiveAdmin.register Observation do
 
       f.input :is_physical_place, **visibility
       f.input :location_information, **visibility if f.object.observation_type == "operator"
-      f.input :observers, input_html: {disabled: true}
+      f.input :observers, collection: f.object.observers, input_html: {disabled: true}
 
       f.input :relevant_operator_ids,
         label: Observation.human_attribute_name(:relevant_operators),
-        as: :select, collection: Operator.all.map { |o| [o.name, o.id] },
+        as: :select, collection: (allow_override ? Operator.all : f.object.relevant_operators).map { |o| [o.name, o.id] },
         input_html: {multiple: true, disabled: !allow_override}
       if f.object.observation_type == "government"
         f.input :government_ids,
           label: I18n.t("governments.governments"),
           as: :select,
-          collection: Government.all.map { |g| [g.government_entity, g.id] },
+          collection: (allow_override ? Government.all : f.object.governments).map { |g| [g.government_entity, g.id] },
           input_html: {disabled: !allow_override, multiple: true}
       end
       f.input :publication_date,
@@ -496,7 +496,7 @@ ActiveAdmin.register Observation do
       f.input :lat, **visibility
       f.input :lng, **visibility
       f.input :actions_taken, **visibility
-      f.input :observation_report, as: :select, **visibility
+      f.input :observation_report, as: :select, collection: allow_override ? ObservationReport.order(:title) : [f.object.observation_report].compact, **visibility
       f.input :evidence_type, as: :select, **visibility
       f.input :observation_documents,
         as: :select,

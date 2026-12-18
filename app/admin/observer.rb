@@ -54,11 +54,11 @@ ActiveAdmin.register Observer, as: "Monitor" do
   filter :countries,
     as: :select,
     label: proc { I18n.t("activerecord.models.country.one") },
-    collection: -> { Country.joins(:observers).by_name_asc.distinct }
+    collection: -> { limit_to_access_countries(Country.joins(:observers).by_name_asc.distinct) }
   filter :name_eq,
     as: :select,
     label: -> { Observer.human_attribute_name(:name) },
-    collection: -> { Observer.by_name_asc.pluck(:name) }
+    collection: -> { limit_to_access_countries(Observer.by_name_asc).pluck(:name) }
 
   dependent_filters do
     {
@@ -109,8 +109,8 @@ ActiveAdmin.register Observer, as: "Monitor" do
     end
     unless f.object.new_record?
       f.inputs I18n.t("active_admin.shared.quality_control") do
-        f.input :responsible_qc1, as: :select, collection: User.with_roles([:admin, :ngo_manager]).filter_actives
-        f.input :responsible_qc2, as: :select, collection: User.with_roles([:admin, :ngo_manager]).filter_actives
+        f.input :responsible_qc1, as: :select, collection: User.qc_candidates.filter_actives
+        f.input :responsible_qc2, as: :select, collection: User.qc_candidates.filter_actives
       end
     end
     f.inputs Observer.human_attribute_name(:public_info) do

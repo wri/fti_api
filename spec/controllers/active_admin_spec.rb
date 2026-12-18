@@ -18,6 +18,25 @@ ActiveAdmin.application.namespaces[:admin].resources.each do |resource|
     end
 
     if resource.is_a?(ActiveAdmin::Page) || resource.defined_actions.include?(:index)
+      describe "GET index as staff with every permission set" do
+        let(:staff) do
+          create(:staff, permission_sets: UserPermission::PERMISSION_SETS,
+            access_country_ids: [create(:country).id], qc1_observers: [create(:observer)])
+        end
+
+        before { sign_in(staff) }
+
+        it "renders when the staff can read it and redirects otherwise" do
+          get :index
+
+          if BackofficeAbility.new(staff).can?(:read, resource.is_a?(ActiveAdmin::Page) ? resource : resource.resource_class)
+            expect(response).to be_successful
+          else
+            expect(response).to redirect_to(admin_dashboard_path)
+          end
+        end
+      end
+
       describe "GET index" do
         subject { get :index }
 

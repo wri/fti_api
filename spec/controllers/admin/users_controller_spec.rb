@@ -8,7 +8,7 @@ RSpec.describe Admin::UsersController, type: :controller do
 
   render_views
 
-  context "when signed in as super admin" do
+  context "when signed in as admin" do
     before { sign_in admin }
 
     describe "PUT unlock" do
@@ -40,11 +40,19 @@ RSpec.describe Admin::UsersController, type: :controller do
 
     describe "PUT update" do
       it "changes role and active status of another user" do
-        put :update, params: {id: user.id, user: {is_active: false, user_permission_attributes: {id: user.user_permission.id, user_role: "bo_manager"}}}
+        put :update, params: {id: user.id, user: {is_active: false, user_permission_attributes: {id: user.user_permission.id, user_role: "staff"}}}
 
         user.reload
-        expect(user.user_permission.user_role).to eq("bo_manager")
+        expect(user.user_permission.user_role).to eq("staff")
         expect(user.is_active).to be(false)
+      end
+
+      it "assigns permission sets and access countries to staff" do
+        country = create(:country)
+        put :update, params: {id: user.id, user: {user_permission_attributes: {id: user.user_permission.id, user_role: "staff", permission_sets: ["", "observations_qa", "private_sector"], access_country_ids: ["", country.id]}}}
+
+        expect(user.reload.user_permission.permission_sets).to eq(%w[observations_qa private_sector])
+        expect(user.user_permission.access_country_ids).to eq([country.id])
       end
 
       it "ignores own role and active status" do
@@ -58,61 +66,69 @@ RSpec.describe Admin::UsersController, type: :controller do
     end
 
     describe "GET edit" do
-      it "shows role and active inputs for another user" do
+      it "shows role, permission sets and active inputs for another user" do
         get :edit, params: {id: user.id}
 
-        expect(response.body).to include("user_user_permission_attributes_user_role")
-        expect(response.body).to include("user_is_active")
+        page = response.parsed_body
+        expect(page.at_css("select#user_user_permission_attributes_user_role")["disabled"]).to be_nil
+        expect(page.css("#user_user_permission_attributes_permission_sets_input input[type=checkbox]").size).to eq(UserPermission::PERMISSION_SETS.size)
+        expect(page.at_css("#user_is_active")).to be_present
       end
 
-      it "hides role and active inputs for own record" do
+      it "shows own role and permission sets as disabled and hides active input" do
         get :edit, params: {id: admin.id}
 
-        expect(response).to be_successful
-        expect(response.body).not_to include("user_user_permission_attributes_user_role")
-        expect(response.body).not_to include("user_is_active")
+        page = response.parsed_body
+        expect(page.at_css("select#user_user_permission_attributes_user_role")["disabled"]).to eq("disabled")
+        expect(page.css("#user_user_permission_attributes_permission_sets_input input[type=checkbox]")).to all(satisfy { it["disabled"] == "disabled" })
+        expect(page.at_css("#user_is_active")).to be_nil
       end
     end
   end
 
-  context "when signed in as bo_manager" do
-    let(:bo_manager) { create(:bo_manager) }
+  context "when signed in as staff" do
+    let(:staff) { create(:staff) }
 
-    before { sign_in bo_manager }
+    before { sign_in staff }
 
     it "can edit own profile without privileged inputs" do
-      get :edit, params: {id: bo_manager.id}
+      get :edit, params: {id: staff.id}
 
       expect(response).to be_successful
       expect(response.body).not_to include("user_user_permission_attributes_user_role")
       expect(response.body).not_to include("user_is_active")
-      expect(response.body).not_to include("user_responsible_for_country_ids")
+      expect(response.body).not_to include("user_document_notification_country_ids")
       expect(response.body).not_to include("user_qc1_observer_ids")
     end
 
     it "cannot change own role or privileged attributes" do
       country = create(:country)
-      put :update, params: {id: bo_manager.id, user: {
+      put :update, params: {id: staff.id, user: {
         first_name: "Changed",
-        responsible_for_country_ids: [country.id],
-        user_permission_attributes: {id: bo_manager.user_permission.id, user_role: "admin"}
+        document_notification_country_ids: [country.id],
+        user_permission_attributes: {id: staff.user_permission.id, user_role: "admin", permission_sets: %w[private_sector]}
       }}
 
-      bo_manager.reload
-      expect(bo_manager.first_name).to eq("Changed")
-      expect(bo_manager.user_permission.user_role).to eq("bo_manager")
-      expect(bo_manager.responsible_for_countries).to be_empty
+      staff.reload
+      expect(staff.first_name).to eq("Changed")
+      expect(staff.user_permission.user_role).to eq("staff")
+      expect(staff.user_permission.permission_sets).to be_empty
+      expect(staff.document_notification_countries).to be_empty
     end
 
-    context "with a permissions override granting user management" do
-      before { bo_manager.user_permission.update!(permissions: {user: {manage: {}}}) }
+    it "cannot update another user" do
+      put :update, params: {id: admin.id, user: {email: "taken-over@example.com"}}
 
-      it "cannot update another user" do
-        put :update, params: {id: admin.id, user: {email: "taken-over@example.com"}}
+      expect(response).to redirect_to(admin_dashboard_path)
+      expect(admin.reload.email).not_to eq("taken-over@example.com")
+    end
 
-        expect(response).to redirect_to(admin_dashboard_path)
-        expect(admin.reload.email).not_to eq("taken-over@example.com")
-      end
+    it "lists only itself" do
+      get :index
+
+      expect(response).to be_successful
+      expect(response.body).to include(staff.email)
+      expect(response.body).not_to include(admin.email)
     end
   end
 end

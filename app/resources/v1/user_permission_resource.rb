@@ -4,6 +4,6 @@ module V1
   class UserPermissionResource < BaseResource
     caching
 
-    attributes :user_id, :user_role, :permissions
+    attributes :user_id, :user_role
   end
 end

@@ -34,4 +34,26 @@ RSpec.describe Admin::ObservationReportsController, type: :controller do
       end
     end
   end
+
+  context "when signed in as observations QA staff" do
+    let(:country) { create(:country) }
+    let(:other_country) { create(:country) }
+    let(:monitor) { create(:observer, countries: [country]) }
+    let(:current_foreign_monitor) { create(:observer, countries: [other_country]) }
+    let!(:other_monitor) { create(:observer, countries: [other_country]) }
+    let(:report) { create(:observation_report, observers: [monitor, current_foreign_monitor]) }
+    let(:staff) { create(:staff, permission_sets: %w[observations_qa], access_country_ids: [country.id]) }
+
+    before do
+      create(:observation, country: country, observation_report: report)
+      sign_in staff
+      get :edit, params: {id: report.id}
+    end
+
+    it "offers monitors of access countries and keeps the report's current monitors" do
+      options = response.parsed_body.css("#observation_report_observer_ids option").map(&:text)
+      expect(options).to include(monitor.name, current_foreign_monitor.name)
+      expect(options).not_to include(other_monitor.name)
+    end
+  end
 end

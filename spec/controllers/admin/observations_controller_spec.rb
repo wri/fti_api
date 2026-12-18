@@ -52,18 +52,37 @@ RSpec.describe Admin::ObservationsController, type: :controller do
           expect(response).to be_successful
         end
 
-        context "when observation is not published and user is not admin" do
-          let(:bo_manager) { create(:bo_manager) }
+        context "when observation is not published" do
           let(:observation) { create(:observation, force_status: "Created") }
-
-          before do
-            sign_in bo_manager
-            get :reject, params: {id: observation.id}, xhr: true, format: :js
-          end
 
           it "shows a notice and reloads the page" do
             expect(response).to be_successful
             expect(flash[:notice]).to eq(I18n.t("active_admin.observations_page.observation_cannot_be_rejected"))
+          end
+        end
+
+        context "when signed in as staff" do
+          let(:monitor) { create(:observer) }
+          let(:observation) { create(:observation, observation_report: create(:observation_report, observers: [monitor])) }
+          let(:permission_sets) { %w[observations_qa] }
+          let(:staff) { create(:staff, permission_sets: permission_sets, access_country_ids: [observation.country_id]) }
+
+          before do
+            sign_in staff
+            get :reject, params: {id: observation.id}, xhr: true, format: :js
+          end
+
+          it "renders the reject form for observations of its countries" do
+            expect(response).to be_successful
+            expect(flash[:notice]).to be_nil
+          end
+
+          context "without observations QA" do
+            let(:permission_sets) { [] }
+
+            it "is denied" do
+              expect(response).to redirect_to(admin_dashboard_path)
+            end
           end
         end
       end
@@ -191,6 +210,32 @@ RSpec.describe Admin::ObservationsController, type: :controller do
         expect(observation2.reload.hidden).to eq(false)
         expect(flash[:notice]).to match("Documents unhidden!")
       end
+    end
+  end
+
+  context "when signed in as observations QA staff" do
+    let(:country) { create(:country) }
+    let(:other_country) { create(:country) }
+    let!(:observation) { create(:observation, country: country, operator: create(:operator, country: country)) }
+    let!(:other_observation) { create(:observation, country: other_country, operator: create(:operator, country: other_country)) }
+    let(:staff) { create(:staff, permission_sets: %w[observations_qa], access_country_ids: [country.id]) }
+
+    before do
+      sign_in staff
+      get :index
+    end
+
+    it "offers only access countries and their producers in filters" do
+      page = response.parsed_body
+      expect(page.css("#q_country_id option").map(&:text)).to include(country.name)
+      expect(page.css("#q_country_id option").map(&:text)).not_to include(other_country.name)
+      expect(page.css("#q_operator_id option").map(&:text)).to include(observation.operator.name)
+      expect(page.css("#q_operator_id option").map(&:text)).not_to include(other_observation.operator.name)
+    end
+
+    it "does not offer user filters" do
+      expect(response.parsed_body.at_css("#q_user_id")).to be_nil
+      expect(response.parsed_body.at_css("#q_modified_user_id")).to be_nil
     end
   end
 end

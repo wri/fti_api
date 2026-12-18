@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# API (JSONAPI resources, API controllers) and protected file downloads. The backoffice (admin panel) uses BackofficeAbility.
 class Ability
   include CanCan::Ability
 
@@ -12,22 +13,27 @@ class Ability
 
     if user
       if user.activated?
-        user.user_permission.permissions.each do |entity, actions|
-          actions.each do |action, conditions|
-            # jsonb keys are strings; cancancan needs symbols to join associations
-            can action.to_sym, (klass = entity.classify.safe_constantize) ? klass : entity.to_sym, conditions.deep_symbolize_keys
+        if user.admin?
+          can :manage, :all
+        elsif user.staff?
+          # staff work in the backoffice (BackofficeAbility); here only their account and protected file downloads
+          can :manage, User, id: user.id
+          backoffice_ability = BackofficeAbility.new(user)
+          can :download_protected, [OperatorDocumentAnnex, DocumentFile] do |record|
+            backoffice_ability.can?(:download_protected, record)
+          end
+        else
+          user.user_permission.permissions.each do |entity, actions|
+            actions.each do |action, conditions|
+              # jsonb keys are strings; cancancan needs symbols to join associations
+              can action.to_sym, (klass = entity.classify.safe_constantize) ? klass : entity.to_sym, conditions.deep_symbolize_keys
+            end
           end
         end
 
         cannot [:activate, :deactivate, :destroy], User, id: user.id
         cannot [:edit, :update], UserPermission, user_id: user.id
 
-        if user.user_permission.user_role == "bo_manager"
-          can [:read, :change_language], ActiveAdmin::Page, name: "Dashboard"
-          can :read, ActiveAdmin::Comment
-          can :create, ActiveAdmin::Comment
-          can :manage, ActiveAdmin::Comment, author_id: user.id
-        end
         can :ru, Notification, user_id: user.id
         can :dismiss, Notification, user_id: user.id
         can :download_protected, OperatorDocumentAnnex do |annex|

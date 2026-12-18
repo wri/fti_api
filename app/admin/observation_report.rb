@@ -35,10 +35,10 @@ ActiveAdmin.register ObservationReport do
   filter :observations_country_id,
     as: :select,
     label: -> { I18n.t("activerecord.models.country.one") },
-    collection: -> { Country.with_observations.by_name_asc }
-  filter :title, as: :select
-  filter :observers, as: :select, label: -> { Observation.human_attribute_name(:observers) }, collection: -> { Observer.by_name_asc }
-  filter :observations, as: :select, collection: -> { Observation.order(:id).pluck(:id) }
+    collection: -> { limit_to_access_countries(Country.with_observations.by_name_asc) }
+  filter :title, as: :select, collection: -> { limit_to_access_countries(ObservationReport.order(:title)).pluck(:title).uniq }
+  filter :observers, as: :select, label: -> { Observation.human_attribute_name(:observers) }, collection: -> { limit_to_access_countries(Observer.by_name_asc) }
+  filter :observations, as: :select, collection: -> { limit_to_access_countries(Observation.order(:id)).pluck(:id) }
   filter :mission_type, as: :select, collection: -> { ObservationReport.translated_mission_types }
   filter :publication_date
 
@@ -53,11 +53,11 @@ ActiveAdmin.register ObservationReport do
 
   config.clear_action_items!
 
-  action_item :edit_report, only: [:show] do
+  action_item :edit_report, only: [:show], if: -> { authorized?(:update, observation_report) } do
     link_to I18n.t("active_admin.shared.edit_report"), edit_admin_observation_report_path(observation_report)
   end
 
-  action_item :delete_report, only: [:show], unless: -> { observation_report.deleted? } do
+  action_item :delete_report, only: [:show], if: -> { !observation_report.deleted? && authorized?(:destroy, observation_report) } do
     link_to I18n.t("active_admin.shared.delete_report"), admin_observation_report_path(observation_report),
       method: :delete, data: {confirm: ObservationReportDecorator.new(observation_report).delete_confirmation_text}
   end
@@ -137,12 +137,12 @@ ActiveAdmin.register ObservationReport do
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
     f.inputs I18n.t("active_admin.shared.report_details") do
-      f.input :user
+      f.input :user, collection: current_user.admin? ? User.order(:name) : [f.object.user].compact
       f.input :title
       f.input :mission_type, as: :select, collection: ObservationReport.translated_mission_types
       f.input :publication_date, as: :date_time_picker, picker_options: {timepicker: false, format: "Y-m-d"}
       f.input :attachment, as: :file, hint: preview_file_tag(f.object.attachment), input_html: {accept: "application/pdf"}
-      f.input :observers
+      f.input :observers, collection: access_country_options(Observer.by_name_asc, f.object.observers)
     end
 
     f.actions

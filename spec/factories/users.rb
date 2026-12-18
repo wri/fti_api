@@ -97,9 +97,19 @@ FactoryBot.define do
       user_role { "holding" }
     end
 
-    factory :bo_manager do
-      sequence(:email) { |n| "bo_manager#{n}@example.com" }
-      user_role { "bo_manager" }
+    factory :staff do
+      sequence(:email) { |n| "staff#{n}@example.com" }
+      user_role { "staff" }
+
+      transient do
+        permission_sets { [] }
+        access_country_ids { [] }
+      end
+
+      after(:build) do |staff, evaluator|
+        staff.user_permission.permission_sets = evaluator.permission_sets
+        staff.user_permission.access_country_ids = evaluator.access_country_ids
+      end
     end
 
     factory :government_user do

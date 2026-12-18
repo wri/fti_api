@@ -24,7 +24,7 @@ ActiveAdmin.register Operator, as: "Producer" do
 
   config.clear_action_items!
 
-  action_item :toggle_active, only: [:show], if: -> { !resource.special_unknown? } do
+  action_item :toggle_active, only: [:show], if: -> { !resource.special_unknown? && authorized?(:activate, resource) } do
     if resource.is_active
       link_to I18n.t("shared.deactivate"), deactivate_admin_producer_path(resource),
         method: :put, data: {confirm: I18n.t("active_admin.operator_page.confirm_deactivate", name: resource.name)}
@@ -34,18 +34,18 @@ ActiveAdmin.register Operator, as: "Producer" do
     end
   end
 
-  action_item :edit, only: [:show], if: -> { !resource.special_unknown? } do
+  action_item :edit, only: [:show], if: -> { !resource.special_unknown? && authorized?(:update, resource) } do
     link_to I18n.t("active_admin.operator_page.edit"), edit_admin_producer_path(resource)
   end
 
-  action_item :delete, only: [:show], if: -> { resource.can_hard_delete? } do
+  action_item :delete, only: [:show], if: -> { resource.can_hard_delete? && authorized?(:destroy, resource) } do
     link_to I18n.t("active_admin.operator_page.delete"),
       admin_producer_path(resource),
       method: :delete,
       data: {confirm: I18n.t("active_admin.operator_page.confirm_delete")}
   end
 
-  action_item :new, only: [:index] do
+  action_item :new, only: [:index], if: -> { authorized?(:new, Operator) } do
     link_to I18n.t("active_admin.operator_page.new"), new_admin_producer_path
   end
 
@@ -55,7 +55,7 @@ ActiveAdmin.register Operator, as: "Producer" do
     redirect_to admin_producer_path(resource), notice: I18n.t("active_admin.shared.translating_entity")
   end
 
-  action_item :force_translations, only: :show do
+  action_item :force_translations, only: :show, if: proc { authorized?(:force_translations, resource) } do
     dropdown_menu I18n.t("active_admin.shared.force_translations") do
       I18n.available_locales.sort.each do |locale|
         item I18n.t("locales.#{locale}"), force_translations_admin_producer_path(producer, translate_from: locale)
@@ -111,7 +111,7 @@ ActiveAdmin.register Operator, as: "Producer" do
     end
     column(:created_at) { |o| o.created_at.to_date }
     column(I18n.t("active_admin.shared.actions")) do |operator|
-      next if operator.special_unknown?
+      next if operator.special_unknown? || !authorized?(:activate, operator)
 
       if operator.is_active
         link_to I18n.t("shared.deactivate"), deactivate_admin_producer_path(operator),
@@ -137,10 +137,10 @@ ActiveAdmin.register Operator, as: "Producer" do
 
   filter :country,
     as: :select,
-    collection: -> { Country.joins(:operators).by_name_asc.distinct }
+    collection: -> { limit_to_access_countries(Country.joins(:operators).by_name_asc.distinct) }
   filter :id,
     as: :select, label: -> { Operator.human_attribute_name(:name) },
-    collection: -> { Operator.order(:name).pluck(:name, :id) }
+    collection: -> { limit_to_access_countries(Operator.order(:name)).pluck(:name, :id) }
   filter :fa_id_present, as: :boolean, label: proc { I18n.t("active_admin.operator_page.with_fa_uuid") }
   filter :fmus_id_null, as: :boolean, label: proc { I18n.t("active_admin.operator_page.fmus_id_null") }
 
@@ -182,7 +182,7 @@ ActiveAdmin.register Operator, as: "Producer" do
     end
   end
 
-  sidebar :sawmills, only: :show do
+  sidebar :sawmills, only: :show, if: proc { authorized?(:read, Sawmill) } do
     ul do
       resource.sawmills.collect do |sawmill|
         li link_to(sawmill.name, admin_sawmill_path(sawmill.id))
@@ -217,7 +217,7 @@ ActiveAdmin.register Operator, as: "Producer" do
       f.input :holding, as: :select
       f.input :fa_id, as: :string, label: I18n.t("active_admin.operator_page.with_fa_uuid")
       f.input :operator_type, as: :select, collection: Operator.translated_types
-      f.input :country, input_html: {disabled: edit}
+      f.input :country, collection: access_country_options(Country.by_name_asc, f.object.country), input_html: {disabled: edit}
 
       if f.object.logo.present?
         f.input :logo, as: :file, hint: image_tag(f.object.logo.url(:thumbnail))
@@ -226,10 +226,10 @@ ActiveAdmin.register Operator, as: "Producer" do
         f.input :logo, as: :file
       end
       f.input :website
-      available_fmus = Fmu.filter_by_free
+      available_fmus = limit_to_access_countries(Fmu.filter_by_free)
       if edit
         available_fmus = []
-        Fmu.filter_by_free.find_each { |x| available_fmus << x }
+        limit_to_access_countries(Fmu.filter_by_free).find_each { |x| available_fmus << x }
         f.object.fmus.find_each { |x| available_fmus << x }
         f.input :fmus, collection: available_fmus, input_html: {disabled: true}
       else

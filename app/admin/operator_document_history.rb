@@ -125,7 +125,7 @@ ActiveAdmin.register OperatorDocumentHistory do
   filter :required_operator_document_country_id,
     label: proc { I18n.t("activerecord.models.country.one") },
     as: :select,
-    collection: -> { Country.joins(:required_operator_documents).by_name_asc.distinct }
+    collection: -> { limit_to_access_countries(Country.joins(:required_operator_documents).by_name_asc.distinct) }
   filter :operator_document_id_eq, label: proc { I18n.t("active_admin.operator_documents_page.operator_document_id") }
   filter :required_operator_document_contract_signature_eq,
     label: proc { RequiredOperatorDocument.human_attribute_name(:contract_signature) },
@@ -133,13 +133,13 @@ ActiveAdmin.register OperatorDocumentHistory do
   filter :operator_document_required_operator_document_id_eq,
     label: proc { I18n.t("activerecord.models.required_operator_document_group.one") },
     as: :select,
-    collection: -> { RequiredOperatorDocument.with_generic.order(:country_id, :name).map { |r| [r.name_with_country, r.id] } }
+    collection: -> { limit_to_access_countries(RequiredOperatorDocument.with_generic).order(:country_id, :name).map { |r| [r.name_with_country, r.id] } }
   filter :operator,
     label: proc { I18n.t("activerecord.models.operator") },
     as: :select,
-    collection: -> { Operator.order(:name) }
+    collection: -> { limit_to_access_countries(Operator.order(:name)) }
   filter :fmu, label: proc { I18n.t("activerecord.models.fmu.other") },
-    as: :select, collection: -> { Fmu.order(:name) }
+    as: :select, collection: -> { limit_to_access_countries(Fmu.order(:name)) }
   filter :status, as: :select, collection: -> { OperatorDocumentHistory.human_enum_options(:status, database_values: true) }
   filter :type, as: :select, collection: -> { OperatorDocumentHistory.type_options }
   filter :source, as: :select, collection: -> { OperatorDocumentHistory.human_enum_options(:source, database_values: true) }

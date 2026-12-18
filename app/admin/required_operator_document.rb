@@ -48,13 +48,13 @@ ActiveAdmin.register RequiredOperatorDocument do
     label: proc { I18n.t("active_admin.required_operator_document_page.publication_authorization") },
     as: :select, collection: [[I18n.t("active_admin.true"), true], [I18n.t("active_admin.false"), false]]
   filter :required_operator_document_group
-  filter :country, collection: -> { Country.joins(:required_operator_documents).by_name_asc.distinct }
+  filter :country, collection: -> { limit_to_access_countries(Country.joins(:required_operator_documents).by_name_asc.distinct) }
   filter :type, as: :select, collection: -> { RequiredOperatorDocument.type_options }
   filter "forest_types_contains_array",
     as: :select,
     label: proc { Fmu.human_attribute_name(:forest_type) },
     collection: -> { ForestType.select_collection }
-  filter :name, as: :select
+  filter :name, as: :select, collection: -> { limit_to_access_countries(RequiredOperatorDocument.order(:name)).pluck(:name).uniq }
   filter :updated_at
 
   form do |f|
@@ -65,7 +65,7 @@ ActiveAdmin.register RequiredOperatorDocument do
       f.input :contract_signature,
         label: I18n.t("active_admin.required_operator_document_page.publication_authorization"),
         input_html: {disabled: editing}
-      f.input :country, input_html: {disabled: editing}
+      f.input :country, collection: access_country_options(Country.by_name_asc, f.object.country), input_html: {disabled: editing}
       f.input :position
       f.input :type, as: :select, collection: RequiredOperatorDocument.type_options,
         include_blank: false, input_html: {disabled: editing}

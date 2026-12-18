@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -1114,6 +1114,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_110000) do
     t.jsonb "permissions", default: {}
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
+    t.string "permission_sets", default: [], null: false, array: true
+    t.integer "access_country_ids", default: [], null: false, array: true
   end
 
   create_table "users", id: :serial, force: :cascade do |t|
