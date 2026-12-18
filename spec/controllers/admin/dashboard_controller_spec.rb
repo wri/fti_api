@@ -21,8 +21,8 @@ RSpec.describe Admin::DashboardController, type: :controller do
   describe "GET index" do
     let(:page) { response.parsed_body }
 
-    context "when signed in as content staff" do
-      let(:staff) { create(:staff, permission_sets: %w[content]) }
+    context "when signed in as observations QA staff" do
+      let(:staff) { create(:staff, permission_sets: %w[observations_qa], access_country_ids: [create(:country).id]) }
 
       before do
         sign_in staff
@@ -31,9 +31,8 @@ RSpec.describe Admin::DashboardController, type: :controller do
 
       it "shows only menu links the staff can open" do
         expect(response).to be_successful
-        expect(page.at_css(".c-nav a[href='#{admin_pages_path}']")).to be_present
-        expect(page.at_css(".c-nav a[href='#{admin_faqs_path}']")).to be_present
-        expect(page.at_css(".c-nav a[href='#{admin_observations_path}']")).to be_nil
+        expect(page.at_css(".c-nav a[href='#{admin_observations_path}']")).to be_present
+        expect(page.at_css(".c-nav a[href='#{admin_pages_path}']")).to be_nil
         expect(page.at_css(".c-nav a[href='#{admin_operator_documents_path}']")).to be_nil
         expect(page.at_css(".c-nav a[href='#{admin_users_path}']")).to be_nil
       end

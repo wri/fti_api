@@ -1475,7 +1475,6 @@ fr:
         permission_sets:
           observations_qa: "Contrôle qualité des observations"
           private_sector: "Secteur privé (documents des producteurs, producteurs et UFA)"
-          content: "Contenu (CMS)"
       observation_report:
         mission_types:
           mandated: "Mandatée"

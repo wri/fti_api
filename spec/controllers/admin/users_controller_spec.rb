@@ -49,9 +49,9 @@ RSpec.describe Admin::UsersController, type: :controller do
 
       it "assigns permission sets and access countries to staff" do
         country = create(:country)
-        put :update, params: {id: user.id, user: {user_permission_attributes: {id: user.user_permission.id, user_role: "staff", permission_sets: ["", "observations_qa", "content"], access_country_ids: ["", country.id]}}}
+        put :update, params: {id: user.id, user: {user_permission_attributes: {id: user.user_permission.id, user_role: "staff", permission_sets: ["", "observations_qa", "private_sector"], access_country_ids: ["", country.id]}}}
 
-        expect(user.reload.user_permission.permission_sets).to eq(%w[observations_qa content])
+        expect(user.reload.user_permission.permission_sets).to eq(%w[observations_qa private_sector])
         expect(user.user_permission.access_country_ids).to eq([country.id])
       end
 
@@ -106,7 +106,7 @@ RSpec.describe Admin::UsersController, type: :controller do
       put :update, params: {id: staff.id, user: {
         first_name: "Changed",
         document_notification_country_ids: [country.id],
-        user_permission_attributes: {id: staff.user_permission.id, user_role: "admin", permission_sets: %w[content]}
+        user_permission_attributes: {id: staff.user_permission.id, user_role: "admin", permission_sets: %w[private_sector]}
       }}
 
       staff.reload

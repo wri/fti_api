@@ -1470,7 +1470,6 @@ en:
         permission_sets:
           observations_qa: "Observations QA"
           private_sector: "Private sector (producer documents, producers and FMUs)"
-          content: "Content (CMS)"
       observation_report:
         mission_types:
           mandated: Mandated

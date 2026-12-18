@@ -23,10 +23,19 @@ RSpec.describe BackofficeAbility do
   end
 
   describe "inactive staff" do
-    let(:user) { create(:staff, is_active: false, permission_sets: %w[content]) }
+    let(:user) { create(:staff, is_active: false, permission_sets: %w[observations_qa]) }
 
     it { is_expected.not_to be_able_to(:read, dashboard) }
     it { is_expected.not_to be_able_to(:read, Page) }
+  end
+
+  describe "staff with a permission set that no longer exists" do
+    let(:user) { create(:staff, permission_sets: %w[observations_qa]).tap { it.user_permission.update_columns(permission_sets: %w[removed_set]) } }
+
+    it "ignores it" do
+      expect { ability }.not_to raise_error
+      expect(ability).to be_able_to(:read, dashboard)
+    end
   end
 
   describe "staff without permission sets" do
@@ -187,21 +196,25 @@ RSpec.describe BackofficeAbility do
       expect(ability).to be_able_to(:new, Operator.new)
       expect(ability).to be_able_to(:create, Operator.new(country: country))
       expect(ability).not_to be_able_to(:create, Operator.new(country: other_country))
-      expect(ability).not_to be_able_to(:create, Sawmill.new(operator: other_operator))
     end
 
-    it "manages FMUs, allocations and sawmills of its countries" do
+    it "manages FMUs and allocations of its countries" do
       expect(ability).to be_able_to(:update, fmu)
       expect(ability).not_to be_able_to(:update, other_fmu)
       expect(ability).not_to be_able_to(:destroy, fmu)
       expect(ability).to be_able_to(:download_shapefile, fmu)
       expect(ability).to be_able_to(:update, FmuOperator.new(fmu: fmu, operator: operator))
       expect(ability).not_to be_able_to(:update, FmuOperator.new(fmu: other_fmu, operator: other_operator))
-      expect(ability).to be_able_to(:update, Sawmill.new(operator: operator))
       expect(Fmu.accessible_by(ability)).to include(fmu)
       expect(Fmu.accessible_by(ability)).not_to include(other_fmu)
       expect { FmuOperator.accessible_by(ability).to_a }.not_to raise_error
-      expect { Sawmill.accessible_by(ability).to_a }.not_to raise_error
+    end
+
+    it "does not see sawmills, protected areas or countries" do
+      [Sawmill, ProtectedArea, Country].each do |klass|
+        expect(ability).not_to be_able_to(:read, klass), klass.name
+      end
+      expect(ability).not_to be_able_to(:update, Sawmill.new(operator: operator))
     end
 
     it "reads global producer settings without editing them" do
@@ -215,13 +228,12 @@ RSpec.describe BackofficeAbility do
   end
 
   describe "content" do
-    let(:user) { create(:staff, permission_sets: %w[content]) }
+    let(:user) { create(:staff, permission_sets: UserPermission::PERMISSION_SETS) }
 
-    it { is_expected.to be_able_to(:manage, Page) }
-    it { is_expected.to be_able_to(:manage, Faq) }
-    it { is_expected.to be_able_to(:manage, Newsletter) }
-    it { is_expected.to be_able_to(:manage, CountryLink) }
-    it { is_expected.not_to be_able_to(:read, Observation) }
-    it { is_expected.not_to be_able_to(:read, create(:admin)) }
+    it "is managed by admins only" do
+      [Page, PageSection, Faq, Tutorial, HowTo, Newsletter, Partner, Donor, AboutPageEntry, CountryLink, CountryVpa, Tool, UploadedDocument].each do |klass|
+        expect(ability).not_to be_able_to(:read, klass), klass.name
+      end
+    end
   end
 end

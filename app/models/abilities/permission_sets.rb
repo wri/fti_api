@@ -7,15 +7,10 @@ module Abilities
   module PermissionSets
     QC_IN_PROGRESS = ["QC1 in progress", "QC2 in progress"].freeze
 
-    CONTENT_MODELS = [
-      Page, PageSection, Faq, Tutorial, HowTo, Newsletter, Partner, Donor,
-      AboutPageEntry, CountryLink, CountryVpa, Tool, UploadedDocument
-    ].freeze
-
     private
 
     def permission_set_rules(user)
-      user.user_permission.permission_sets.each do |set|
+      (user.user_permission.permission_sets & UserPermission::PERMISSION_SETS).each do |set|
         send(:"#{set}_rules", user)
       end
     end
@@ -42,17 +37,12 @@ module Abilities
       can [:read, :update, :approve, :reject], OperatorDocumentAnnex, operator_document: {operator: {country_id: country_ids}}
 
       # new forms start without a country; create re-checks the submitted record
-      can :new, [Operator, Fmu, FmuOperator, Sawmill, RequiredOperatorDocument, ProtectedArea]
+      can :new, [Operator, Fmu, FmuOperator, RequiredOperatorDocument]
       can [:read, :create, :update, :activate, :deactivate, :force_translations], Operator, country_id: country_ids
       can [:read, :create, :update, :batch_action], Fmu, country_id: country_ids
       can [:read, :create, :update], FmuOperator, fmu: {country_id: country_ids}
-      can [:read, :create, :update, :activate], Sawmill, operator: {country_id: country_ids}
-      can [:read, :create, :update], [RequiredOperatorDocument, ProtectedArea], country_id: country_ids
+      can [:read, :create, :update], RequiredOperatorDocument, country_id: country_ids
       can :read, [RequiredOperatorDocumentGroup, Holding]
-    end
-
-    def content_rules(_user)
-      can :manage, CONTENT_MODELS
     end
   end
 end

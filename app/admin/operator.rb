@@ -182,7 +182,7 @@ ActiveAdmin.register Operator, as: "Producer" do
     end
   end
 
-  sidebar :sawmills, only: :show do
+  sidebar :sawmills, only: :show, if: proc { authorized?(:read, Sawmill) } do
     ul do
       resource.sawmills.collect do |sawmill|
         li link_to(sawmill.name, admin_sawmill_path(sawmill.id))
