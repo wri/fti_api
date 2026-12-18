@@ -66,6 +66,7 @@ ngo_reviewer.update!(observer: ocean, qc2_observers: [ogf, foder])
 government.update!(country: cameroon)
 admin.update!(responsible_for_countries: [cameroon, congo])
 staff.update!(responsible_for_countries: [cameroon])
+staff.user_permission.update!(country_ids: [cameroon.id])
 
 Observer.find_each { |o| o.update!(responsible_qc2: admin) }
 # document files are missing from public/uploads too, and annex file names are derived from them, so do these first

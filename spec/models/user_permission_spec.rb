@@ -47,6 +47,34 @@ RSpec.describe UserPermission, type: :model do
     end
   end
 
+  describe "access countries" do
+    let(:country) { create(:country) }
+
+    it "keeps existing countries for staff, without blanks and duplicates" do
+      user_permission.user_role = "staff"
+      user_permission.country_ids = ["", country.id.to_s, country.id]
+
+      expect(user_permission).to be_valid
+      expect(user_permission.country_ids).to eq([country.id])
+    end
+
+    it "rejects unknown countries" do
+      user_permission.user_role = "staff"
+      user_permission.country_ids = [country.id, -1]
+
+      expect(user_permission).not_to be_valid
+      expect(user_permission.errors[:country_ids]).to be_present
+    end
+
+    it "clears countries for roles other than staff" do
+      user_permission.user_role = "admin"
+      user_permission.country_ids = [country.id]
+
+      expect(user_permission).to be_valid
+      expect(user_permission.country_ids).to be_empty
+    end
+  end
+
   # TODO: Add more tests for permissions
   describe "Permissions" do
     subject(:ability) { Ability.new(user) }

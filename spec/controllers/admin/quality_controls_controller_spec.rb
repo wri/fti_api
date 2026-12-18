@@ -53,7 +53,7 @@ RSpec.describe Admin::QualityControlsController, type: :controller do
 
   context "when signed in as observations QA staff" do
     let(:monitor) { create(:observer) }
-    let(:staff) { create(:staff, permission_sets: %w[observations_qa], qc2_observers: [monitor]) }
+    let(:staff) { create(:staff, permission_sets: %w[observations_qa], qc2_observers: [monitor], country_ids: [observation.country_id, other_observation.country_id]) }
     let!(:observation) { create(:observation, observation_report: create(:observation_report, observers: [monitor]), validation_status: "QC2 in progress") }
     let!(:other_observation) { create(:observation, validation_status: "QC2 in progress") }
 

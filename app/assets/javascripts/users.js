@@ -15,6 +15,7 @@ function updateFields() {
   const qc1ObserversInput = $('#user_qc1_observer_ids');
   const qc2ObserversInput = $('#user_qc2_observer_ids');
   const permissionSetsInput = $('#user_user_permission_attributes_permission_sets_input');
+  const accessCountriesInput = $('#user_user_permission_attributes_country_ids_input');
 
   const showInput = (input) => {
     input.prop('disabled', false);
@@ -33,6 +34,7 @@ function updateFields() {
   hideInput(qc1ObserversInput);
   hideInput(qc2ObserversInput);
   permissionSetsInput.hide();
+  accessCountriesInput.hide();
 
   switch (userRole) {
     case 'holding':
@@ -56,6 +58,7 @@ function updateFields() {
       break;
     case 'staff':
       permissionSetsInput.show();
+      accessCountriesInput.show();
       showInput(reponsibleForCountriesInput);
       showInput(qc1ObserversInput);
       showInput(qc2ObserversInput);

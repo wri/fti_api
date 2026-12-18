@@ -154,11 +154,8 @@ class Operator < ApplicationRecord
     users.or(holding_users)
   end
 
-  # users of the producer's country who can review its documents (admins and private sector staff)
   def responsible_admins
-    return User.none if country.nil?
-
-    country.responsible_admins.where(id: User.responsible_admin_candidates.select(:id))
+    country&.responsible_admins || User.none
   end
 
   def can_hard_delete?
