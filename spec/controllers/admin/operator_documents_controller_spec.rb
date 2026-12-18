@@ -103,6 +103,14 @@ RSpec.describe Admin::OperatorDocumentsController, type: :controller do
       expect(page.at_css("a[href='#{admin_operator_document_path(other_doc)}']")).to be_nil
     end
 
+    it "offers only producers of access countries in filters" do
+      get :index
+
+      options = response.parsed_body.css("#q_operator_id option").map(&:text)
+      expect(options).to include(doc.operator.name)
+      expect(options).not_to include(other_doc.operator.name)
+    end
+
     it "approves documents of access countries" do
       put :approve, params: {id: doc.id}
 

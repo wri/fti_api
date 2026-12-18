@@ -73,8 +73,9 @@ ActiveAdmin.register ObservationDocument, as: "Evidence" do
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
     f.inputs do
-      f.input :observation_report, input_html: {disabled: f.object.persisted? && f.object.observation_report.present?}
-      f.input :observations, input_html: {disabled: true} unless f.object.new_record?
+      f.input :observation_report, collection: access_country_options(ObservationReport.order(:title), f.object.observation_report),
+        input_html: {disabled: f.object.persisted? && f.object.observation_report.present?}
+      f.input :observations, collection: f.object.observations, input_html: {disabled: true} unless f.object.new_record?
       f.input :name
       f.input :document_type
       f.input :attachment, as: :file, hint: f.object&.attachment&.file&.filename
