@@ -14,7 +14,7 @@
 #
 
 class UserPermission < ApplicationRecord
-  PERMISSION_SETS = %w[observations_qa private_sector content].freeze
+  PERMISSION_SETS = %w[observations_qa private_sector].freeze
 
   enum :user_role, {user: 0, operator: 1, ngo: 2, ngo_manager: 4,
                     staff: 5, admin: 3, government: 6, holding: 7}.freeze

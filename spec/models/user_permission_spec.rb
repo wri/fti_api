@@ -24,10 +24,10 @@ RSpec.describe UserPermission, type: :model do
   describe "permission sets" do
     it "keeps known sets for staff, without blanks and duplicates" do
       user_permission.user_role = "staff"
-      user_permission.permission_sets = ["", "content", "observations_qa", "content"]
+      user_permission.permission_sets = ["", "private_sector", "observations_qa", "private_sector"]
 
       expect(user_permission).to be_valid
-      expect(user_permission.permission_sets).to eq(%w[content observations_qa])
+      expect(user_permission.permission_sets).to eq(%w[private_sector observations_qa])
     end
 
     it "rejects unknown sets" do
@@ -40,7 +40,7 @@ RSpec.describe UserPermission, type: :model do
 
     it "clears sets for roles other than staff" do
       user_permission.user_role = "admin"
-      user_permission.permission_sets = %w[content]
+      user_permission.permission_sets = %w[private_sector]
 
       expect(user_permission).to be_valid
       expect(user_permission.permission_sets).to be_empty
