@@ -132,7 +132,7 @@ RSpec.describe Admin::GlobalSearchController, type: :controller do
   context "when signed in as staff" do
     let(:staff) do
       create(:staff, first_name: "Searchable", last_name: "Manager",
-        permission_sets: %w[private_sector], country_ids: [operator.country_id])
+        permission_sets: %w[private_sector], access_country_ids: [operator.country_id])
     end
     let!(:other_operator) { create(:operator, name: "Searchable Elsewhere") }
     let(:query) { "searchable" }

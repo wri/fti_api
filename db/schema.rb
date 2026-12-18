@@ -1115,7 +1115,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_100000) do
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.string "permission_sets", default: [], null: false, array: true
-    t.integer "country_ids", default: [], null: false, array: true
+    t.integer "access_country_ids", default: [], null: false, array: true
   end
 
   create_table "users", id: :serial, force: :cascade do |t|

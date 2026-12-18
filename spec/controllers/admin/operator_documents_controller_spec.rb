@@ -88,13 +88,13 @@ RSpec.describe Admin::OperatorDocumentsController, type: :controller do
   context "when signed in as private sector staff" do
     let(:country) { create(:country) }
     let(:other_country) { create(:country) }
-    let(:staff) { create(:staff, permission_sets: %w[private_sector], country_ids: [country.id]) }
+    let(:staff) { create(:staff, permission_sets: %w[private_sector], access_country_ids: [country.id]) }
     let!(:doc) { create(:operator_document_country, operator: create(:operator, country: country), force_status: "doc_pending") }
     let!(:other_doc) { create(:operator_document_country, operator: create(:operator, country: other_country), force_status: "doc_pending") }
 
     before { sign_in staff }
 
-    it "lists documents of responsible countries only" do
+    it "lists documents of access countries only" do
       get :index
 
       expect(response).to be_successful
@@ -103,7 +103,7 @@ RSpec.describe Admin::OperatorDocumentsController, type: :controller do
       expect(page.at_css("a[href='#{admin_operator_document_path(other_doc)}']")).to be_nil
     end
 
-    it "approves documents of responsible countries" do
+    it "approves documents of access countries" do
       put :approve, params: {id: doc.id}
 
       expect(doc.reload.status).to eq("doc_valid")

@@ -21,7 +21,7 @@ ActiveAdmin.application.namespaces[:admin].resources.each do |resource|
       describe "GET index as staff with every permission set" do
         let(:staff) do
           create(:staff, permission_sets: UserPermission::PERMISSION_SETS,
-            country_ids: [create(:country).id], qc1_observers: [create(:observer)])
+            access_country_ids: [create(:country).id], qc1_observers: [create(:observer)])
         end
 
         before { sign_in(staff) }

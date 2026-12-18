@@ -47,7 +47,7 @@ RSpec.describe Admin::DashboardController, type: :controller do
 
     context "when signed in as private sector staff" do
       let(:country) { create(:country) }
-      let(:staff) { create(:staff, permission_sets: %w[private_sector], country_ids: [country.id]) }
+      let(:staff) { create(:staff, permission_sets: %w[private_sector], access_country_ids: [country.id]) }
       let!(:document) { create(:operator_document, operator: create(:operator, country: country), force_status: "doc_pending") }
       let!(:other_document) { create(:operator_document, force_status: "doc_pending") }
 
@@ -56,7 +56,7 @@ RSpec.describe Admin::DashboardController, type: :controller do
         get :index
       end
 
-      it "lists pending documents of responsible countries only" do
+      it "lists pending documents of access countries only" do
         expect(response).to be_successful
         expect(page.at_css("a[href='#{admin_operator_document_path(document)}']")).to be_present
         expect(page.at_css("a[href='#{admin_operator_document_path(other_document)}']")).to be_nil

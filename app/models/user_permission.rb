@@ -4,14 +4,13 @@
 #
 # Table name: user_permissions
 #
-#  id              :integer          not null, primary key
-#  user_id         :integer
-#  user_role       :integer          default("user"), not null
-#  permissions     :jsonb
-#  created_at      :datetime         not null
-#  updated_at      :datetime         not null
-#  permission_sets :string           default([]), not null, is an Array
-#  country_ids     :integer          default([]), not null, is an Array
+#  id                 :integer          not null, primary key
+#  user_id            :integer
+#  user_role          :integer          default("user"), not null
+#  created_at         :datetime         not null
+#  updated_at         :datetime         not null
+#  permission_sets    :string           default([]), not null, is an Array
+#  access_country_ids :integer          default([]), not null, is an Array
 #
 
 class UserPermission < ApplicationRecord
@@ -24,10 +23,10 @@ class UserPermission < ApplicationRecord
 
   belongs_to :user
 
-  before_validation :normalize_permission_sets, :normalize_country_ids
+  before_validation :normalize_permission_sets, :normalize_access_country_ids
 
   validate :permission_sets_must_be_known
-  validate :country_ids_must_exist
+  validate :access_country_ids_must_exist
 
   def self.human_permission_set(set)
     I18n.t("activerecord.enums.user_permission.permission_sets.#{set}")
@@ -115,11 +114,11 @@ class UserPermission < ApplicationRecord
   end
 
   # staff only see country-scoped data (private sector, observations) of these countries
-  def normalize_country_ids
-    self.country_ids = staff? ? Array(country_ids).compact_blank.map(&:to_i).uniq : []
+  def normalize_access_country_ids
+    self.access_country_ids = staff? ? Array(access_country_ids).compact_blank.map(&:to_i).uniq : []
   end
 
-  def country_ids_must_exist
-    errors.add(:country_ids, :inclusion) if Country.where(id: country_ids).count != country_ids.size
+  def access_country_ids_must_exist
+    errors.add(:access_country_ids, :inclusion) if Country.where(id: access_country_ids).count != access_country_ids.size
   end
 end
