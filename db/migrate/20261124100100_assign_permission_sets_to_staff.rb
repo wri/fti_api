@@ -29,10 +29,9 @@ class AssignPermissionSetsToStaff < ActiveRecord::Migration[8.0]
     return if user.nil?
 
     qc_observers = connection.select_value("SELECT COUNT(*) FROM observers WHERE #{permission.user_id.to_i} IN (responsible_qc1_id, responsible_qc2_id)").to_i
-    countries = connection.select_value("SELECT COUNT(*) FROM country_responsible_admins WHERE user_id = #{permission.user_id.to_i}").to_i
     warnings = []
+    warnings << "needs access countries" if sets.any?
     warnings << "no QC observers" if sets.include?("observations_qa") && qc_observers.zero?
-    warnings << "no responsible countries" if sets.include?("private_sector") && countries.zero?
 
     say "staff ##{user["id"]} #{user["email"]} active=#{user["is_active"]} sets=#{sets.join(",").presence || "-"}#{" (#{warnings.join(", ")})" if warnings.any?}"
   end

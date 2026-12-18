@@ -11,6 +11,7 @@
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
 #  permission_sets :string           default([]), not null, is an Array
+#  country_ids     :integer          default([]), not null, is an Array
 #
 
 class UserPermission < ApplicationRecord
@@ -23,9 +24,10 @@ class UserPermission < ApplicationRecord
 
   belongs_to :user
 
-  before_validation :normalize_permission_sets
+  before_validation :normalize_permission_sets, :normalize_country_ids
 
   validate :permission_sets_must_be_known
+  validate :country_ids_must_exist
 
   def self.human_permission_set(set)
     I18n.t("activerecord.enums.user_permission.permission_sets.#{set}")
@@ -110,5 +112,14 @@ class UserPermission < ApplicationRecord
   def permission_sets_must_be_known
     unknown = permission_sets - PERMISSION_SETS
     errors.add(:permission_sets, :inclusion) if unknown.any?
+  end
+
+  # staff only see country-scoped data (private sector, observations) of these countries
+  def normalize_country_ids
+    self.country_ids = staff? ? Array(country_ids).compact_blank.map(&:to_i).uniq : []
+  end
+
+  def country_ids_must_exist
+    errors.add(:country_ids, :inclusion) if Country.where(id: country_ids).count != country_ids.size
   end
 end

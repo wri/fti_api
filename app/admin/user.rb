@@ -15,7 +15,7 @@ ActiveAdmin.register User do
        responsible_for_country_ids: []}]
     next permitted if params[:id].present? && params[:id].to_s == current_user.id.to_s
 
-    permitted + [:is_active, {user_permission_attributes: [:id, :user_role, {permission_sets: []}]}]
+    permitted + [:is_active, {user_permission_attributes: [:id, :user_role, {permission_sets: []}, {country_ids: []}]}]
   end
 
   filter :country, as: :select, collection: -> { Country.joins(:users).by_name_asc.distinct }
@@ -124,6 +124,9 @@ ActiveAdmin.register User do
         row UserPermission.human_attribute_name(:permission_sets) do |user|
           user.user_permission.permission_sets.map { UserPermission.human_permission_set(it) }.join(", ")
         end
+        row UserPermission.human_attribute_name(:country_ids) do |user|
+          Country.where(id: user.user_permission.country_ids).by_name_asc.map(&:name).join(", ")
+        end
       end
       row :holding if resource.holding?
       row :operator if resource.operator?
@@ -161,6 +164,10 @@ ActiveAdmin.register User do
             collection: UserPermission::PERMISSION_SETS.map { [UserPermission.human_permission_set(it), it] },
             hint: I18n.t("active_admin.users_page.permission_sets_hint"),
             disabled: can_change_access ? [] : UserPermission::PERMISSION_SETS
+          p.input :country_ids, as: :select, multiple: true,
+            collection: Country.active.by_name_asc.map { [it.name, it.id] },
+            hint: I18n.t("active_admin.users_page.country_ids_hint"),
+            input_html: {disabled: !can_change_access}
         end
         f.input :observer
         # TODO: remove if removing managed_observers

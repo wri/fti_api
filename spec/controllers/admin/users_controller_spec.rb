@@ -47,10 +47,12 @@ RSpec.describe Admin::UsersController, type: :controller do
         expect(user.is_active).to be(false)
       end
 
-      it "assigns permission sets to staff" do
-        put :update, params: {id: user.id, user: {user_permission_attributes: {id: user.user_permission.id, user_role: "staff", permission_sets: ["", "observations_qa", "content"]}}}
+      it "assigns permission sets and access countries to staff" do
+        country = create(:country)
+        put :update, params: {id: user.id, user: {user_permission_attributes: {id: user.user_permission.id, user_role: "staff", permission_sets: ["", "observations_qa", "content"], country_ids: ["", country.id]}}}
 
         expect(user.reload.user_permission.permission_sets).to eq(%w[observations_qa content])
+        expect(user.user_permission.country_ids).to eq([country.id])
       end
 
       it "ignores own role and active status" do

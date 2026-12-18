@@ -41,7 +41,7 @@ RSpec.describe Admin::ProducersController, type: :controller do
   context "when signed in as private sector staff" do
     let(:country) { create(:country) }
     let(:other_country) { create(:country) }
-    let(:staff) { create(:staff, permission_sets: %w[private_sector], responsible_for_countries: [country]) }
+    let(:staff) { create(:staff, permission_sets: %w[private_sector], country_ids: [country.id]) }
     let!(:operator) { create(:operator, country: country) }
     let!(:other_operator) { create(:operator, country: other_country) }
 

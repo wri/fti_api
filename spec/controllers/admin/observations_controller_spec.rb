@@ -65,14 +65,14 @@ RSpec.describe Admin::ObservationsController, type: :controller do
           let(:monitor) { create(:observer) }
           let(:observation) { create(:observation, observation_report: create(:observation_report, observers: [monitor])) }
           let(:permission_sets) { %w[observations_qa] }
-          let(:staff) { create(:staff, permission_sets: permission_sets, qc1_observers: [monitor]) }
+          let(:staff) { create(:staff, permission_sets: permission_sets, country_ids: [observation.country_id]) }
 
           before do
             sign_in staff
             get :reject, params: {id: observation.id}, xhr: true, format: :js
           end
 
-          it "renders the reject form for observations of assigned monitors" do
+          it "renders the reject form for observations of its countries" do
             expect(response).to be_successful
             expect(flash[:notice]).to be_nil
           end

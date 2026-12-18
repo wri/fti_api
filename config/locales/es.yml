@@ -582,7 +582,8 @@ es:
       confirm_activate: "¿Seguro que quieres ACTIVAR al usuario %{name}?"
       confirm_deactivate: "¿Seguro que quieres DESACTIVAR al usuario %{name}?"
       qc_observers_hint: "La persona de QC actual aparece entre paréntesis. Asignar una nueva persona de QC reemplaza a la actual."
-      permission_sets_hint: "Áreas del back-office para el personal. El sector privado se limita a los países de los que el usuario es responsable, el control de calidad de observaciones a los monitores asignados para el control de calidad."
+      permission_sets_hint: "Áreas del back-office para el personal. El sector privado y el control de calidad de observaciones solo cubren los países de abajo."
+      country_ids_hint: "El personal solo ve los datos del sector privado y de las observaciones de estos países. No es lo mismo que los países de los que el usuario es responsable, que solo deciden quién recibe notificaciones."
     quality_control_page:
       performed_qc: 'Control de Calidad realizado con decisión: %{decision}'
       title: "Control de Calidad para %{reviewable_type} #%{reviewable_id}"
@@ -1555,6 +1556,7 @@ es:
           government: "Gobierno"
           holding: "Holding"
         permission_sets: "Conjuntos de permisos"
+        country_ids: "Países"
 
     enums:
       user_permission:

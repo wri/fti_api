@@ -520,7 +520,8 @@ en:
       confirm_activate: "Are you sure you want to ACTIVATE user %{name}?"
       confirm_deactivate: "Are you sure you want to DEACTIVATE user %{name}?"
       qc_observers_hint: "The current QC person is shown in parentheses. Setting a new QC person replaces the current one."
-      permission_sets_hint: "Backoffice areas for staff. Private sector is limited to the responsible countries, observations QA to the monitors assigned for QC."
+      permission_sets_hint: "Backoffice areas for staff. Private sector and observations QA only cover the countries below."
+      country_ids_hint: "Staff only see private sector and observations data of these countries. Not the same as responsible countries, which only decide who gets notifications."
     quality_control_page:
       title: "Quality Control for %{reviewable_type} #%{reviewable_id}"
       reviewable_not_in_qc: "Reviewed entity is not in QC in progress status"
@@ -1456,6 +1457,7 @@ en:
           government: "Government"
           holding: "Holding"
         permission_sets: "Permission sets"
+        country_ids: "Countries"
     enums:
       user_permission:
         permission_sets:

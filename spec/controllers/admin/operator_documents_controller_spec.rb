@@ -88,7 +88,7 @@ RSpec.describe Admin::OperatorDocumentsController, type: :controller do
   context "when signed in as private sector staff" do
     let(:country) { create(:country) }
     let(:other_country) { create(:country) }
-    let(:staff) { create(:staff, permission_sets: %w[private_sector], responsible_for_countries: [country]) }
+    let(:staff) { create(:staff, permission_sets: %w[private_sector], country_ids: [country.id]) }
     let!(:doc) { create(:operator_document_country, operator: create(:operator, country: country), force_status: "doc_pending") }
     let!(:other_doc) { create(:operator_document_country, operator: create(:operator, country: other_country), force_status: "doc_pending") }
 
