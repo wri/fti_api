@@ -25,18 +25,19 @@ ActiveAdmin.register Observation do
 
   menu false
 
-  per_page = [10, 20, 40, 60].freeze
+  per_page = [10, 30, 60].freeze
 
   config.order_clause
   config.per_page = per_page
   config.sort_order = "updated_at_desc"
+  config.batch_actions = true
 
   before_action only: :index do
-    if per_page.include? params[:per_page]
-      @per_page = params[:per_page]
+    if per_page.include? params[:per_page].to_i
+      @per_page = params[:per_page].to_i
       session[:obs_per_page] = @per_page
     else
-      session[:obs_per_page] = per_page.include?(session[:obs_per_page]) ? session[:obs_per_page] : 10
+      session[:obs_per_page] = per_page.include?(session[:obs_per_page]) ? session[:obs_per_page] : 30
       @per_page = session[:obs_per_page]
     end
   end
@@ -111,14 +112,14 @@ ActiveAdmin.register Observation do
 
   # Bulk actions should be available only if this env flag is set to `true`
   if ENV.fetch("BULK_EDIT_OBSERVATIONS", "TRUE").upcase == "TRUE"
-    batch_action :hide, confirm: I18n.t("active_admin.observations_page.bulk_hide") do |ids|
+    batch_action :hide, confirm: proc { I18n.t("active_admin.observations_page.bulk_hide") } do |ids|
       batch_action_collection.find(ids).each do |observation|
         observation.update(hidden: true)
       end
       redirect_to collection_path, notice: I18n.t("active_admin.observations_page.hidden")
     end
 
-    batch_action :unhide, confirm: I18n.t("active_admin.observations_page.bulk_unhide") do |ids|
+    batch_action :unhide, confirm: proc { I18n.t("active_admin.observations_page.bulk_unhide") } do |ids|
       batch_action_collection.find(ids).each do |observation|
         observation.update(hidden: false)
       end
@@ -126,7 +127,7 @@ ActiveAdmin.register Observation do
     end
   end
 
-  sidebar I18n.t("active_admin.operator_page.documents"), only: [:show] do
+  sidebar :documents, only: [:show] do
     attributes_table_for resource do
       ul do
         resource.observation_documents.collect do |od|
@@ -157,14 +158,16 @@ ActiveAdmin.register Observation do
   filter :validation_status,
     as: :select,
     input_html: {multiple: true},
-    collection: -> { Observation.validation_statuses.sort }
+    collection: -> { Observation.human_enum_options(:validation_status, database_values: true) }
   filter :country, as: :select, collection: -> { Country.with_observations.by_name_asc }
   filter :operator, as: :select, collection: -> { Operator.by_name_asc }
   filter :fmu, as: :select, collection: -> { Fmu.by_name_asc }
   filter :governments, as: :select, label: -> { Government.human_attribute_name(:government_entity) }, collection: -> { Government.by_entity_asc }
   filter :subcategory_category_id, label: -> { I18n.t("activerecord.models.category") }, as: :select, collection: -> { Category.by_name_asc }
   filter :subcategory, as: :select, label: -> { I18n.t("activerecord.models.subcategory") }, collection: -> { Subcategory.by_name_asc }
-  filter :severity_level, as: :select, collection: [["Unknown", 0], ["Low", 1], ["Medium", 2], ["High", 3]]
+  filter :severity_level, as: :select, collection: -> {
+    [[I18n.t("filters.unknown"), 0], [I18n.t("filters.low"), 1], [I18n.t("filters.medium"), 2], [I18n.t("filters.high"), 3]]
+  }
   filter :observers, as: :select, label: -> { I18n.t("activerecord.models.observer") }, collection: -> { Observer.by_name_asc }
   filter :observation_report,
     label: -> { I18n.t("activerecord.models.observation_report") }, as: :select,
@@ -294,12 +297,14 @@ ActiveAdmin.register Observation do
     column :deleted_at
   end
 
+  column_picker
+
   index do
     selectable_column
     column :id
     column :is_active
     column :hidden
-    tag_column I18n.t("shared.status"), :validation_status, sortable: "validation_status"
+    tag_column I18n.t("shared.status"), :validation_status, class: "col-status", sortable: "validation_status"
     column :country, sortable: false
     column :fmu, sortable: false
     column :location_information, sortable: false
@@ -309,15 +314,14 @@ ActiveAdmin.register Observation do
       observers.each do |observer|
         links << link_to(observer.name, admin_monitor_path(observer.id))
       end
-      links.reduce(:+)
+      safe_join(links, ", ")
     end
-    column :observation_type, sortable: "observation_type"
+    column(:observation_type, sortable: "observation_type", &:translated_type)
     column :operator, sortable: false
     column I18n.t("governments.governments"), class: "col-governments", sortable: false do |o|
       governments = params["scope"].eql?("recycle_bin") ? o.governments.unscope(where: :deleted_at) : o.governments
-      governments.each_with_object([]) do |government, links|
-        links << link_to(government.government_entity, admin_government_path(government.id))
-      end.reduce(:+)
+      links = governments.map { |government| link_to(government.government_entity, admin_government_path(government.id)) }
+      safe_join(links, ", ")
     end
     column :relevant_operators do |o|
       links = []
@@ -325,12 +329,12 @@ ActiveAdmin.register Observation do
       relevant_operators.each do |operator|
         links << link_to(operator.name, admin_producer_path(operator.id))
       end
-      links.reduce(:+)
+      safe_join(links, ", ")
     end
     column :subcategory, sortable: false
 
     column(Law.human_attribute_name(:written_infraction), class: "col-written_infraction", sortable: false) { |o| o.law&.written_infraction }
-    column(Law.human_attribute_name(:infraction), class: "col-infration", sortable: false) { |o| o.law&.infraction }
+    column(Law.human_attribute_name(:infraction), class: "col-infraction", sortable: false) { |o| o.law&.infraction }
     column(Law.human_attribute_name(:sanctions), class: "col-sanctions", sortable: false) { |o| o.law&.sanctions }
     column(Law.human_attribute_name(:min_fine), class: "col-minimum_fine", sortable: false) { |o| o.law&.min_fine }
     column(Law.human_attribute_name(:max_fine), class: "col-maximum_fine", sortable: false) { |o| o.law&.max_fine }
@@ -354,7 +358,7 @@ ActiveAdmin.register Observation do
       documents.each do |d|
         links << link_to(d.name, admin_evidence_path(d.id))
       end
-      links.reduce(:+)
+      safe_join(links, ", ")
     end
     column :evidence_on_report, sortable: false
     column :concern_opinion, class: "col-concern_opinion" do |o|
@@ -380,7 +384,7 @@ ActiveAdmin.register Observation do
     column :updated_at
     column :deleted_at
     unless params[:scope] == "archived"
-      column(I18n.t("active_admin.shared.actions")) do |observation|
+      column(I18n.t("active_admin.shared.actions"), class: "col-actions") do |observation|
         if (observation.validation_status == "Ready for QC1" && observation.responsible_for_qc1.include?(current_user)) || (observation.validation_status == "Ready for QC2" && observation.responsible_for_qc2.include?(current_user))
           a I18n.t("active_admin.shared.start_qc"), href: start_qc_admin_observation_path(observation), "data-method": :put
         end
@@ -390,59 +394,6 @@ ActiveAdmin.register Observation do
       end
     end
     actions
-
-    panel I18n.t("active_admin.producer_documents_dashboard_page.visible_columns") do
-      # TODO Translate this
-      render partial: "fields",
-        locals: {
-          page: "observations",
-          attributes: [
-            ["is_active", Observation.human_attribute_name(:is_active), :checked],
-            ["hidden", Observation.human_attribute_name(:hidden), :checked],
-            ["status", I18n.t("shared.status"), :checked],
-            ["country", Observation.human_attribute_name(:country), :checked],
-            ["fmu", Observation.human_attribute_name(:fmu), :checked],
-            ["location_information", Observation.human_attribute_name(:location_information), :checked],
-            ["monitors", I18n.t("observers.observers"), :checked],
-            ["observation_type", Observation.human_attribute_name(:observation_type), :checked],
-            ["operator", Observation.human_attribute_name(:operator), :checked],
-            ["governments", Observation.human_attribute_name(:governments), :checked],
-            ["relevant_operators", Observation.human_attribute_name(:relevant_operators), :checked],
-            ["subcategory", Observation.human_attribute_name(:subcategory), :checked],
-            ["written_infraction", Law.human_attribute_name(:written_infraction), :checked],
-            ["infraction", Law.human_attribute_name(:infraction), :checked],
-            ["sanctions", Law.human_attribute_name(:sanctions), :checked],
-            ["minimum_fine", Law.human_attribute_name(:min_fine), :checked],
-            ["maximum_fine", Law.human_attribute_name(:max_fine), :checked],
-            ["currency", Law.human_attribute_name(:currency), :checked],
-            ["penal_servitude", Law.human_attribute_name(:penal_servitude), :checked],
-            ["other_penalties", Law.human_attribute_name(:other_penalties), :checked],
-            ["indicator_apv", Law.human_attribute_name(:apv), :checked],
-            ["severity", I18n.t("activerecord.models.severity"), :checked],
-            ["publication_date", Observation.human_attribute_name(:publication_date), :checked],
-            ["actions_taken", Observation.human_attribute_name(:actions_taken), :checked],
-            ["details", Observation.human_attribute_name(:details), :checked],
-            ["evidence_type", Observation.human_attribute_name(:evidence_type), :checked],
-            ["evidence", I18n.t("active_admin.menu.independent_monitoring.evidence"), :checked],
-            ["evidence_on_report", Observation.human_attribute_name(:evidence_on_report), :checked],
-            ["concern_opinion", Observation.human_attribute_name(:concern_opinion), :checked],
-            ["pv", Observation.human_attribute_name(:pv), :checked],
-            ["location_accuracy", Observation.human_attribute_name(:location_accuracy), :checked],
-            ["lat", Observation.human_attribute_name(:lat), :checked],
-            ["lng", Observation.human_attribute_name(:lng), :checked],
-            ["is_physical_place", Observation.human_attribute_name(:is_physical_place), :checked],
-            ["litigation_status", Observation.human_attribute_name(:litigation_status), :checked],
-            ["report", I18n.t("document_types.Report"), :checked],
-            ["monitor_comment", Observation.human_attribute_name(:monitor_comment), :checked],
-            ["user", Observation.human_attribute_name(:user), :checked],
-            ["modified_user", Observation.human_attribute_name(:modified_user), :checked],
-            ["modified_user_language", I18n.t("active_admin.observations_page.modified_user_language"), :checked],
-            ["created_at", Observation.human_attribute_name(:created_at), :checked],
-            ["updated_at", Observation.human_attribute_name(:updated_at), :checked],
-            ["deleted_at", Observation.human_attribute_name(:deleted_at), :checked]
-          ]
-        }
-    end
   end
 
   form do |f|
@@ -459,7 +410,7 @@ ActiveAdmin.register Observation do
       f.input :validation_status, input_html: {disabled: true}
     end
     f.inputs I18n.t("active_admin.observations_page.details") do
-      f.input :observation_type, input_html: {disabled: true}
+      f.input :observation_type, collection: Observation.translated_types, input_html: {disabled: true}
       if allow_override
         if f.object.observation_type == "operator"
           f.input :non_concession_activity if f.object.country.nil? || f.object.non_concession_activity_enabled?

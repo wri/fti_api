@@ -22,7 +22,7 @@ ActiveAdmin.register HowTo do
 
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
-    f.inputs "How To Details" do
+    f.inputs I18n.t("active_admin.details", model: f.object.class.model_name.human) do
       f.input :position
       f.translated_inputs "Translations", switch_locale: false do |t|
         t.input :name

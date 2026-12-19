@@ -6,7 +6,7 @@ ActiveAdmin.setup do |config|
   # Set the title that is displayed on the main layout
   # for each of the active admin pages.
   #
-  config.site_title = "Fti API"
+  config.site_title = "OTP Backoffice"
 
   # Set the link url for the title. For example, to take
   # users to your main site. Defaults to no link.
@@ -135,16 +135,15 @@ ActiveAdmin.setup do |config|
   #
   # Enable and disable Batch Actions
   #
-  config.batch_actions = true
+  # opt in per resource: batch actions need selectable_column in its index
+  config.batch_actions = false
 
   # == Controller Filters
   #
   # You can add before, after and around filters to all of your
   # Active Admin resources and pages from here.
   #
-  config.before_action do
-    left_sidebar!(collapsible: true, start_collapsed: false) if respond_to?(:left_sidebar!)
-  end
+  # config.before_action :do_something_awesome
 
   # Set default locale for active admin
   def set_admin_locale
@@ -181,12 +180,14 @@ ActiveAdmin.setup do |config|
   #
   # Add tags to all pages logged in users see:
   #   config.meta_tags = { author: 'My Company' }
+  config.meta_tags = {viewport: "width=device-width, initial-scale=1"}
 
   # By default, sign up/sign in/recover password pages are excluded
   # from showing up in search engine results by adding a robots meta
   # tag. You can reset the hash of meta tags included in logged out
   # pages:
   #   config.meta_tags_for_logged_out_pages = {}
+  config.meta_tags_for_logged_out_pages = {robots: "noindex, nofollow", viewport: "width=device-width, initial-scale=1"}
 
   # == Removing Breadcrumbs
   #
@@ -358,10 +359,23 @@ end
 ActiveAdmin.before_load do |app|
   ActiveAdmin::Views::Pages::Show.prepend ActiveAdmin::PaperTrail::ShowPageExtension
   ActiveAdmin::ResourceDSL.include ActiveAdmin::DependentFiltersExtension
+  ActiveAdmin::ResourceDSL.include ActiveAdmin::IndexChartExtension::DSL
+  ActiveAdmin::Resource.include ActiveAdmin::IndexChartExtension::Resource
+  ActiveAdmin::Views::Pages::Index.prepend ActiveAdmin::IndexChartExtension::IndexPage
+  ActiveAdmin::ResourceDSL.include ActiveAdmin::ColumnPickerExtension::DSL
+  ActiveAdmin::Resource.include ActiveAdmin::ColumnPickerExtension::Resource
+  ActiveAdmin::Views::Pages::Index.prepend ActiveAdmin::ColumnPickerExtension::IndexPage
+  ActiveAdmin::Views::Scopes.prepend ActiveAdmin::ScopeMoreExtension
   ActiveAdmin::DSL.include ActiveAdmin::Paranoia::DSLExtension
   ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::Paranoia::IndexTableForExtension
   ActiveAdmin::Views::AttributesTable.prepend ActiveAdmin::Translations::TranslatedRowExtension
   ActiveAdmin::Views::ActiveFiltersSidebarContent.prepend ActiveAdmin::ActiveFiltersSidebarExtension
+  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FontPreloadExtension
+  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FlashToastsExtension
+  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::CollapsibleSidebarExtension
+  ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::CellClampExtension
+  ActiveAdmin::ViewHelpers::DisplayHelper.prepend ActiveAdmin::EnumFormatExtension
+  ActiveAdminAddons::TagBuilder.prepend ActiveAdmin::TagLabelExtension
 end
 
 ActiveAdmin.after_load do |app|

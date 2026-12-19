@@ -9,6 +9,42 @@ en:
     position: Position
     created_at: Created at
     updated_at: Updated at
+    id: "ID"
+    title: "Title"
+    body: "Body"
+    admin_comment: "Admin comment"
+    esri_shapefiles_zip: "Esri shapefiles (zip)"
+    locale: "Language"
+    fmu: "FMU"
+    fmus: "FMUs"
+    total_count: "Total count"
+    passed?: "Passed?"
+    performed_at: "Performed at"
+    vpa_overview: "VPA overview"
+    responsible_qc1: "Responsible QC1"
+    responsible_qc2: "Responsible QC2"
+    qc1_observers: "QC1 monitors"
+    qc2_observers: "QC2 monitors"
+    web_url: "Website"
+    cites_id: "CITES ID"
+    fa_id: "FA ID"
+    obs_per_visit: "Observations per visit"
+    percentage_valid_documents_all: "Valid documents (%)"
+    modified_user: "Modified by"
+    modified_user_language: "Language of the last modification"
+    admin_comment_deprecated: "Admin comment (deprecated)"
+    qc1_needed?: "QC1 needed?"
+    subcategory_category_id: "Category"
+    category_id: "Category"
+    country_id: "Country"
+    fmu_id: "FMU"
+    operator_id: "Producer"
+    severity_id: "Severity"
+    subcategory_id: "Subcategory"
+    observation_documents: "Evidence"
+    public_summary_diff: "Public summary change"
+    private_summary_diff: "Private summary change"
+    concern_opinion_translated_from: "Comments from the producer or the government entities translated from"
   active_admin:
     true: 'True'
     false: 'False'
@@ -66,11 +102,27 @@ en:
       "unset": "No"
     main_content: "Please implement %{model}#main_content to display content."
     logout: "Logout"
+    toggle_sidebar: "Show or hide the sidebar"
     sidebars:
       filters: "Filters"
       search_status: "Search Status"
       certification: "Certification"
       shapefiles: "Shapefiles"
+      fmus: "FMUs"
+      observations: "Observations"
+      sawmills: "Sawmills"
+      valid_documents: "Valid documents"
+      pending_documents: "Pending documents"
+      invalid_documents: "Invalid documents"
+      documents: "Documents"
+      version_info: "Version info"
+      dependent_filters: "Dependent filters"
+      required_gov_documents: "Required government documents"
+      required_operator_documents: "Required producer documents"
+      producers: "Producers"
+      subcategories: "Subcategories"
+      laws: "Laws"
+      severities: "Severities"
     pagination:
       empty: "No %{model} found"
       one: "Displaying <b>1</b> %{model}"
@@ -155,7 +207,18 @@ en:
       show_old_new: 'Old/New'
       before_history: "Before recorded history"
       before_history_hint: "As it was before the oldest recorded change (%{date})"
+      error: "Error"
+      display_error: "There is a problem with displaying this version."
     shared:
+      more: "More"
+      close: "Close"
+      menu: "Menu"
+      column_picker:
+        columns: "Columns"
+        search: "Search columns…"
+        show_all: "Show all"
+        hide_all: "Hide all"
+        reset: "Reset"
       translated_fields: 'Translated Fields'
       monitor_details: 'Monitor Details'
       edit_report: 'Edit Report'
@@ -192,7 +255,7 @@ en:
       user_activated: 'User activated'
       user_deactivated: 'User deactivated'
       permissions_changed: 'Permissions changed'
-      operator_activated: 'Operator activated'
+      operator_activated: 'Producer activated'
       new_shape: 'New shape'
       current_shape: 'Current shape'
       perform_qc: 'Perform Quality Control'
@@ -203,6 +266,13 @@ en:
       translating_entity: 'The entity is being translated. Please reload the page in a few minutes.'
       auto_translated_from: 'Auto translated from %{translated_from} locale'
       uploaded_file: 'Uploaded file: %{file_name}'
+      quality_control: "Quality control"
+    global_search:
+      button: 'Search'
+      placeholder: 'Search producers, FMUs, users, or an ID…'
+      pages: 'Pages'
+      no_results: 'No results'
+      help: '↑ ↓ to move · Enter to open · %{modifier}+Enter in a new tab · Esc to close'
     menu:
       dashboard:
         dashboard: 'Dashboard'
@@ -238,16 +308,16 @@ en:
         settings:
           settings: 'Settings'
           countries: 'Countries'
-          fmus: 'Fmus'
-          fmu_allocations: 'Fmu allocations'
+          fmus: 'FMUs'
+          fmu_allocations: 'FMU allocations'
           protected_areas: 'Protected areas'
       government_sector:
         government_sector: 'Government sector'
         required_document_group: 'Required document group'
-        required_documents: 'Required Documents'
+        required_documents: "Required documents"
         documents: 'Documents'
         links: 'Links'
-        vpas: 'Vpas'
+        vpas: "VPAs"
       static_content:
         static_content: 'Static content'
         newsletters: 'Newsletters'
@@ -256,8 +326,8 @@ en:
         donors: 'Donors'
         help_page:
           help_page: 'Help page'
-          faqs: 'Faqs'
-          how_tos: 'How tos'
+          faqs: "FAQs"
+          how_tos: "How the OTP works"
           tools: 'Tools'
           tutorials: 'Tutorials'
           uploaded_documents: 'Uploaded documents'
@@ -273,7 +343,7 @@ en:
       logout: 'Logout'
     dashboard_page:
       columns:
-        operator: 'Operator'
+        operator: 'Producer'
         name: 'Name'
         country: 'Country'
         countries: 'Countries'
@@ -311,13 +381,16 @@ en:
       pending_observations: 'First 20 Pending Observations out of %{count}'
       pending_documents:  'First 20 Pending documents out of %{count}'
       recently_updated_content: 'Recently updated content'
+      email_tools: "Email tools"
+      email_previews: "Check email previews"
+      sent_emails: "Display all sent emails"
     producer_documents_dashboard_page:
       name: 'Producer Documents Dashboard'
       visible_columns: 'Visible Columns'
       all_countries: 'All Countries'
       all_groups: 'All Groups'
       all_forest_types: 'All Forest Types'
-      fmu_country: 'Fmu/Country'
+      fmu_country: 'FMU/Country'
     observation_reports_dashboard_page:
       name: 'Observation Reports Dashboard'
       reports: 'Reports'
@@ -325,7 +398,7 @@ en:
     observations_dashboard_page:
       name: 'Observations Dashboard'
       all_types: 'All Types'
-      all_operators: 'All Operators'
+      all_operators: 'All Producers'
       all_levels: 'All Levels'
       all_categories: 'All Categories'
       all_subcategories: 'All Subcategories'
@@ -342,7 +415,6 @@ en:
       confirm_delete: 'Are you sure you want to delete this FMU?'
       forest_type_warning: "Changing the forest type will update this FMU's document list. Documents that are not required for the new forest type will be removed, and any newly required documents will have to be provided."
     operator_page:
-      producer: 'Producer'
       producer_activated: 'Producer activated'
       producer_deactivated: 'Producer deactivated'
       confirm_deactivate: 'Are you sure you want to DEACTIVATE the producer %{name}?'
@@ -358,7 +430,7 @@ en:
       valid_documents: 'Valid Documents'
       pending_documents: 'Pending Documents'
       invalid_documents: 'Invalid Documents'
-      operator_details: 'Operator Details'
+      operator_details: 'Producer Details'
       fa_id: 'Forest Atlas UUID'
       score_history_table: 'Score History Table'
       remove_logo: 'Remove logo'
@@ -367,7 +439,7 @@ en:
     required_operator_document_page:
       exists: 'Exists'
       publication_authorization: 'Publication Authorization'
-      details: 'Required Operator Document Details'
+      details: 'Required Producer Document Details'
       validity: 'Validity (days)'
     operator_documents_page:
       confirm_private: 'Are you sure you want to make the selected documents PRIVATE?'
@@ -388,23 +460,24 @@ en:
       required: 'Required Document'
       attachment: 'Attachment'
       pending: 'Pending'
-      details: 'Operator Document Details'
+      details: 'Producer Document Details'
       annexes: 'Annexes'
-      operator_document_id: 'Operator Document ID'
+      operator_document_id: 'Producer Document ID'
       with_deleted: 'With deleted'
       reason_label: "Reason for putting document as “non applicable”"
       non_applicable: "Non applicable"
       approve_confirmation: 'Are you sure you want to approve document %{name}?'
+      history_timeline: "Document history timeline"
     operator_document_annexes_page:
       approved: 'Annex approved'
       not_approved: 'Annex could not be approved'
       rejected: 'Annex rejected'
       not_rejected: 'Annex could not be rejected'
-      operator_document: 'Operator Document'
+      operator_document: 'Producer Document'
       orphaned: 'Orphaned'
       history_annexes: 'History Annexes'
       history_version: 'History version'
-      details: 'Operator Document Annex Details'
+      details: 'Producer Document Annex Details'
       comment: 'Reason for rejection'
     observations_page:
       not_modified: 'Observation NOT modified'
@@ -441,8 +514,14 @@ en:
       observation_cannot_be_rejected: 'Observation cannot be rejected'
       rejected_hint: 'The observation will be rejected and the monitor will be notified. The monitor can then edit the observation and submit it for QC again.'
       needs_revision_hint: 'The monitor will be notified that the observation needs revision with proposed suggestions. The monitor can still publish the observation or submit it for QC again.'
+      quality_controls: "Quality controls"
+      no_quality_controls: "No quality controls performed for this observation"
     users_page:
       responsible_for_countries_hint: Admin responsible for countries will get notifications concerning the private sector in these countries.
+      activation: "Activation"
+      confirm_activate: "Are you sure you want to ACTIVATE user %{name}?"
+      confirm_deactivate: "Are you sure you want to DEACTIVATE user %{name}?"
+      qc_observers_hint: "The current QC person is shown in parentheses. Setting a new QC person replaces the current one."
     quality_control_page:
       title: "Quality Control for %{reviewable_type} #%{reviewable_id}"
       reviewable_not_in_qc: "Reviewed entity is not in QC in progress status"
@@ -468,8 +547,15 @@ en:
       .shx — shape index format; a positional index of the feature geometry to allow seeking forwards and backwards quickly {content-type: x-gis/x-shapefile}\\n
       .dbf — attribute format; columnar attributes for each shape, in dBase IV format {content-type: application/octet-stream OR text/plain}\\n
       .prj — projection description, using a well-known text representation of coordinate reference systems {content-type: text/plain OR application/text}"
-    js:
-      jump_to_page: 'Jump to page'
+    sawmills_page:
+      confirm_activate: "Are you sure you want to ACTIVATE the sawmill %{name}?"
+    cms:
+      position_hint: "Leave empty to place it last"
+      about_code_hint: "Must be \"partners\" for the Partners section and \"donors\" for the Donors section"
+      no_component: "None"
+      section_code_hint: "Renders a portal component after the section text. Title and body are optional when set"
+      protected_slug_hint: "The portal links to this page, the slug cannot be changed"
+      available_in_languages_hint: "Leave empty to make the page available in all languages"
   active_admin_paranoia:
     batch_actions:
       restore_confirmation: "Are you sure you want to restore these %{plural_model}?"
@@ -510,15 +596,15 @@ en:
       fmu:
         one: FMU  #g
         other: FMUs
-      fmu/translation: Fmu/translation  #g
-      fmu_operator: Fmu operator  #g
+      fmu/translation: FMU/translation  #g
+      fmu_operator: FMU producer
       gov_document: Gov document  #g
       gov_file: Gov file  #g
       government: Government  #g
       government/translation: Government/translation  #g
       governments_observation: Governments observation  #g
       habtm_countries: Habtm countries  #g
-      habtm_observers: Habtm observers  #g
+      habtm_observers: Habtm monitors
       holding: Holding  #g
       how_to: How to  #g
       how_to/translation: How to/translation  #g
@@ -531,23 +617,23 @@ en:
       observation/translation: Observation/translation  #g
       observation_document: Observation document  #g
       observation_history: Observation history  #g
-      observation_operator: Observation operator  #g
+      observation_operator: Observation producer
       observation_report: Observation report  #g
-      observation_report_observer: Observation report observer  #g
+      observation_report_observer: Observation report monitor
       observation_report_statistic: Observation report statistic  #g
       observation_statistic: Observation statistic  #g
-      observer: Observer  #g
-      observer/translation: Observer/translation  #g
-      observer_observation: Observer observation  #g
-      operator: Operator  #g
-      operator_document: Operator document  #g
-      operator_document_annex: Operator document annex  #g
-      operator_document_country: Operator document country  #g
-      operator_document_country_history: Operator document country history  #g
-      operator_document_fmu: Operator document fmu  #g
-      operator_document_fmu_history: Operator document fmu history  #g
-      operator_document_history: Operator document history  #g
-      operator_document_statistic: Operator document statistic  #g
+      observer: Monitor
+      observer/translation: Monitor/translation
+      observer_observation: Monitor observation
+      operator: Producer
+      operator_document: Producer document
+      operator_document_annex: Producer document annex
+      operator_document_country: Producer document country
+      operator_document_country_history: Producer document country history
+      operator_document_fmu: Producer document FMU
+      operator_document_fmu_history: Producer document FMU history
+      operator_document_history: Producer document history
+      operator_document_statistic: Producer document statistic
       paper_trail/version: Paper trail/version  #g
       partner: Partner  #g
       protected_area: Protected Area  #g
@@ -555,17 +641,17 @@ en:
       required_gov_document/translation: Required gov document/translation  #g
       required_gov_document_group: Required gov document group  #g
       required_gov_document_group/translation: Required gov document group/translation  #g
-      required_operator_document: Required operator document  #g
-      required_operator_document/translation: Required operator document/translation  #g
-      required_operator_document_country: Required operator document country  #g
-      required_operator_document_fmu: Required operator document fmu  #g
+      required_operator_document: Required producer document
+      required_operator_document/translation: Required producer document/translation
+      required_operator_document_country: Required producer document country
+      required_operator_document_fmu: Required producer document FMU
       required_operator_document_group:
-        one: Required operator document group
-        other : Required operator document groups
-      required_operator_document_group/translation: Required operator document group/translation  #g
+        one: Required producer document group
+        other : Required producer document groups
+      required_operator_document_group/translation: Required producer document group/translation
       sawmill: Sawmill  #g
-      score_operator_document: Score operator document  #g
-      score_operator_observation: Score operator observation  #g
+      score_operator_document: Score producer document
+      score_operator_observation: Score producer observation
       severity: Severity  #g
       severity/translation: Severity/translation  #g
       species: Species  #g
@@ -582,6 +668,24 @@ en:
       user: User  #g
       user_permission: User permission  #g
       quality_control: Quality control
+      evidence:
+        one: "Evidence"
+        other: "Evidence"
+      monitor:
+        one: "Monitor"
+        other: "Monitors"
+      producer:
+        one: "Producer"
+        other: "Producers"
+      page:
+        one: "Page"
+        other: "Pages"
+      page_section:
+        one: "Section"
+        other: "Sections"
+      newsletter:
+        one: "Newsletter"
+        other: "Newsletters"
     attributes:
       about_page_entry:
         code: Code  #g
@@ -608,6 +712,9 @@ en:
       category:
         category_type: Category type  #g
         subcategories: Subcategories  #g
+        category_types:
+          operator: "Producer"
+          government: "Government"
 
       contributor:
         category: Category  #g
@@ -619,22 +726,22 @@ en:
         country_centroid: Country centroid  #g
         country_links: Country links  #g
         country_vpas: Country vpas  #g
-        fa_operators: Fa operators  #g
-        fmus: Fmus  #g
+        fa_operators: Fa producers
+        fmus: FMUs  #g
         gov_documents: Gov documents  #g
         governments: Governments  #g
         is_active: Is active  #g
         iso: Iso  #g
         laws: Laws  #g
         observations: Observations  #g
-        observers: Observers  #g
-        operators: Operators  #g
+        observers: Monitors
+        operators: Producers
         percentage_valid_documents: Percentage valid documents  #g
         region_centroid: Region centroid  #g
         region_iso: Region iso  #g
         region_name: Region name  #g
         required_gov_documents: Required gov documents  #g
-        required_operator_documents: Required operator documents  #g
+        required_operator_documents: Required producer documents
         species: Species  #g
         species_countries: Species countries  #g
         translations: Translations  #g
@@ -660,8 +767,6 @@ en:
 
       donor:
         category: Category  #g
-        logo: logo  #g
-        priority: priority  #g
         website: Website  #g
 
       faq:
@@ -686,15 +791,15 @@ en:
         country: :activerecord.models.country  #g
         deleted_at: Deleted at  #g
         fmu_operator: :activerecord.models.fmu_operator  #g
-        fmu_operators: Fmu operators  #g
+        fmu_operators: FMU producers
         forest_type: Forest type  #g
-        geojson: Geojson  #g
+        geojson: "GeoJSON"
         geometry: Geometry  #g
         name: Name
         observations: Observations  #g
         operator: :activerecord.models.operator  #g
-        operator_document_fmus: Operator document fmus  #g
-        operators: Operators  #g
+        operator_document_fmus: Producer document FMUs
+        operators: Producers
 
       fmu_operator:
         current: Current  #g
@@ -709,7 +814,7 @@ en:
         deleted_at: Deleted at  #g
         expire_date: Expire date  #g
         gov_files: Gov files  #g
-        link: Link  #g
+        link: "Source link"
         reason: Reason  #g
         required_gov_document: :activerecord.models.required_gov_document  #g
         start_date: Start date  #g
@@ -717,6 +822,10 @@ en:
         units: Units  #g
         uploaded_by: Uploaded by  #g
         value: Value  #g
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          government: "Government"
+          admin: "Admin"
 
       gov_file:
         attachment: Attachment  #g
@@ -748,7 +857,7 @@ en:
 
       holding:
         name: Name  #g
-        operators: Operators  #g
+        operators: Producers
 
       law:
         apv: 'Indicator APV'
@@ -779,46 +888,56 @@ en:
         name: Name  #g
 
       observation:
-        actions_taken: Actions taken  #g
+        actions_taken: "Actions taken by the producer or the government"
         country: :activerecord.models.country  #g
         deleted_at: Deleted at  #g
         evidence_on_report: Evidence on report  #g
         evidence_type: Evidence type  #g
         non_concession_activity: Producer conducts activities in a concession that is attributed to another producer
         fmu: :activerecord.models.fmu  #g
-        governments: Governments  #g
+        governments: "Government entities"
         governments_observations: Governments observations  #g
         hidden: Hidden  #g
         is_active: Is active  #g
-        is_physical_place: Is physical place  #g
-        lat: Lat  #g
-        law: :activerecord.models.law  #g
-        lng: Lng  #g
+        is_physical_place: "Did this observation occur in a physical place?"
+        lat: "Latitude"
+        law: "Illegality as written by law"
+        lng: "Longitude"
         location_accuracy: Location accuracy  #g
         location_information: Location information  #g
-        modified_user: :activerecord.models.modified_user  #g
+        modified_user: "Last modification by"
         monitor_comment: Monitor comment  #g
-        observation_documents: Observation documents  #g
-        observation_operators: Observation operators  #g
+        observation_documents: "Evidence"
+        observation_operators: Observation producers
         observation_report: :activerecord.models.observation_report  #g
         observation_type: Observation type  #g
-        observer_observations: Observer observations  #g
-        observers: Observers  #g
+        observer_observations: Monitor observations
+        observers: Monitors
         operator: :activerecord.models.operator  #g
         publication_date: Publication date  #g
-        pv: Pv  #g
-        relevant_operators: Relevant operators  #g
+        pv: "Citation/Fine"
+        relevant_operators: Relevant producers
         severity: :activerecord.models.severity  #g
         species: Species  #g
         species_observations: Species observations  #g
         subcategory: :activerecord.models.subcategory  #g
         user: :activerecord.models.user  #g
         validation_status: Validation status  #g
-        concern_opinion: Concern opinion  #g
+        concern_opinion: "Comments from the producer or the government entities"
         litigation_status: Litigation status  #g
+        validation_statuses: :activerecord.enums.observation.statuses
+        evidence_types:
+          "No evidence": "No evidence"
+          "Uploaded documents": "Uploaded documents"
+          "Evidence presented in the report": "Evidence presented in the report"
+        location_accuracies:
+          "Estimated location": "Estimated location"
+          "GPS coordinates extracted from photo": "GPS coordinates extracted from photo"
+          "Accurate GPS coordinates": "Accurate GPS coordinates"
+        details: "Observation details"
 
       observation/translation:
-        concern_opinion: :active_record.attributes.observation.concern_opinion
+        concern_opinion: :"activerecord.attributes.observation.concern_opinion"
         litigation_status: :active_record.attributes.observation.litigation_status
 
       observation_document:
@@ -827,23 +946,25 @@ en:
         name: Name  #g
         observation: :activerecord.models.observation  #g
         user: :activerecord.models.user  #g
+        document_types:
+          "Government Documents": "Government documents"
+          "Company Documents": "Company documents"
+          Photos: "Photos"
+          "Testimony from local communities": "Testimony from local communities"
+          Other: "Other"
+          Maps: "Maps"
 
       observation_history:
         category: :activerecord.models.category.one
         country: :activerecord.models.country  #g
-        deleted_at: deleted_at  #g
         evidence_type: Evidence type  #g
         fmu: :activerecord.models.fmu  #g
-        fmu_forest_type: Fmu forest type  #g
-        hidden: hidden  #g
-        is_active: is_active  #g
+        fmu_forest_type: FMU forest type  #g
         location_accuracy: Location accuracy  #g
         observation: :activerecord.models.observation  #g
-        observation_created_at: observation_created_at  #g
         observation_type: Observation type  #g
         observation_updated_at: Observation updated at  #g
         operator: :activerecord.models.operator  #g
-        severity_level: severity_level  #g
         subcategory: :activerecord.models.subcategory  #g
         validation_status: Validation status  #g
 
@@ -855,9 +976,9 @@ en:
       observation_report:
         attachment: Attachment  #g
         deleted_at: Deleted at  #g
-        observation_report_observers: Observation report observers  #g
+        observation_report_observers: Observation report monitors
         observations: Observations  #g
-        observers: Observers  #g
+        observers: Monitors
         publication_date: Publication date  #g
         title: Title  #g
         user: :activerecord.models.user  #g
@@ -876,7 +997,7 @@ en:
         country: :activerecord.models.country  #g
         date: Date  #g
         fmu: :activerecord.models.fmu  #g
-        fmu_forest_type: Fmu forest type  #g
+        fmu_forest_type: FMU forest type  #g
         hidden: Hidden  #g
         is_active: Is active  #g
         observation_type: Observation type  #g
@@ -892,8 +1013,8 @@ en:
         needs_revision: :activerecord.enums.observation.statuses.Needs Revision
         ready_for_publication: :activerecord.enums.observation.statuses.Ready for publication
         published_no_comments: :activerecord.enums.observation.statuses.Published (no comments)
-        published_not_modified: :activerecord.enums.observation.statuses.Published (modified)
-        published_modified: :activerecord.enums.observation.statuses.Published (not modified)
+        published_not_modified: :activerecord.enums.observation.statuses.Published (not modified)
+        published_modified: :activerecord.enums.observation.statuses.Published (modified)
         published_all: :active_admin.observations_dashboard_page.published_all
         total_count: :active_admin.observation_reports_dashboard_page.total_count
 
@@ -907,11 +1028,11 @@ en:
         information_name: Information name  #g
         information_phone: Information phone  #g
         is_active: Is active  #g
-        observation_report_observers: Observation report observers  #g
+        observation_report_observers: Observation report monitors
         observation_reports: Observation reports  #g
         observations: Observations  #g
-        observer_observations: Observer observations  #g
-        observer_type: Observer type  #g
+        observer_observations: Monitor observations
+        observer_type: Monitor type
         organization_type: Organization type  #g
         public_info: Public info  #g
         translations: Translations  #g
@@ -925,34 +1046,34 @@ en:
 
       operator:
         address: Address  #g
-        all_fmu_operators: All fmu operators  #g
-        all_fmus: All fmus  #g
+        all_fmu_operators: All FMU producers
+        all_fmus: All FMUs  #g
         all_observations: All observations  #g
-        all_operator_documents: All operator documents  #g
+        all_operator_documents: All producer documents
         approved: Approved  #g
         country: :activerecord.models.country  #g
         country_doc_rank: Country doc rank  #g
-        country_operators: Country operators  #g
+        country_operators: Country producers
         details: 'Details'
-        fmu_operators: Fmu operators  #g
-        fmus: Fmus  #g
+        fmu_operators: FMU producers
+        fmus: "FMUs"
         holding: :activerecord.models.holding  #g
         is_active: Is active  #g
         logo: Logo  #g
         name: 'Name'
         observations: Observations  #g
-        operator_document_countries: Operator document countries  #g
-        operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document fmu histories  #g
-        operator_document_fmus: Operator document fmus  #g
-        operator_document_histories: Operator document histories  #g
-        operator_documents: Operator documents  #g
-        operator_type: Operator type  #g
+        operator_document_countries: Producer document countries
+        operator_document_country_histories: Producer document country histories
+        operator_document_fmu_histories: Producer document FMU histories
+        operator_document_fmus: Producer document FMUs
+        operator_document_histories: Producer document histories
+        operator_documents: Producer documents
+        operator_type: Producer type
         sawmills: Sawmills  #g
         score_operator_document: :activerecord.models.score_operator_document  #g
-        score_operator_documents: Score operator documents  #g
+        score_operator_documents: Score producer documents
         score_operator_observation: :activerecord.models.score_operator_observation  #g
-        score_operator_observations: Score operator observations  #g
+        score_operator_observations: Score producer observations
         users: Users  #g
         website: Website  #g
 
@@ -964,7 +1085,7 @@ en:
         fmu: :activerecord.models.fmu  #g
         notifications: Notifications  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Operator document annexes  #g
+        operator_document_annexes: Producer document annexes
         public: Public  #g
         reason: Reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -975,6 +1096,16 @@ en:
         status: Status  #g
         uploaded_by: Uploaded by  #g
         user: :activerecord.models.user  #g
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Producer"
+          monitor: "Monitor"
+          admin: "Admin"
+          other: "Other"
+        sources:
+          company: "Company"
+          forest_atlas: "Forest Atlas"
+          other_source: "Other source"
 
       operator_document_annex:
         annex_document: :activerecord.models.annex_document  #g
@@ -990,25 +1121,23 @@ en:
         status: Status  #g
         uploaded_by: Uploaded by  #g
         user: :activerecord.models.user  #g
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Producer"
+          monitor: "Monitor"
+          admin: "Admin"
+          other: "Other"
 
       operator_document_country:
         annex_documents: Annex documents  #g
         deleted_at: Deleted at  #g
         document_file: :activerecord.models.document_file  #g
-        expire_date: expire_date  #g
         fmu: :activerecord.models.fmu  #g
         notifications: Notifications  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Operator document annexes  #g
-        public: public  #g
-        reason: reason  #g
+        operator_document_annexes: Producer document annexes
         required_operator_document: :activerecord.models.required_operator_document  #g
         required_operator_document_country: :activerecord.models.required_operator_document_country  #g
-        response_date: response_date  #g
-        source: source  #g
-        source_info: source_info  #g
-        start_date: start_date  #g
-        status: status  #g
         uploaded_by: Uploaded by  #g
         user: :activerecord.models.user  #g
 
@@ -1020,9 +1149,9 @@ en:
         fmu: :activerecord.models.fmu  #g
         operator: :activerecord.models.operator  #g
         operator_document: :activerecord.models.operator_document  #g
-        operator_document_annexes: Operator document annexes  #g
-        operator_document_created_at: Operator document created at  #g
-        operator_document_updated_at: Operator document updated at  #g
+        operator_document_annexes: Producer document annexes
+        operator_document_created_at: Producer document created at
+        operator_document_updated_at: Producer document updated at
         public: Public  #g
         reason: Reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1038,40 +1167,28 @@ en:
         annex_documents: Annex documents  #g
         deleted_at: Deleted at  #g
         document_file: :activerecord.models.document_file  #g
-        expire_date: expire_date  #g
         fmu: :activerecord.models.fmu  #g
         notifications: Notifications  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Operator document annexes  #g
-        public: public  #g
-        reason: reason  #g
+        operator_document_annexes: Producer document annexes
         required_operator_document: :activerecord.models.required_operator_document  #g
         required_operator_document_fmu: :activerecord.models.required_operator_document_fmu  #g
-        response_date: response_date  #g
-        source: source  #g
-        source_info: source_info  #g
-        start_date: start_date  #g
         status: Status  #g
         uploaded_by: Uploaded by  #g
         user: :activerecord.models.user  #g
 
       operator_document_fmu_history:
         annex_documents: Annex documents  #g
-        deleted_at: deleted_at  #g
         document_file: :activerecord.models.document_file  #g
         expire_date: Expire date  #g
         fmu: :activerecord.models.fmu  #g
         operator: :activerecord.models.operator  #g
         operator_document: :activerecord.models.operator_document  #g
-        operator_document_annexes: Operator document annexes  #g
-        operator_document_created_at: Operator document created at  #g
-        operator_document_updated_at: Operator document updated at  #g
-        public: public  #g
+        operator_document_annexes: Producer document annexes
+        operator_document_created_at: Producer document created at
+        operator_document_updated_at: Producer document updated at
         reason: Reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
-        response_date: response_date  #g
-        source: source  #g
-        source_info: source_info  #g
         start_date: Start date  #g
         status: Status  #g
         uploaded_by: Uploaded by  #g
@@ -1085,9 +1202,9 @@ en:
         fmu: :activerecord.models.fmu  #g
         operator: :activerecord.models.operator  #g
         operator_document: :activerecord.models.operator_document  #g
-        operator_document_annexes: Operator document annexes  #g
-        operator_document_created_at: Operator document created at  #g
-        operator_document_updated_at: Operator document updated at  #g
+        operator_document_annexes: Producer document annexes
+        operator_document_created_at: Producer document created at
+        operator_document_updated_at: Producer document updated at
         public: Public  #g
         reason: Reason  #g
         required_operator_document: :activerecord.models.required_operator_document  #g
@@ -1098,12 +1215,22 @@ en:
         status: Status  #g
         uploaded_by: Uploaded by  #g
         user: :activerecord.models.user  #g
+        statuses: :activerecord.enums.operator_document.statuses
+        uploaded_bies:
+          operator: "Producer"
+          monitor: "Monitor"
+          admin: "Admin"
+          other: "Other"
+        sources:
+          company: "Company"
+          forest_atlas: "Forest Atlas"
+          other_source: "Other source"
 
       operator_document_statistic:
         country: :activerecord.models.country  #g
         date: Date  #g
         document_type: Document type  #g
-        fmu_forest_type: Fmu forest type  #g
+        fmu_forest_type: FMU forest type  #g
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_and_expired_count: Valid & Expired
         not_provided_count: Not Provided
@@ -1117,7 +1244,7 @@ en:
         event: Event  #g
         item: :activerecord.models.item  #g
         item_type: Item type  #g
-        locale: Locale  #g
+        locale: "Language"
         object: Object  #g
         object_changes: Object changes  #g
         whodunnit: Whodunnit  #g
@@ -1135,7 +1262,7 @@ en:
         geojson: Geojson  #g
         geometry: Geometry  #g
         name: Name  #g
-        wdpa_pid: WDPA pid  #g
+        wdpa_pid: "WDPA ID"
 
       required_gov_document:
         country: :activerecord.models.country  #g
@@ -1144,9 +1271,13 @@ en:
         gov_documents: Gov documents  #g
         required_gov_document_group: :activerecord.models.required_gov_document_group  #g
         translations: Translations  #g
-        valid_period: Valid period  #g
+        valid_period: "Validity (days)"
         versions: Versions  #g
         explanation: Explanation  #g
+        document_types:
+          file: "File"
+          link: "Link"
+          stats: "Statistics"
 
       required_gov_document/translation:
         explanation: :active_record.attributes.required_gov_document.explanation
@@ -1161,12 +1292,12 @@ en:
         country: :activerecord.models.country  #g
         deleted_at: Deleted at  #g
         forest_types: Forest types  #g
-        operator_document_countries: Operator document countries  #g
-        operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document fmu histories  #g
-        operator_document_fmus: Operator document fmus  #g
-        operator_document_histories: Operator document histories  #g
-        operator_documents: Operator documents  #g
+        operator_document_countries: Producer document countries
+        operator_document_country_histories: Producer document country histories
+        operator_document_fmu_histories: Producer document FMU histories
+        operator_document_fmus: Producer document FMUs
+        operator_document_histories: Producer document histories
+        operator_documents: Producer documents
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_period: Valid period  #g
         explanation: Explanation  #g
@@ -1179,12 +1310,12 @@ en:
         country: :activerecord.models.country  #g
         deleted_at: Deleted at  #g
         forest_types: Forest types  #g
-        operator_document_countries: Operator document countries  #g
-        operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document fmu histories  #g
-        operator_document_fmus: Operator document fmus  #g
-        operator_document_histories: Operator document histories  #g
-        operator_documents: Operator documents  #g
+        operator_document_countries: Producer document countries
+        operator_document_country_histories: Producer document country histories
+        operator_document_fmu_histories: Producer document FMU histories
+        operator_document_fmus: Producer document FMUs
+        operator_document_histories: Producer document histories
+        operator_documents: Producer documents
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_period: Valid period  #g
 
@@ -1194,19 +1325,19 @@ en:
         deleted_at: Deleted at  #g
         forest_types: Forest types  #g
         name: Name  #g
-        operator_document_countries: Operator document countries  #g
-        operator_document_country_histories: Operator document country histories  #g
-        operator_document_fmu_histories: Operator document fmu histories  #g
-        operator_document_fmus: Operator document fmus  #g
-        operator_document_histories: Operator document histories  #g
-        operator_documents: Operator documents  #g
+        operator_document_countries: Producer document countries
+        operator_document_country_histories: Producer document country histories
+        operator_document_fmu_histories: Producer document FMU histories
+        operator_document_fmus: Producer document FMUs
+        operator_document_histories: Producer document histories
+        operator_documents: Producer documents
         required_operator_document_group: :activerecord.models.required_operator_document_group  #g
         valid_period: Valid period  #g
 
       required_operator_document_group:
-        required_operator_document_countries: Required operator document countries  #g
-        required_operator_document_fmus: Required operator document fmus  #g
-        required_operator_documents: Required operator documents  #g
+        required_operator_document_countries: Required producer document countries
+        required_operator_document_fmus: Required producer document FMUs
+        required_operator_documents: Required producer documents
 
       required_operator_document_group/translation:
         name: :active_record.attributes.required_operator_document_group.name
@@ -1214,8 +1345,8 @@ en:
       sawmill:
         geojson: Geojson  #g
         is_active: Is active  #g
-        lat: Lat  #g
-        lng: Lng  #g
+        lat: "Latitude"
+        lng: "Longitude"
         name: Name  #g
         operator: :activerecord.models.operator  #g
 
@@ -1224,7 +1355,7 @@ en:
         country: Country  #g
         current: Current  #g
         date: Date  #g
-        fmu: Fmu  #g
+        fmu: "FMU"
         operator: :activerecord.models.operator  #g
         summary_private: Summary private  #g
         summary_public: Summary public  #g
@@ -1233,7 +1364,7 @@ en:
       score_operator_observation:
         current: Current  #g
         date: Date  #g
-        obs_per_visit: Obs per visit  #g
+        obs_per_visit: "Observations per visit"
         operator: :activerecord.models.operator  #g
         score: Score  #g
 
@@ -1276,6 +1407,9 @@ en:
         observations: Observations  #g
         severities: Severities  #g
         subcategory_type: Subcategory type  #g
+        subcategory_types:
+          operator: "Producer"
+          government: "Government"
 
       uploaded_document:
         author: Author  #g
@@ -1293,15 +1427,15 @@ en:
         is_active: Is active  #g
         last_sign_in_at: Last sign in at  #g
         last_sign_in_ip: Last sign in ip  #g
-        locale: Locale  #g
-        managed_observers: Managed observers  #g
+        locale: "Language"
+        managed_observers: Managed monitors
         responsible_for_countries: Responsible for countries
-        observation_documents: Observation documents  #g
+        observation_documents: "Evidence"
         observation_reports: Observation reports  #g
         observations: Observations  #g
         observer: :activerecord.models.observer  #g
         operator: :activerecord.models.operator  #g
-        operator_document_annexes: Operator document annexes  #g
+        operator_document_annexes: Producer document annexes
         permissions_accepted: Permissions accepted  #g
         permissions_request: Permissions request  #g
         remember_created_at: Remember created at  #g
@@ -1313,6 +1447,15 @@ en:
         permissions: Permissions  #g
         user: :activerecord.models.user  #g
         user_role: User role  #g
+        user_roles:
+          user: "User"
+          operator: "Producer"
+          ngo: "NGO"
+          ngo_manager: "NGO manager"
+          bo_manager: "Backoffice manager"
+          admin: "Admin"
+          government: "Government"
+          holding: "Holding"
     enums:
       observation_report:
         mission_types:
@@ -1334,10 +1477,22 @@ en:
           Published (not modified): "Published (not modified)"
           Published (modified): "Published (modified)"
       operator_document:
+        statuses:
+          doc_not_provided: "Not provided"
+          doc_pending: "Pending"
+          doc_invalid: "Invalid"
+          doc_valid: "Valid"
+          doc_expired: "Expired"
+          doc_not_required: "Not required"
+          doc_pending_non_applicable: "Pending (non applicable)"
         types:
           name: 'Document Type'
           fmu: 'FMU'
           country: 'Country'
+      required_operator_document:
+        types:
+          country: "Country-specific"
+          fmu: "FMU-specific"
 
     errors:
       messages:
@@ -1597,7 +1752,7 @@ en:
     admin: 'Admin'
     ngo: 'NGO'
     user: 'User'
-    operator: 'Operator'
+    operator: 'Producer'
     add_other_domain: 'Add a new domain'
     no_entries: 'No entries'
     select_file: 'Select file'
@@ -1620,11 +1775,11 @@ en:
     observations: 'Observations'
     species: 'Species'
     administration: 'Admin'
-    operators: 'Operators'
+    operators: 'Producers'
     observers: 'Monitors'
     laws: 'Laws'
     governments: 'Governments'
-    annex_operators: 'Annex (operators)'
+    annex_operators: 'Annex (producers)'
     annex_governances: 'Annex (governance)'
 
   users:
@@ -1648,7 +1803,7 @@ en:
     species: 'Species'
 
   operators:
-    operators: 'Operators'
+    operators: 'Producers'
 
   observers:
     observers: 'Monitors'
@@ -1660,10 +1815,10 @@ en:
     laws: 'Laws'
 
   governments:
-    governments: 'Governments'
+    governments: "Government entities"
 
   annex_operators:
-    annex_operators: 'Annex (operators)'
+    annex_operators: 'Annex (producers)'
 
   annex_governances:
     annex_governances: 'Annex (governance)'
@@ -1704,6 +1859,13 @@ en:
     : "PalmOil"
     ? "Trader"
     : "Trader"
+    "Logging company": "Logging company"
+    "Community forest": "Community forest"
+    Estate: "Estate"
+    "Industrial agriculture": "Industrial agriculture"
+    "Mining company": "Mining company"
+    Other: "Other"
+    Unknown: "Unknown"
 
   operator_documents:
     qc_form:
@@ -1714,7 +1876,7 @@ en:
         doc_valid: "Approve document"
     filters:
       country: 'Country'
-      fmu: 'Fmu'
+      fmu: 'FMU'
       doc_not_provided: 'Not Provided Document'
       doc_expired: 'Expired Document '
       doc_valid: 'Valid Document'
@@ -1733,7 +1895,7 @@ en:
     ccf: 'Forest Concession Contracts'
 
   filters:
-    operator: 'Operator'
+    operator: 'Producer'
     governance: 'Governance'
     unknown: 'Unknown'
     low: 'Low'
@@ -1757,3 +1919,9 @@ en:
     ja: 'Japanese'
     ko: 'Korean'
     vi: 'Vietnamese'
+  organization_types:
+    NGO: "NGO"
+    Academic: "Academic"
+    "Research Institute": "Research institute"
+    "Private Company": "Private company"
+    Other: "Other"

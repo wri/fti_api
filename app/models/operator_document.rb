@@ -27,6 +27,10 @@
 #
 
 class OperatorDocument < ApplicationRecord
+  include CountryOrFmuType
+
+  STI_TYPES = %w[OperatorDocumentCountry OperatorDocumentFmu].freeze
+
   has_paper_trail
   acts_as_paranoid
 

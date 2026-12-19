@@ -2,24 +2,25 @@
 #
 # Table name: operators
 #
-#  id                :integer          not null, primary key
-#  operator_type     :string
-#  country_id        :integer
-#  created_at        :datetime         not null
-#  updated_at        :datetime         not null
-#  is_active         :boolean          default(TRUE), not null
-#  logo              :string
-#  operator_id       :string
-#  fa_id             :string
-#  address           :string
-#  website           :string
-#  approved          :boolean          default(TRUE), not null
-#  holding_id        :integer
-#  country_doc_rank  :integer
-#  country_operators :integer
-#  name              :string
-#  details           :string
-#  slug              :string
+#  id                      :integer          not null, primary key
+#  operator_type           :string
+#  country_id              :integer
+#  created_at              :datetime         not null
+#  updated_at              :datetime         not null
+#  is_active               :boolean          default(TRUE), not null
+#  logo                    :string
+#  operator_id             :string
+#  fa_id                   :string
+#  address                 :string
+#  website                 :string
+#  approved                :boolean          default(TRUE), not null
+#  holding_id              :integer
+#  country_doc_rank        :integer
+#  country_operators       :integer
+#  name                    :string
+#  slug                    :string
+#  details                 :string
+#  details_translated_from :string
 #
 
 FactoryBot.define do

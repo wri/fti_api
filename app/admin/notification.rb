@@ -5,6 +5,8 @@ ActiveAdmin.register Notification do
 
   menu false
 
+  config.batch_actions = true
+
   scope :newly_created
   scope :seen
   scope :dismissed
@@ -13,7 +15,7 @@ ActiveAdmin.register Notification do
   filter :notification_group
   filter :operator_document_operator_id,
     as: :select,
-    label: "Operator",
+    label: proc { Operator.model_name.human },
     collection: -> { Operator.order(:name) }
   filter :user
   filter :last_displayed_at

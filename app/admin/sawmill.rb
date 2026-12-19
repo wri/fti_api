@@ -19,12 +19,12 @@ ActiveAdmin.register Sawmill do
     column :is_active
     column :name
     column :operator, sortable: :name
-    column "Latitude", :lat
-    column "Longitude", :lng
-    column("Actions") do |sawmill|
+    column :lat
+    column :lng
+    column(I18n.t("active_admin.shared.actions")) do |sawmill|
       unless sawmill.is_active
         a I18n.t("shared.activate"), href: activate_admin_sawmill_path(sawmill),
-          "data-method": :put, "data-confirm": "Are you sure you want to ACTIVATE the sawmill #{sawmill.name}?"
+          "data-method": :put, "data-confirm": I18n.t("active_admin.sawmills_page.confirm_activate", name: sawmill.name)
       end
     end
 
@@ -42,11 +42,11 @@ ActiveAdmin.register Sawmill do
   form do |f|
     edit = !f.object.new_record?
     f.semantic_errors(*f.object.errors.attribute_names)
-    f.inputs "Sawmill Details" do
+    f.inputs I18n.t("active_admin.details", model: f.object.class.model_name.human) do
       f.input :operator, input_html: {disabled: edit}
       f.input :name
-      f.input :lat, label: "Latitude"
-      f.input :lng, label: "Longitude"
+      f.input :lat
+      f.input :lng
       f.input :is_active
     end
     f.actions

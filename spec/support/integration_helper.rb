@@ -24,7 +24,7 @@ module IntegrationHelper
   end
 
   def parsed_body
-    Oj.load(response.body, symbol_keys: true)
+    JSON.parse(response.body, symbolize_names: true)
   end
 
   def extract_operator_document_id

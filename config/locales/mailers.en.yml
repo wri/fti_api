@@ -118,7 +118,7 @@ en:
       paragraph1: A new %{user_role} user has been created through the portal and needs to be approved.
       paragraph2: "To review the profile and activate the account, go to: %{link}"
     operator_created:
-      subject: New operator created
-      paragraph1: A new operator has been created through the portal and needs to be approved.
+      subject: New producer created
+      paragraph1: A new producer has been created through the portal and needs to be approved.
       paragraph2: "To review the profile and activate the account, go to: %{link}"
 

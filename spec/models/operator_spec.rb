@@ -2,24 +2,25 @@
 #
 # Table name: operators
 #
-#  id                :integer          not null, primary key
-#  operator_type     :string
-#  country_id        :integer
-#  created_at        :datetime         not null
-#  updated_at        :datetime         not null
-#  is_active         :boolean          default(TRUE), not null
-#  logo              :string
-#  operator_id       :string
-#  fa_id             :string
-#  address           :string
-#  website           :string
-#  approved          :boolean          default(TRUE), not null
-#  holding_id        :integer
-#  country_doc_rank  :integer
-#  country_operators :integer
-#  name              :string
-#  details           :string
-#  slug              :string
+#  id                      :integer          not null, primary key
+#  operator_type           :string
+#  country_id              :integer
+#  created_at              :datetime         not null
+#  updated_at              :datetime         not null
+#  is_active               :boolean          default(TRUE), not null
+#  logo                    :string
+#  operator_id             :string
+#  fa_id                   :string
+#  address                 :string
+#  website                 :string
+#  approved                :boolean          default(TRUE), not null
+#  holding_id              :integer
+#  country_doc_rank        :integer
+#  country_operators       :integer
+#  name                    :string
+#  slug                    :string
+#  details                 :string
+#  details_translated_from :string
 #
 
 require "rails_helper"
@@ -337,11 +338,11 @@ RSpec.describe Operator, type: :model do
     end
 
     describe "#translated_types" do
-      it "return translated operator types" do
-        translated_types = Operator.types.map do |t|
-          [I18n.t("operator_types.#{t}", default: t), t.camelize]
+      it "returns translated labels with the stored values" do
+        I18n.with_locale(:fr) do
+          expect(Operator.translated_types.map(&:last)).to eq(Operator.types)
+          expect(Operator.translated_types).to include(["Entreprise forestière", "Logging company"])
         end
-        expect(Operator.translated_types).to eql(translated_types)
       end
     end
 

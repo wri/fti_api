@@ -6,6 +6,7 @@ ActiveAdmin.register OperatorDocument do
 
   menu false
   config.sort_order = "updated_at_desc"
+  config.batch_actions = true
 
   active_admin_paranoia
 
@@ -21,14 +22,14 @@ ActiveAdmin.register OperatorDocument do
 
   # Here we're updating the documents one by one to make sure the callbacks to
   # create a new version and to change the last modified (and the author) are called
-  batch_action :make_private, confirm: I18n.t("active_admin.operator_documents_page.confirm_private") do |ids|
+  batch_action :make_private, confirm: proc { I18n.t("active_admin.operator_documents_page.confirm_private") } do |ids|
     batch_action_collection.find(ids).each do |doc|
       doc.update(public: false)
     end
     redirect_to collection_path, notice: I18n.t("active_admin.operator_documents_page.private_confirmed")
   end
 
-  batch_action :make_public, confirm: I18n.t("active_admin.operator_documents_page.confirm_public") do |ids|
+  batch_action :make_public, confirm: proc { I18n.t("active_admin.operator_documents_page.confirm_public") } do |ids|
     batch_action_collection.find(ids).each do |doc|
       doc.update(public: true)
     end
@@ -36,7 +37,7 @@ ActiveAdmin.register OperatorDocument do
   end
 
   batch_action :set_source_by_company,
-    confirm: I18n.t("active_admin.operator_documents_page.confirm_company") do |ids|
+    confirm: proc { I18n.t("active_admin.operator_documents_page.confirm_company") } do |ids|
     batch_action_collection.find(ids).each do |doc|
       doc.update(source: OperatorDocument.sources[:company])
     end
@@ -44,7 +45,7 @@ ActiveAdmin.register OperatorDocument do
   end
 
   batch_action :set_source_by_forest_atlas,
-    confirm: I18n.t("active_admin.operator_documents_page.confirm_fa") do |ids|
+    confirm: proc { I18n.t("active_admin.operator_documents_page.confirm_fa") } do |ids|
     batch_action_collection.find(ids).each do |doc|
       doc.update(source: OperatorDocument.sources[:forest_atlas])
     end
@@ -52,7 +53,7 @@ ActiveAdmin.register OperatorDocument do
   end
 
   batch_action :set_source_by_other,
-    confirm: I18n.t("active_admin.operator_documents_page.confirm_other") do |ids|
+    confirm: proc { I18n.t("active_admin.operator_documents_page.confirm_other") } do |ids|
     batch_action_collection.find(ids).each do |doc|
       doc.update(source: OperatorDocument.sources[:other_source])
     end
@@ -153,34 +154,30 @@ ActiveAdmin.register OperatorDocument do
     column I18n.t("active_admin.operator_documents_page.annexes") do |o|
       links = []
       o.operator_document_annexes.each { |a| links << a.name }
-      safe_join(links, " ")
+      safe_join(links, ", ")
     end
     column :reason
     column :response_date
   end
+
+  column_picker
 
   index do
     selectable_column
     column :public
     tag_column :status, &:detailed_status
     column :id
-    column I18n.t("activerecord.models.country.one") do |od|
+    column I18n.t("activerecord.models.country.one"), class: "col-country" do |od|
       od.required_operator_document.country
     end
-    column I18n.t("active_admin.operator_documents_page.required"), :required_operator_document, sortable: "required_operator_document_id" do |od|
+    column I18n.t("active_admin.operator_documents_page.required"), :required_operator_document, sortable: "required_operator_document_id", class: "col-required_operator_document" do |od|
       if od.required_operator_document.present?
         link_to od.required_operator_document.name, admin_required_operator_document_path(od.required_operator_document)
       else
         RequiredOperatorDocument.unscoped.find(od.required_operator_document_id).name
       end
     end
-    column :Type, sortable: false do |od|
-      if od.required_operator_document.present?
-        (od.required_operator_document.type == "RequiredOperatorDocumentFmu") ? "Fmu" : "Operator"
-      else
-        RequiredOperatorDocument.unscoped.find(od.required_operator_document_id).type
-      end
-    end
+    column(:type, sortable: false) { |od| OperatorDocument.type_label(od.type) }
     column :operator, sortable: "operator_id"
     column :fmu, sortable: "fmu_id" do |od|
       if od.fmu.present?
@@ -189,7 +186,7 @@ ActiveAdmin.register OperatorDocument do
         Fmu.unscoped.find(od.fmu_id).name
       end
     end
-    column I18n.t("active_admin.operator_documents_page.legal_category") do |od|
+    column I18n.t("active_admin.operator_documents_page.legal_category"), class: "col-legal_category" do |od|
       if od.required_operator_document.present?
         od.required_operator_document.required_operator_document_group.name
       else
@@ -203,17 +200,17 @@ ActiveAdmin.register OperatorDocument do
     column :created_at
     column :uploaded_by
     column :source
-    column I18n.t("active_admin.operator_documents_page.attachment") do |od|
+    column I18n.t("active_admin.operator_documents_page.attachment"), class: "col-attachment" do |od|
       if od&.document_file&.attachment
         link_to od.document_file.attachment.identifier, od.document_file.attachment.url
       elsif od.reason.present?
         I18n.t("active_admin.operator_documents_page.non_applicable")
       end
     end
-    column I18n.t("active_admin.operator_documents_page.annexes") do |od|
+    column I18n.t("active_admin.operator_documents_page.annexes"), class: "col-annexes" do |od|
       links = []
       od.operator_document_annexes.each { |a| links << link_to(a.id, admin_operator_document_annex_path(a)) }
-      safe_join(links, " ")
+      safe_join(links, ", ")
     end
     column :admin_comment
     column :reason
@@ -240,9 +237,9 @@ ActiveAdmin.register OperatorDocument do
     collection: -> { RequiredOperatorDocument.with_generic.includes(country: :translations).order(:country_id, :name).map { |r| [r.name_with_country, r.id] } }
   filter :operator, as: :select, collection: -> { Operator.by_name_asc }
   filter :fmu, as: :select, label: -> { I18n.t("activerecord.models.fmu.other") }, collection: -> { Fmu.by_name_asc }
-  filter :status, as: :select, collection: -> { OperatorDocument.statuses.transform_keys(&:humanize) }
-  filter :type, as: :select
-  filter :source, as: :select, collection: -> { OperatorDocument.sources.transform_keys(&:humanize) }
+  filter :status, as: :select, collection: -> { OperatorDocument.human_enum_options(:status, database_values: true) }
+  filter :type, as: :select, collection: -> { OperatorDocument.type_options }
+  filter :source, as: :select, collection: -> { OperatorDocument.human_enum_options(:source, database_values: true) }
   filter :updated_at
 
   dependent_filters do
@@ -264,11 +261,11 @@ ActiveAdmin.register OperatorDocument do
     f.inputs I18n.t("active_admin.operator_documents_page.details") do
       f.input :required_operator_document, input_html: {disabled: true}
       f.input :operator, input_html: {disabled: true}
-      f.input :type, input_html: {disabled: true}
-      f.input :uploaded_by, default: OperatorDocument.uploaded_bies[:admin]
-      f.input :source
+      f.input :type, as: :select, collection: OperatorDocument.type_options, include_blank: false, input_html: {disabled: true}
+      f.input :uploaded_by, default: OperatorDocument.uploaded_bies[:admin], collection: OperatorDocument.human_enum_options(:uploaded_by)
+      f.input :source, collection: OperatorDocument.human_enum_options(:source)
       f.input :source_info
-      f.input :status, include_blank: false
+      f.input :status, include_blank: false, collection: OperatorDocument.human_enum_options(:status)
       f.input :admin_comment
       f.input :public
       f.inputs for: [:document_file_attributes, f.object.document_file || DocumentFile.new] do |df|
