@@ -906,7 +906,7 @@ en:
         governments_observations: Governments observations  #g
         hidden: Hidden  #g
         is_active: Is active  #g
-        is_physical_place: "Did this observation occur at a physical place?"
+        is_physical_place: "Did this observation occur in a physical place?"
         lat: "Latitude"
         law: "Illegality as written by law"
         lng: "Longitude"
@@ -922,7 +922,7 @@ en:
         observers: Monitors
         operator: :activerecord.models.operator  #g
         publication_date: Publication date  #g
-        pv: "Citation"
+        pv: "Citation/Fine"
         relevant_operators: Relevant producers
         severity: :activerecord.models.severity  #g
         species: Species  #g
