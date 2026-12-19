@@ -887,7 +887,7 @@ fr:
         evidence_type: Type de preuve  #g
         fmu: :activerecord.models.fmu  #g
         non_concession_activity: "L'exploitant mène des activités dans une concession attribuée à un autre exploitant"
-        governments: "Entités de l'administration"
+        governments: "Entités gouvernementales"
         governments_observations: "Observations des administrations"
         hidden: Invisible  #g
         is_active: Actif ? #g
@@ -896,7 +896,7 @@ fr:
         law: "Infraction telle que nommée dans la loi"
         lng: "Longitude"
         location_accuracy: Précision de localisation  #g
-        location_information: "Information de localisation"
+        location_information: "Informations relatives à la localisation"
         modified_user: "Dernière modification par"
         monitor_comment: "Commentaire de l'observateur"
         observation_documents: "Preuves"
@@ -1800,7 +1800,7 @@ fr:
     laws: 'Lois'
 
   governments:
-    governments: "Entités de l'administration"
+    governments: "Entités gouvernementales"
 
   annex_operators:
     annex_operators: 'Annexe (exploitants)'
