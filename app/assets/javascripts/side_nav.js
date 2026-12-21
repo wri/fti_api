@@ -21,7 +21,8 @@ $(function() {
   function setDrawerOpen(open) {
     header.classList.toggle('is-nav-open', open);
     syncExpanded();
-    if (open) sideNav.querySelector('.is-current, summary')?.focus();
+    const focusTarget = open && sideNav.querySelector('.is-current, summary');
+    if (focusTarget) focusTarget.focus();
   }
 
   function setCollapsed(collapsed) {

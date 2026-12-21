@@ -67,7 +67,8 @@ $(function() {
     }
 
     if (field.matches('.select_and_search')) {
-      const value = inputs.find(input => input.tagName === 'INPUT')?.value.trim();
+      const textInput = inputs.find(input => input.tagName === 'INPUT');
+      const value = textInput && textInput.value.trim();
       if (!value) return null;
       const predicate = field.querySelector('select:not([name^="q["])');
       return predicate && predicate.selectedIndex > 0 ? `${predicate.selectedOptions[0].text.trim().toLowerCase()} ${value}` : value;
@@ -109,7 +110,8 @@ $(function() {
   const chips = document.createElement('div');
   chips.className = 'active-filters';
   applied.forEach(({ field, value }) => {
-    const label = field.querySelector('label')?.textContent.trim() || '';
+    const fieldLabel = field.querySelector('label');
+    const label = fieldLabel ? fieldLabel.textContent.trim() : '';
     const chip = document.createElement('span');
     chip.className = 'active-filter';
 
