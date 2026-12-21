@@ -187,6 +187,9 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
           text_node link_to(t("locales.#{locale}"), admin_dashboard_change_language_path(locale: locale), method: :post,
             class: ("is-current" if current), "aria-current": ("true" if current))
         end
+        if helpers.admin_design_switchable?
+          text_node link_to(t("active_admin.admin_design.use_classic"), "#", class: "user-menu__design", "data-admin-design": "classic")
+        end
         text_node link_to(icon(:logout) + t("active_admin.menu.logout"), destroy_user_session_path, class: "logout")
       end
     end

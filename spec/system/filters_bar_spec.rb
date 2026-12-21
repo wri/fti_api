@@ -4,7 +4,11 @@ RSpec.describe "Admin: index filters bar", type: :system do
   let(:admin) { create(:admin) }
   let!(:ngo) { create(:ngo) }
 
-  before { sign_in admin }
+  before do
+    sign_in admin
+    visit "/admin"
+    page.execute_script("document.cookie = '#{AdminDesignHelper::ADMIN_DESIGN_COOKIE}=sidebar; path=/admin'")
+  end
 
   it "keeps the main filters in a row and the rest in a drawer, showing the ones applied from it as chips" do
     visit "/admin/users"
