@@ -1,0 +1,403 @@
+// .ActiveAdmin Add-ons
+// ..Colors to enums
+
+// Observations
+$created-color: #c5e3ed;
+$ready-for-qc-color: #08a1cc;
+$qc-in-progress-color: #112ead;
+$needs-revision-color: #8a333a;
+$ready-for-publication-color: #7eb378;
+$published-no-comments-color: #0b6301;
+$published-not-modified-color: #77801b;
+$published-modified-color: #256103;
+
+// Documents
+$pending-color: #FF9900;
+$rejected-color: #FF0000;
+$approved-color: #08A510;
+$expired-color: #772222;
+$not-required-color: #AA8888;
+$to-be-reviewed: #99AA99;
+
+@mixin status-color($c) {
+  background: $c;
+}
+
+.status_tag {
+  &.under_revision { @include status-color($pending-color); }
+  &.rejected { @include status-color($rejected-color); }
+  &.approved { @include status-color($approved-color); }
+  &.doc_pending { @include status-color($pending-color); }
+  &.doc_pending_non_applicable { @include status-color($pending-color); }
+  &.doc_invalid { @include status-color($rejected-color); }
+  &.doc_valid { @include status-color($approved-color); }
+  &.doc_expired { @include status-color($expired-color); }
+  &.doc_not_required { @include status-color($not-required-color); }
+  &.ready_for_revision { @include status-color($to-be-reviewed); }
+
+  // Observations
+  &.created { @include status-color($created-color); }
+  &.ready_for_qc1 { @include status-color($ready-for-qc-color); }
+  &.ready_for_qc2 { @include status-color($ready-for-qc-color); }
+  &.qc1_in_progress { @include status-color($qc-in-progress-color); }
+  &.qc2_in_progress { @include status-color($qc-in-progress-color); }
+  &.needs_revision { @include status-color($needs-revision-color); }
+  &.ready_for_publication { @include status-color($ready-for-publication-color); }
+  &.published\(no_comments\) { @include status-color($published-no-comments-color); }
+  &.published\(not_modified\) { @include status-color($published-not-modified-color); }
+  &.published\(modified\) { @include status-color($published_modified-color); }
+}
+
+// fix issue with top margin in panel title
+.panel > h3 {
+  margin-top: 0;
+}
+
+// To increase the width of observations-details
+.col-details {
+  min-width: 500px;
+}
+
+// Deploy buttons
+form input.deploy-button {
+  font-size: 1.5em;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-control-checkbox {
+  margin: 0 0 5px;
+
+  label {
+    margin: 0 0 0 4px;
+  }
+}
+
+.index_as_table {
+  font-size: 12px !important;
+}
+
+table {
+  tr.highlight {
+    td {
+      background-color: lighten( $pending-color, 35% ) !important;
+    }
+  }
+}
+
+body.active_admin {
+  #sidebar {
+    .filter_numeric_range {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+
+      label {
+        width: 100%;
+      }
+
+      input {
+        width: 36%;
+      }
+      .separator {
+        display: inline-block;
+        text-align: center;
+        width: 12px;
+      }
+    }
+  }
+
+  .breadcrumb {
+    font-size: 1.1em;
+  }
+
+  .form-input-hint {
+    font-size: 0.95em;
+    font-style: italic;
+    color: #666;
+    margin: 0.5em 0 0 20%;
+  }
+
+  .input.radio {
+    fieldset.choices {
+      legend {
+        width: unset;
+        border-bottom: unset;
+      }
+
+      .choice {
+        .field_with_errors {
+          display: inline-block;
+        }
+      }
+    }
+  }
+
+  // fixing max width issues with long select2 fields in the form
+  form fieldset.inputs {
+    min-width: 0;
+  }
+
+  form .inputs ol {
+    max-width: 100%;
+  }
+}
+
+.select2-container--default .select2-results__option[aria-disabled=true] {
+  display: none;
+}
+
+// trying to revert this https://github.com/activeadmin/activeadmin/commit/7dd9bc89716603ba602985baf720c7d4623fbe07
+#title_bar {
+  box-sizing: border-box;
+}
+
+.filter_date_range {
+  input[type=text] {
+    box-sizing: border-box;
+  }
+}
+
+.ui-datepicker-header {
+  width: 147px !important;
+}
+
+.xdsoft_datetimepicker * {
+  box-sizing: border-box !important;
+}
+
+.fmu_certificates_sidebar {
+  .attributes_table table {
+    th {
+      width: auto;
+      font-size: 12px;
+    }
+
+    td {
+      text-align: right;
+      padding-left: 5px;
+      font-size: 12px;
+    }
+  }
+}
+
+.checkboxes_label {
+  position: absolute;
+  label {
+    padding: 0 !important;
+  }
+}
+
+// Dependent filters
+#dependent_filters_sidebar_section {
+  display: none;
+}
+
+dialog {
+  border: 0;
+  border-radius: $radius-lg;
+  outline: none;
+  padding: 0;
+  box-shadow: 0 24px 48px -12px rgba(16, 24, 40, 0.18);
+
+  header {
+    display: flex;
+    background-color: $surface;
+    border-bottom: 1px solid $border-color;
+    color: $gray-900;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 12px 12px 20px;
+
+    > strong {
+      font-size: 15px;
+      font-weight: 600;
+      margin-right: 20px;
+    }
+
+    .close-dialog-button,
+    .close-dialog-button:not(.disabled):hover,
+    .close-dialog-button:not(.disabled):active {
+      align-items: center;
+      background: transparent;
+      border: 0;
+      border-radius: $radius-sm;
+      box-shadow: none;
+      color: $gray-500;
+      cursor: pointer;
+      display: inline-flex;
+      flex-shrink: 0;
+      height: 32px;
+      justify-content: center;
+      margin: 0 0 0 auto;
+      padding: 0;
+      width: 32px;
+    }
+
+    .close-dialog-button:not(.disabled):hover {
+      background: $gray-100;
+      color: $gray-900;
+    }
+
+    .close-dialog-button:focus-visible {
+      box-shadow: $focus-ring;
+      outline: none;
+    }
+  }
+
+  > div {
+    outline: none;
+    padding: 16px 20px;
+
+    max-height: 80vh;
+    max-width: 70vw;
+    overflow-y: auto;
+  }
+}
+
+dialog::backdrop {
+  backdrop-filter: blur(2px);
+}
+
+// versionate dialog
+dialog.version_history {
+  > div {
+    padding: 0px;
+  }
+
+  // Table and sticky header both sit 1px up, hiding the collapsed top border that left a gap while scrolling
+  table {
+    border-top: 0;
+    margin-top: -1px;
+    margin-bottom: 0px;
+
+    thead {
+      position: sticky;
+      top: -1px;
+      z-index: 1;
+
+      th {
+        background: $gray-50;
+      }
+    }
+
+    tr.odd td {
+      background: unset;
+    }
+  }
+}
+
+// Translated row styles
+.translated-attribute {
+  .translation-content {
+    margin-bottom: 8px;
+
+    .empty {
+      color: #999;
+      font-style: italic;
+    }
+  }
+
+  .translation-links {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+
+    .translation-link {
+      cursor: pointer;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background-color: #f0f0f0;
+      color: #666;
+      text-decoration: none;
+
+      &:hover {
+        background-color: #e0e0e0;
+      }
+
+      &.active {
+        background-color: $skinHeaderBck;
+        color: #fff;
+      }
+    }
+  }
+}
+
+// Version history table
+.index_table ins { background: #d4fcbc; text-decoration: none; }
+.index_table del { background: #fbb6c2; text-decoration: line-through; }
+
+.vh-container {
+  &[data-vh-mode="diff"] .vh-oldnew { display: none; }
+  &[data-vh-mode="oldnew"] .vh-diff { display: none; }
+
+  .vh-old { color: #c0392b; }
+  .vh-new { color: #27ae60; }
+
+  .vh-toggle {
+    // display: inline-block;
+    float: right;
+    font-weight: normal;
+    margin-left: 60px;
+
+    .vh-view-mode {
+      font-weight: bold;
+      margin-right: 5px;
+    }
+
+    a {
+      color: #999;
+      text-decoration: none;
+      display: inline-block !important;
+
+      &.active {
+        color: inherit;
+        font-weight: bold;
+      }
+    }
+  }
+}
+.vertical-form {
+  .input {
+    width: 100%;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+
+    label, textarea, input, select {
+      width: unset;
+    }
+
+    p.inline-errors, p.inline-hints {
+      margin: 0;
+    }
+  }
+}
+
+dialog .vertical-form {
+  .inputs {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: 0;
+    }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0;
+
+    input, a {
+      margin: 0;
+    }
+  }
+}
+

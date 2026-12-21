@@ -1,0 +1,18 @@
+// The classic admin design, top menu and filters in the sidebar (AdminDesignHelper); active_admin.scss is the sidebar design
+@import "admin_theme/fonts";
+@import "admin_theme/variables";
+
+@import 'activeadmin_addons/all';
+@import 'active_admin/active_admin_globalize';
+
+@import "active_admin/mixins";
+@import "admin_theme/mixins";
+@import "active_admin/base";
+
+@import "admin_theme/classic/header";
+@import "admin_theme/classic/components";
+@import "admin_theme/classic/global_search";
+@import "helpers";
+@import "editor";
+
+@import "admin_theme/app";
