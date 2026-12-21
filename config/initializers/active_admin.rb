@@ -291,6 +291,9 @@ ActiveAdmin.setup do |config|
   #
   # config.filters = true
   #
+  # Applied filters show in the filters bar (filters_bar.js) instead of a search status section
+  config.current_filters = false
+  #
   # By default the filters include associations in a select, which means
   # that every record will be loaded for each association (up
   # to the value of config.maximum_association_filter_arity).
@@ -369,10 +372,10 @@ ActiveAdmin.before_load do |app|
   ActiveAdmin::DSL.include ActiveAdmin::Paranoia::DSLExtension
   ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::Paranoia::IndexTableForExtension
   ActiveAdmin::Views::AttributesTable.prepend ActiveAdmin::Translations::TranslatedRowExtension
-  ActiveAdmin::Views::ActiveFiltersSidebarContent.prepend ActiveAdmin::ActiveFiltersSidebarExtension
   ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FontPreloadExtension
   ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FlashToastsExtension
-  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::CollapsibleSidebarExtension
+  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::SidebarFirstExtension
+  ActiveAdmin::Filters::ViewHelper.prepend ActiveAdmin::FiltersBarExtension
   ActiveAdmin::Inputs::Filters::Base.prepend ActiveAdmin::FilterPlaceholdersExtension
   ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::CellClampExtension
   ActiveAdmin::ViewHelpers::DisplayHelper.prepend ActiveAdmin::EnumFormatExtension

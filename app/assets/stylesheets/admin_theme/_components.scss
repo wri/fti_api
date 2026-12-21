@@ -58,7 +58,7 @@ a.table_tools_button:hover,
   border: 0;
   border-bottom: 1px solid $border-color;
   box-shadow: none;
-  padding: 18px 30px 20px;
+  padding: 10px 30px 12px;
   z-index: 800;
 
   &::after {
@@ -73,16 +73,16 @@ a.table_tools_button:hover,
 
   h2 {
     color: $gray-900;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 650;
-    letter-spacing: -0.015em;
-    line-height: 32px;
+    letter-spacing: -0.01em;
+    line-height: 28px;
   }
 
   .breadcrumb {
-    font-size: 12.5px;
-    line-height: 18px;
-    margin-bottom: 2px;
+    font-size: 12px;
+    line-height: 16px;
+    margin-bottom: 0;
     text-transform: none;
 
     a, a:link, a:visited {
@@ -173,7 +173,7 @@ body.logged_in .flashes {
   pointer-events: none;
   position: fixed;
   right: 24px;
-  top: 76px;
+  top: 72px;
   width: 380px;
   z-index: 995;
 
@@ -306,10 +306,8 @@ body.active_admin .sidebar_section {
 
 }
 
-// Sidebar left of the content (collapsible_sidebar_extension.rb), its toggle drawn as a tab on the sidebar card
+// Sidebar left of the content (sidebar_first_extension.rb)
 $sidebar-gutter: 32px;
-$sidebar-tab-width: 20px;
-$sidebar-tab-height: 46px; // card border + .panel > h3 (12px + 20px + 12px + 1px border)
 
 body.active_admin #active_admin_content.with_sidebar {
   #sidebar {
@@ -352,75 +350,9 @@ body.active_admin #active_admin_content.with_sidebar {
   .comments .active_admin_comment {
     overflow: auto;
   }
-
-  .sidebar_toggle_btn {
-    position: absolute;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: $sidebar-tab-width;
-    height: $sidebar-tab-height;
-    top: 0;
-    right: -$sidebar-tab-width + 1px;
-    cursor: pointer;
-    background: $gray-50;
-    border: 1px solid $border-color;
-    border-radius: 0 $radius $radius 0;
-    box-shadow: 1px 1px 2px rgba(16, 24, 40, 0.05);
-    box-sizing: border-box;
-    color: $gray-500;
-    transition: background-color 0.15s, color 0.15s;
-
-    &:hover {
-      background: $gray-100;
-      color: $brand;
-    }
-
-    .chevron {
-      width: 6px;
-      height: 6px;
-      border: 0;
-      border-left: 2px solid currentColor;
-      border-bottom: 2px solid currentColor;
-      transform: translateX(1px) rotate(45deg);
-    }
-  }
-
-  #sidebar:has(> .sidebar_toggle_btn) > .sidebar_section:first-of-type,
-  #sidebar:has(> .sidebar_toggle_btn) > .sidebar_section:first-of-type > h3 {
-    border-top-right-radius: 0;
-  }
-
-  &.collapsed_sidebar {
-    #sidebar {
-      overflow: visible;
-      width: 0;
-
-      .sidebar_section {
-        display: none;
-      }
-    }
-
-    #main_content_wrapper {
-      margin-left: $sidebar-tab-width + 12px;
-    }
-
-    .sidebar_toggle_btn {
-      left: 0;
-      right: auto;
-
-      .chevron {
-        border: 0;
-        border-right: 2px solid currentColor;
-        border-top: 2px solid currentColor;
-        transform: translateX(-1px) rotate(45deg);
-      }
-    }
-  }
 }
 
-// Narrow screens: the sidebar stacks above the content and its sections open on tap (sidebar_sections.js)
+// Narrow screens: the sidebar of other pages stacks above the content and its sections open on tap (sidebar_sections.js)
 $sidebar-stack-breakpoint: 900px;
 
 @media (max-width: $sidebar-stack-breakpoint) {
@@ -433,8 +365,7 @@ $sidebar-stack-breakpoint: 900px;
     padding-right: 16px;
   }
 
-  body.active_admin #active_admin_content.with_sidebar,
-  body.active_admin #active_admin_content.with_sidebar.collapsed_sidebar {
+  body.active_admin:not(.index) #active_admin_content.with_sidebar {
     #sidebar {
       float: none;
       margin: 0 0 16px;
@@ -476,25 +407,287 @@ $sidebar-stack-breakpoint: 900px;
           transform: translateY(1px) rotate(-135deg);
         }
       }
-
-      > .sidebar_section:first-of-type,
-      > .sidebar_section:first-of-type > h3 {
-        border-top-right-radius: $radius - 1px;
-      }
-    }
-
-    .sidebar_toggle_btn {
-      display: none;
     }
 
     #main_content_wrapper {
       margin-left: 0;
     }
   }
+}
 
-  // The collapsed desktop state hides the sections; stacked, they are always listed
-  body.active_admin #active_admin_content.with_sidebar.collapsed_sidebar #sidebar .sidebar_section:not(#dependent_filters_sidebar_section) {
-    display: block;
+// Index pages: the sidebar sits above the table at every width, its filters as a bar (filters_bar_extension.rb):
+// the main ones in a row, the rest in a "More filters" drawer, the ones applied from it as chips (filters_bar.js)
+body.active_admin.index #active_admin_content.with_sidebar {
+  #sidebar {
+    float: none;
+    margin: 0 0 16px;
+    overflow: visible;
+    width: auto;
+
+    .sidebar_section {
+      margin-bottom: 12px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  #main_content_wrapper {
+    margin-left: 0;
+  }
+
+  #filters_sidebar_section {
+    > h3 {
+      display: none;
+    }
+
+    > .panel_contents {
+      padding: 12px 16px;
+    }
+  }
+
+  #filters_sidebar_section form.filter_form {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+
+    // Fields shrink before the buttons wrap
+    > .filter_form_field {
+      flex: 1 1 170px;
+      margin: 0;
+      max-width: 260px;
+      min-width: 150px;
+    }
+
+    > .filter_date_range,
+    > .filter_numeric_range_filter {
+      flex-basis: 280px;
+      max-width: 360px;
+    }
+
+    .filter_form_field > label {
+      color: $gray-500;
+      font-size: 12px;
+      line-height: 16px;
+      margin-bottom: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    > .buttons {
+      align-items: center;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      display: flex;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      white-space: nowrap;
+    }
+
+    > .active-filters {
+      flex-basis: 100%;
+    }
+  }
+}
+
+.filters-more-btn {
+  @include light-button;
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+  margin: 0;
+
+  svg {
+    color: $gray-500;
+  }
+
+  &[aria-expanded="true"] {
+    background: $gray-50;
+    border-color: $gray-400;
+  }
+}
+
+.filters-count {
+  background: $brand-50;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px $brand-100;
+  color: $brand-700;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 16px;
+  padding: 0 6px;
+}
+
+// Above the top bar (z-index 1000), below select2 dropdowns (1051); date pickers take the drawer's z-index + 1
+.filters-drawer__backdrop {
+  background: rgba($gray-900, 0.35);
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity 0.2s;
+  z-index: 1010;
+
+  &.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.filters-drawer {
+  background: $surface;
+  bottom: 0;
+  box-shadow: $shadow-lg;
+  display: flex;
+  flex-direction: column;
+  max-width: 100vw;
+  outline: none;
+  position: fixed;
+  right: 0;
+  top: 0;
+  transform: translateX(100%);
+  transition: transform 0.2s ease, visibility 0.2s;
+  visibility: hidden;
+  width: 400px;
+  z-index: 1011;
+
+  // visible at once, so it can take the focus; hidden only once it has slid out
+  &.is-open {
+    transform: none;
+    transition: transform 0.2s ease;
+    visibility: visible;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.filters-drawer__header {
+  align-items: center;
+  border-bottom: 1px solid $border-color;
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 20px;
+
+  h3 {
+    color: $gray-900;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+body.active_admin .filters-drawer__close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: $radius-sm;
+  box-shadow: none;
+  color: $gray-500;
+  cursor: pointer;
+  display: inline-flex;
+  height: 28px;
+  justify-content: center;
+  margin: 0 -6px 0 0;
+  padding: 0;
+  width: 28px;
+
+  &:hover {
+    background: $gray-100;
+    color: $gray-900;
+  }
+
+  &:focus-visible {
+    box-shadow: $focus-ring;
+    outline: none;
+  }
+}
+
+.filters-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 4px;
+}
+
+.filters-drawer__footer {
+  background: $gray-50;
+  border-top: 1px solid $border-color;
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px;
+
+  input[type=submit] {
+    margin: 0;
+  }
+}
+
+.active-filters {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.active-filter {
+  align-items: center;
+  background: $brand-50;
+  border: 1px solid $brand-100;
+  border-radius: 999px;
+  color: $gray-700;
+  display: inline-flex;
+  font-size: 12.5px;
+  gap: 4px;
+  line-height: 18px;
+  max-width: 100%;
+  padding: 2px 4px 2px 10px;
+
+  &__label {
+    color: $gray-500;
+    white-space: nowrap;
+  }
+
+  &__value {
+    color: $brand-700;
+    font-weight: 600;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  body.active_admin &__remove {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: none;
+    color: $gray-500;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 15px;
+    height: 20px;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+    width: 20px;
+
+    &:hover {
+      background: $brand-100;
+      color: $brand-700;
+    }
+
+    &:focus-visible {
+      box-shadow: $focus-ring;
+      outline: none;
+    }
   }
 }
 
@@ -567,7 +760,8 @@ form.filter_form {
     }
 
     // select2 writes its measured pixel width inline, which is near zero for a section that starts hidden
-    &.filter_select > .select2-container {
+    &.filter_select > .select2-container,
+    &.filter_boolean > .select2-container {
       width: 100% !important;
     }
 
@@ -1657,8 +1851,10 @@ form {
   }
 
   .select2-selection--multiple {
+    // on the baseline it adds the descender gap, which makes the box taller than single selects
     .select2-selection__rendered {
       padding: 2px 6px;
+      vertical-align: top;
     }
 
     .select2-selection__choice {
