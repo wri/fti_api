@@ -19,16 +19,15 @@ RSpec.describe "Admin: Filter Saver", type: :system do
     select2(country2.name, from: "Country")
     click_button "Filter"
     # expect table index_table_monitor to have observer3
-    expect(page).to have_content("Current filters")
+    expect(select2_selected_options(from: "Country")).to eq([country2.name])
     expect(page).to have_css("table#index_table_monitors", text: observer3.name)
     expect(page).not_to have_css("table#index_table_monitors", text: observer1.name)
     expect(page).not_to have_css("table#index_table_monitors", text: observer2.name)
 
     visit "/admin/producers" # visit another page to change context
-    expect(page).not_to have_content("Current filters")
     visit "/admin/monitors"
     # after visiting another page, the filter should still be applied
-    expect(page).to have_content("Current filters")
+    expect(select2_selected_options(from: "Country")).to eq([country2.name])
     expect(page).to have_css("table#index_table_monitors", text: observer3.name)
     expect(page).not_to have_css("table#index_table_monitors", text: observer1.name)
     expect(page).not_to have_css("table#index_table_monitors", text: observer2.name)

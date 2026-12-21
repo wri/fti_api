@@ -1,8 +1,3 @@
-body.active_admin .custom_admin_header .c-nav ul.global-search-trigger > li {
-  display: flex;
-  align-items: center;
-}
-
 // Translucent like the avatar so it sits on the green header; the extra states beat ActiveAdmin's button styles
 body.active_admin .global-search-open,
 body.active_admin .global-search-open:not(.disabled):hover,

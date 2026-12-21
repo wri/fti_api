@@ -1,7 +1,8 @@
-// On narrow screens the sidebar stacks above the content (admin_theme/_components.scss) and its sections open on tap
+// On narrow screens the sidebar stacks above the content (admin_theme/_components.scss) and its sections open on tap.
+// Index pages always stack it, with the filters as a bar (filters_bar.js).
 $(function() {
   const sidebar = document.getElementById('sidebar');
-  if (!sidebar) return;
+  if (!sidebar || document.body.classList.contains('index')) return;
 
   const isStacked = () => getComputedStyle(sidebar).float === 'none';
 

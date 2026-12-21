@@ -22,14 +22,13 @@ $(document).ready(function() {
   // during the key press, as browsers may block one opened later.
   let pendingOpen = null;
 
-  // { title, path: 'Private sector › Settings › FMUs', href } for every link of the main menu
+  // { title, path: 'Private sector › Settings › FMUs', href } for every link of the side menu
   function collectMenuPages() {
-    const links = document.querySelectorAll('.custom_admin_header .c-nav:not(.user-nav) > .list a[href]');
+    const links = document.querySelectorAll('#side-nav a[href]');
     return [...links].map(link => {
-      const labels = [];
-      for (let item = link.closest('li'); item; item = item.parentElement.closest('li')) {
-        const label = item.querySelector(':scope > a');
-        if (label) labels.unshift(label.textContent.trim());
+      const labels = [link.textContent.trim()];
+      for (let group = link.closest('.nav-group'); group; group = group.parentElement.closest('.nav-group')) {
+        labels.unshift(group.querySelector(':scope > summary .nav-group__label').textContent.trim());
       }
       return { title: labels[labels.length - 1], path: labels.join(' › '), href: link.getAttribute('href') };
     });

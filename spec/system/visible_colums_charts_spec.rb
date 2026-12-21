@@ -48,6 +48,8 @@ RSpec.describe "Admin: Visible Columns and Charts", type: :system do
     close_column_picker
     # toggle valid in chart legend and see if column disappear/appear in table and on the chart and checkbox is changed as well
     legend_item_valid_hitbox = get_legend_item_hitbox("Valid")
+    # the click goes by coordinates, so the legend must be on screen and clear of the sticky top bar
+    page.execute_script("document.getElementById('chart-1').scrollIntoView({block: 'center'})")
     chart_x = page.evaluate_script("document.getElementById('chart-1').getBoundingClientRect().x")
     chart_y = page.evaluate_script("document.getElementById('chart-1').getBoundingClientRect().y")
     legend_item_valid_x = chart_x + legend_item_valid_hitbox["left"] + 10
