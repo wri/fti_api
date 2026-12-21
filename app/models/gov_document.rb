@@ -51,6 +51,15 @@ class GovDocument < ApplicationRecord
 
   EXPIRABLE_STATUSES = %w[doc_valid]
 
+  # same flag the portal uses to show country pages, the only public place for these documents
+  def self.country_pages_enabled?
+    ENV["FEATURE_COUNTRY_PAGES"] == "true"
+  end
+
+  def needs_authorization_before_downloading?
+    !(GovDocument.country_pages_enabled? && doc_valid?)
+  end
+
   def set_expire_date
     self.expire_date = begin
       start_date + required_gov_document.valid_period.days

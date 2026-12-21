@@ -40,6 +40,9 @@ class Ability
             can? :manage, document_file.owner
           end
         end
+        can :download_protected, GovDocument do |gov_document|
+          GovDocument.country_pages_enabled? && can?(:update, gov_document)
+        end
       else
         can [:read], User, id: user.id
       end
