@@ -122,7 +122,7 @@ ActiveAdmin.register OperatorDocumentHistory do
 
   filter :public
   filter :id
-  filter :required_operator_document_country_id,
+  filter :required_operator_document_country_id, primary: true,
     label: proc { I18n.t("activerecord.models.country.one") },
     as: :select,
     collection: -> { Country.joins(:required_operator_documents).by_name_asc.distinct }
@@ -130,17 +130,17 @@ ActiveAdmin.register OperatorDocumentHistory do
   filter :required_operator_document_contract_signature_eq,
     label: proc { RequiredOperatorDocument.human_attribute_name(:contract_signature) },
     as: :select, collection: [[I18n.t("active_admin.status_tag.yes"), true], [I18n.t("active_admin.status_tag.no"), false]]
-  filter :operator_document_required_operator_document_id_eq,
+  filter :operator_document_required_operator_document_id_eq, primary: true,
     label: proc { I18n.t("activerecord.models.required_operator_document_group.one") },
     as: :select,
     collection: -> { RequiredOperatorDocument.with_generic.order(:country_id, :name).map { |r| [r.name_with_country, r.id] } }
-  filter :operator,
+  filter :operator, primary: true,
     label: proc { I18n.t("activerecord.models.operator") },
     as: :select,
     collection: -> { Operator.order(:name) }
   filter :fmu, label: proc { I18n.t("activerecord.models.fmu.other") },
     as: :select, collection: -> { Fmu.order(:name) }
-  filter :status, as: :select, collection: -> { OperatorDocumentHistory.human_enum_options(:status, database_values: true) }
+  filter :status, primary: true, as: :select, collection: -> { OperatorDocumentHistory.human_enum_options(:status, database_values: true) }
   filter :type, as: :select, collection: -> { OperatorDocumentHistory.type_options }
   filter :source, as: :select, collection: -> { OperatorDocumentHistory.human_enum_options(:source, database_values: true) }
   filter :operator_document_updated_at

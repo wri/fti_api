@@ -1,37 +1,99 @@
-// Below this width the main menu collapses behind the hamburger button
-$nav-breakpoint: 1300px;
+// Top bar and sidebar navigation (markup: app/admin/custom_admin_header.rb, behaviour: side_nav.js)
+$top-bar-height: 56px;
+$side-nav-width: 248px;
+// Below this width the sidebar is a drawer opened from the top bar; keep in sync with side_nav.js
+$nav-drawer-breakpoint: 1024px;
+
+// Wide screens: the page is offset by the sidebar while it is shown; the top bar still spans the full width
+@media (min-width: $nav-drawer-breakpoint + 1) {
+  body.active_admin #wrapper:has(> .custom_admin_header:not(.is-nav-collapsed)) {
+    padding-left: $side-nav-width;
+
+    > .custom_admin_header {
+      margin-left: -$side-nav-width;
+    }
+  }
+}
 
 body.active_admin .custom_admin_header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  column-gap: 16px;
-  min-height: 60px;
-  padding: 0 30px;
-  background: $brand;
-  border-bottom: 1px solid $brand;
-  box-shadow: $shadow-xs;
   font-family: $font-sans;
 
-  .c-nav {
-    display: flex;
-    align-items: center;
+  a,
+  a:link,
+  a:visited {
+    text-decoration: none;
   }
 
-  .logo {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // ------------------------------------------------------------ Top bar
+
+  .top-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: $top-bar-height;
+    padding: 0 24px 0 12px;
+    background: $brand;
+    box-shadow: $shadow-xs;
+  }
+
+  // global search trigger and user menu
+  .top-bar__actions {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .nav-toggle,
+  .nav-toggle:not(.disabled):hover,
+  .nav-toggle:not(.disabled):active {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: $radius-sm;
+    box-shadow: none;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .nav-toggle {
+    &:not(.disabled):hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+      outline: none;
+    }
+  }
+
+  .nav-logo {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-right: 16px;
+    min-width: 0;
 
     img {
       display: block;
-      filter: brightness(0) invert(1);
       height: 34px;
+      filter: brightness(0) invert(1);
     }
   }
 
@@ -67,335 +129,361 @@ body.active_admin .custom_admin_header {
     }
   }
 
-  .list {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2px;
-  }
+  // ------------------------------------------------------------ User menu
 
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
+  .user-nav {
     position: relative;
-  }
+    margin-left: auto;
 
-  a,
-  a:link,
-  a:visited {
-    color: $gray-700;
-    text-decoration: none;
-  }
-
-  // Top-level items
-  .list > ul > li {
-    padding: 12px 0;
-
-    > a {
+    > summary {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: $radius-sm;
-      font-size: 13.5px;
-      font-weight: 500;
-      white-space: nowrap;
+      padding: 4px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: background-color 0.15s, color 0.15s;
+      list-style: none;
 
-      &,
-      &:link,
-      &:visited {
-        color: rgba(255, 255, 255, 0.9);
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover .avatar {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      &:focus-visible {
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+        outline: none;
       }
     }
-
-    &:has(> ul) > a::after {
-      @include chevron(down);
-    }
-
-    &:hover > a {
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff;
-    }
   }
 
-  // Dropdowns
-  li ul {
-    @include dropdown-panel;
+  .avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .user-menu {
     position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 1010;
-    min-width: 230px;
-    display: none;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 240px;
+    padding: 6px;
+    background: $surface;
+    border: 1px solid $border-color;
+    border-radius: 10px;
+    box-shadow: $shadow-lg;
+    animation: top-bar-menu-in 0.12s ease-out;
 
-    li > a {
-      @include dropdown-item;
+    a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: $radius-sm;
+      color: $gray-700;
+      font-size: 13px;
 
-      &.-with-children {
-        cursor: default;
+      &:hover {
+        background: $gray-100;
+        color: $gray-900;
+      }
+
+      &.is-current {
+        color: $brand-700;
+        font-weight: 600;
 
         &::after {
-          @include chevron(right);
+          content: "";
+          width: 4px;
+          height: 8px;
+          margin-left: auto;
+          border-right: 2px solid currentColor;
+          border-bottom: 2px solid currentColor;
+          transform: translateY(-1px) rotate(45deg);
+        }
+      }
+
+      &.logout {
+        margin-top: 4px;
+        border-top: 1px solid $gray-100;
+        border-radius: 0 0 $radius-sm $radius-sm;
+
+        &:hover {
+          background: $danger-50;
+          color: $danger;
         }
       }
     }
 
-    li:hover > a {
-      background: $gray-100;
-      color: $gray-900;
-    }
-
-    // Nested flyouts
-    ul {
-      top: -7px;
-      left: 100%;
-    }
-  }
-
-  li:hover > ul {
-    animation: admin-header-dropdown-in 0.12s ease-out;
-    display: block;
-  }
-
-  li ul li:hover > ul {
-    animation-name: admin-header-flyout-in;
-  }
-
-  // Hamburger button, shown below $nav-breakpoint (header_nav.js)
-  .nav-toggle,
-  .nav-toggle:not(.disabled):hover,
-  .nav-toggle:not(.disabled):active {
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    margin: 0;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: $radius-sm;
-    box-shadow: none;
-    color: #fff;
-    cursor: pointer;
-  }
-
-  .nav-toggle {
-    display: none;
-
-    &:not(.disabled):hover {
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    &:focus-visible {
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
-      outline: none;
-    }
-
-    .nav-toggle__close {
-      display: none;
-    }
-  }
-
-  &.is-nav-open .nav-toggle {
-    .nav-toggle__open {
-      display: none;
-    }
-
-    .nav-toggle__close {
+    a.user-menu__email {
       display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: $gray-900;
+      font-weight: 500;
     }
   }
 
-  // Flyouts of the rightmost menu open to the left to stay on screen
-  .c-nav:not(.user-nav) > .list > ul:last-child li ul ul {
-    left: auto;
-    right: 100%;
+  .user-menu__label {
+    margin-top: 4px;
+    padding: 8px 10px 4px;
+    border-top: 1px solid $gray-100;
+    color: $gray-500;
+    font-size: 11.5px;
+    font-weight: 500;
   }
 
-  // User menu
-  .user-nav {
-    .list > ul > li {
-      > a::after {
+  .user-nav__email,
+  .top-bar-logout {
+    display: none;
+  }
+
+  // Wide screens: the email next to the avatar, and a logout button beside the menu (it stays in the menu too)
+  @media (min-width: $nav-drawer-breakpoint + 1) {
+    .user-nav > summary {
+      align-items: center;
+      gap: 8px;
+      padding: 2px 10px 2px 2px;
+      color: rgba(255, 255, 255, 0.75);
+
+      &::after {
+        @include chevron(down);
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+    }
+
+    .user-nav__email {
+      display: block;
+      max-width: 240px;
+      overflow: hidden;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    a.top-bar-logout {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin-left: 4px;
+      border-radius: $radius-sm;
+      color: rgba(255, 255, 255, 0.85);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+
+      &:focus-visible {
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+        outline: none;
+      }
+    }
+  }
+
+  // ------------------------------------------------------------ Sidebar
+
+  .side-nav {
+    position: fixed;
+    top: $top-bar-height;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    width: $side-nav-width;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px 10px 16px;
+    background: $surface;
+    border-right: 1px solid $border-color;
+  }
+
+  &.is-nav-collapsed .side-nav {
+    display: none;
+  }
+
+  .side-nav__backdrop {
+    display: none;
+  }
+
+  // Groups and their links; links line up with the group label, past the icon
+  .nav-group {
+    > summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: $radius-sm;
+      color: $gray-700;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 20px;
+      list-style: none;
+      user-select: none;
+
+      &::-webkit-details-marker {
         display: none;
+      }
+
+      &::after {
+        @include chevron(right);
+        margin-left: auto;
+        opacity: 0.5;
+        transition: transform 0.15s;
+      }
+
+      svg {
+        color: $gray-500;
+        flex-shrink: 0;
+      }
+
+      &:hover {
+        background: $gray-50;
+        color: $gray-900;
+      }
+
+      &:focus-visible {
+        box-shadow: $focus-ring;
+        outline: none;
+      }
+    }
+
+    &[open] > summary::after {
+      transform: translateY(-2px) rotate(45deg);
+    }
+
+    &:has(.is-current) > summary {
+      color: $gray-900;
+
+      svg {
+        color: $brand;
+      }
+    }
+
+    > ul {
+      padding: 2px 0 8px;
+    }
+
+    li > a {
+      display: block;
+      padding: 6px 10px 6px 38px;
+      border-radius: $radius-sm;
+      color: $gray-600;
+      font-size: 13px;
+      line-height: 18px;
+
+      &:hover {
+        background: $gray-50;
+        color: $gray-900;
+      }
+
+      &:focus-visible {
+        box-shadow: $focus-ring;
+        outline: none;
+      }
+
+      &.is-current {
+        background: $brand-50;
+        color: $brand-700;
+        font-weight: 600;
+      }
+    }
+
+    + .nav-group {
+      margin-top: 2px;
+    }
+
+    // Nested groups (Settings, Help page…)
+    .nav-group {
+      > summary {
+        padding: 6px 10px 6px 38px;
+        color: $gray-600;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 18px;
       }
 
       > ul {
-        left: auto;
-        right: 0;
-        min-width: 220px;
+        padding: 0 0 4px;
+      }
+
+      li > a {
+        padding-left: 50px;
       }
     }
+  }
 
-    .user-menu-toggle {
-      padding: 4px;
-      border-radius: 999px;
+  // ------------------------------------------------------------ Narrow screens: drawer below the top bar
+
+  @media (max-width: $nav-drawer-breakpoint) {
+    .top-bar {
+      padding-right: 16px;
     }
 
-    .avatar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.15);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .menu-label {
-      padding: 8px 10px 4px;
-      color: $gray-500;
-      font-size: 11.5px;
-      font-weight: 500;
-    }
-
-    .menu-section {
-      border-top: 1px solid $gray-100;
-      margin-top: 4px;
-      padding-top: 4px;
-
-      &:first-child {
-        border-top: 0;
-        margin-top: 0;
-        padding-top: 0;
-      }
-    }
-
-    a.menu-user {
+    &.is-nav-collapsed .side-nav,
+    .side-nav {
       display: block;
-      max-width: 260px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: $gray-900;
-      font-weight: 500;
+      width: 300px;
+      max-width: 85vw;
+      box-shadow: $shadow-lg;
+      transform: translateX(-100%);
+      visibility: hidden;
+      transition: transform 0.2s ease, visibility 0.2s;
     }
 
-    a.current {
-      color: $brand-700;
-      font-weight: 600;
-
-      &::after {
-        content: "";
-        width: 4px;
-        height: 8px;
-        border-right: 2px solid currentColor;
-        border-bottom: 2px solid currentColor;
-        transform: translateY(-1px) rotate(45deg);
-      }
+    .side-nav__backdrop {
+      display: block;
+      position: fixed;
+      top: $top-bar-height;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba($gray-900, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
     }
 
-    li:hover > a.logout {
-      background: $danger-50;
-      color: $danger;
-    }
-  }
-
-  // Narrow screens: the main menu moves into a panel with accordion groups
-  @media (max-width: $nav-breakpoint) {
-    flex-wrap: nowrap;
-    padding: 0 16px;
-
-    // logo on the left; user menu and hamburger on the right
-    .nav-toggle {
-      display: inline-flex;
-    }
-
-    .user-nav {
-      margin-left: auto;
-    }
-
-    .c-nav:not(.user-nav) {
-      > .list {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        flex-wrap: nowrap;
-        align-items: stretch;
-        gap: 0;
-        max-height: calc(100dvh - 100%);
-        overflow-y: auto;
-        padding: 8px;
-        background: $surface;
-        border-bottom: 1px solid $border-color;
-        box-shadow: $shadow-lg;
-        animation: admin-header-dropdown-in 0.12s ease-out;
+    &.is-nav-open {
+      .side-nav {
+        transform: none;
+        visibility: visible;
       }
 
-      .list > ul > li {
-        padding: 0;
-
-        > a,
-        > a:link,
-        > a:visited {
-          color: $gray-900;
-        }
-
-        > a {
-          justify-content: space-between;
-          padding: 10px 12px;
-          font-size: 14px;
-        }
-
-        &:hover > a {
-          background: $gray-100;
-          color: $gray-900;
-        }
+      .side-nav__backdrop {
+        opacity: 1;
+        pointer-events: auto;
       }
-
-      li ul,
-      li ul ul {
-        position: static;
-        display: none;
-        min-width: 0;
-        padding: 0 0 4px 12px;
-        background: none;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-        animation: none;
-      }
-
-      li ul li:not(.is-open) > a.-with-children::after {
-        transform: translateY(-2px) rotate(45deg);
-      }
-
-      li:hover > ul {
-        display: none;
-      }
-
-      li.is-open > ul {
-        display: block;
-      }
-
-      li.is-open > a::after {
-        transform: translateY(1px) rotate(-135deg);
-      }
-    }
-
-    &.is-nav-open .c-nav:not(.user-nav) > .list {
-      display: flex;
     }
   }
 
-  // Phones: only the tree, cropped from the left of the logo, and tighter spacing, so the header fits on one row
+  // Phones: only the tree, cropped from the left of the logo, and tighter spacing, so the top bar fits on one row
   @media (max-width: 480px) {
-    column-gap: 10px;
-    padding: 0 12px;
+    .top-bar {
+      gap: 10px;
+      padding: 0 12px;
+    }
 
     // the tree is the first 36.5px of the logo at this height; the text starts at 45.5px
-    .logo img {
+    .nav-logo img {
       width: 38px;
       object-fit: cover;
       object-position: left;
@@ -407,17 +495,20 @@ body.active_admin .custom_admin_header {
       padding: 1px 6px;
     }
   }
-}
 
-@keyframes admin-header-dropdown-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
+  @media (prefers-reduced-motion: reduce) {
+    .side-nav,
+    .side-nav__backdrop,
+    .user-menu {
+      animation: none;
+      transition: none;
+    }
   }
 }
 
-@keyframes admin-header-flyout-in {
+@keyframes top-bar-menu-in {
   from {
     opacity: 0;
+    transform: translateY(-4px);
   }
 }
