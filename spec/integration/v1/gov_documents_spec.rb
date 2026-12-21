@@ -13,6 +13,39 @@ module V1
     let(:user) { create(:government_user, country: country) }
     let(:user_headers) { authorize_headers(user.id) }
 
+    before { allow(GovDocument).to receive(:country_pages_enabled?).and_return(true) }
+
+    describe "when country pages are disabled" do
+      before { allow(GovDocument).to receive(:country_pages_enabled?).and_return(false) }
+
+      it "returns not found for the list" do
+        get "/gov-documents"
+
+        expect(status).to eq(404)
+      end
+
+      it "returns not found for a valid document" do
+        get "/gov-documents/#{create(:gov_document, :file, force_status: "doc_valid", country: country).id}"
+
+        expect(status).to eq(404)
+      end
+
+      it "returns not found for an update by the government user" do
+        patch "/gov-documents/#{gov_document.id}",
+          params: jsonapi_params("gov-documents", gov_document.id, {"start-date": "2022-10-10"}),
+          headers: user_headers
+
+        expect(status).to eq(404)
+        expect(gov_document.reload.start_date).not_to eq(Date.new(2022, 10, 10))
+      end
+
+      it "returns not found for a removal without logging in" do
+        delete "/gov-documents/#{gov_document.id}"
+
+        expect(status).to eq(404)
+      end
+    end
+
     describe "Show documents" do
       let!(:gov_link) { create(:gov_document, :link, force_status: "doc_pending", country: country) }
       let!(:gov_link_valid) { create(:gov_document, :link, force_status: "doc_valid", country: country) }

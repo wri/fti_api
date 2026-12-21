@@ -14,6 +14,18 @@ module V1
     has_many :required_gov_documents
     has_many :governments
 
+    # kept as a relationship: the portal always requests include=required-gov-documents
+    def fetchable_fields
+      return super if GovDocument.country_pages_enabled?
+
+      super - [:required_gov_documents]
+    end
+
+    # cached fragments store fetchable fields, so they must not outlive a flag change
+    def self.attribute_caching_context(context)
+      (super || {}).merge(country_pages: GovDocument.country_pages_enabled?)
+    end
+
     filter :iso
     filter :is_active, default: "true",
       apply: ->(records, value, _options) {
