@@ -1,190 +1,131 @@
 # frozen_string_literal: true
 
+# Top bar (menu toggle, logo, user menu) and sidebar navigation below it (behaviour: side_nav.js)
 class CustomAdminHeader < ActiveAdmin::Views::Header
   include Rails.application.routes.url_helpers
 
-  def build(namespace, menu) # rubocop:disable Metrics/AbcSize
-    div class: "c-nav" do
-      div class: "logo" do
-        div do
-          image_tag(image_url("logo.svg"))
-        end
-        div class: "env env-#{Rails.env}" do
-          Rails.env.humanize
-        end
-      end
-      div class: "list" do
-        ul do
-          li do
-            text_node content_tag "a", t("active_admin.menu.dashboard.dashboard")
-            ul do
-              li { link_to t("active_admin.menu.dashboard.start_page"), admin_dashboard_path }
-              li { link_to t("active_admin.menu.dashboard.producer_documents_dashboard"), admin_producer_documents_dashboards_path }
-              li { link_to t("active_admin.menu.dashboard.observation_reports_dashboard"), admin_observation_reports_dashboards_path }
-              li { link_to t("active_admin.menu.dashboard.observations_dashboard"), admin_observations_dashboards_path }
-            end
-          end
-        end
+  COLLAPSED_COOKIE = "admin_nav_collapsed"
+  OPEN_GROUPS_COOKIE = "admin_nav_groups"
 
-        ul do
-          li do
-            text_node content_tag "a", t("active_admin.menu.independent_monitoring.independent_monitoring")
-            ul do
-              li { link_to t("active_admin.menu.independent_monitoring.monitors"), admin_monitors_path }
-              li { link_to t("active_admin.menu.independent_monitoring.observations"), admin_observations_path }
-              li { link_to t("active_admin.menu.independent_monitoring.reports"), admin_observation_reports_path }
-              li { link_to t("active_admin.menu.independent_monitoring.evidence"), admin_evidences_path }
-              li do
-                text_node content_tag "a", t("active_admin.menu.independent_monitoring.settings.settings"), class: "-with-children"
-                ul do
-                  li { link_to t("active_admin.menu.independent_monitoring.settings.categories"), admin_categories_path }
-                  li { link_to t("active_admin.menu.independent_monitoring.settings.subcategories"), admin_subcategories_path }
-                  li { link_to t("active_admin.menu.independent_monitoring.settings.severities"), admin_severities_path }
-                  li { link_to t("active_admin.menu.independent_monitoring.settings.laws"), admin_laws_path }
-                  li { link_to t("active_admin.menu.independent_monitoring.settings.government_entities"), admin_governments_path }
-                  li { link_to t("active_admin.menu.independent_monitoring.settings.species"), admin_species_index_path }
-                end
-              end
-            end
-          end
-        end
+  MENU = [
+    {id: "dashboard", label: "dashboard.dashboard", icon: :dashboard, items: [
+      {label: "dashboard.start_page", path: :admin_dashboard_path},
+      {label: "dashboard.producer_documents_dashboard", path: :admin_producer_documents_dashboards_path},
+      {label: "dashboard.observation_reports_dashboard", path: :admin_observation_reports_dashboards_path},
+      {label: "dashboard.observations_dashboard", path: :admin_observations_dashboards_path}
+    ]},
+    {id: "independent_monitoring", label: "independent_monitoring.independent_monitoring", icon: :monitoring, items: [
+      {label: "independent_monitoring.monitors", path: :admin_monitors_path},
+      {label: "independent_monitoring.observations", path: :admin_observations_path},
+      {label: "independent_monitoring.reports", path: :admin_observation_reports_path},
+      {label: "independent_monitoring.evidence", path: :admin_evidences_path},
+      {id: "independent_monitoring.settings", label: "independent_monitoring.settings.settings", items: [
+        {label: "independent_monitoring.settings.categories", path: :admin_categories_path},
+        {label: "independent_monitoring.settings.subcategories", path: :admin_subcategories_path},
+        {label: "independent_monitoring.settings.severities", path: :admin_severities_path},
+        {label: "independent_monitoring.settings.laws", path: :admin_laws_path},
+        {label: "independent_monitoring.settings.government_entities", path: :admin_governments_path},
+        {label: "independent_monitoring.settings.species", path: :admin_species_index_path}
+      ]}
+    ]},
+    {id: "private_sector", label: "private_sector.private_sector", icon: :private_sector, items: [
+      {label: "private_sector.holdings", path: :admin_holdings_path},
+      {label: "private_sector.producers", path: :admin_producers_path},
+      {label: "private_sector.sawmills", path: :admin_sawmills_path},
+      {label: "private_sector.document_categories", path: :admin_required_operator_document_groups_path},
+      {label: "private_sector.required_documents", path: :admin_required_operator_documents_path},
+      {id: "private_sector.producer_documents", label: "private_sector.producer_documents.producer_documents", items: [
+        {label: "private_sector.producer_documents.producer_documents", path: :admin_operator_documents_path},
+        {label: "private_sector.producer_documents.producer_documents_history", path: :admin_operator_document_histories_path}
+      ]},
+      {label: "private_sector.annexes", path: :admin_operator_document_annexes_path},
+      {id: "private_sector.settings", label: "private_sector.settings.settings", items: [
+        {label: "private_sector.settings.countries", path: :admin_countries_path},
+        {label: "private_sector.settings.protected_areas", path: :admin_protected_areas_path},
+        {label: "private_sector.settings.fmus", path: :admin_fmus_path},
+        {label: "private_sector.settings.fmu_allocations", path: :admin_fmu_operators_path}
+      ]}
+    ]},
+    {id: "government_sector", label: "government_sector.government_sector", icon: :government, items: [
+      {label: "government_sector.required_document_group", path: :admin_required_gov_document_groups_path},
+      {label: "government_sector.required_documents", path: :admin_required_gov_documents_path},
+      {label: "government_sector.documents", path: :admin_gov_documents_path},
+      {label: "government_sector.links", path: :admin_country_links_path},
+      {label: "government_sector.vpas", path: :admin_country_vpas_path}
+    ]},
+    {id: "static_content", label: "static_content.static_content", icon: :static_content, items: [
+      {label: "static_content.newsletters", path: :admin_newsletters_path},
+      {label: "static_content.pages", path: :admin_pages_path},
+      {label: "static_content.partners", path: :admin_partners_path},
+      {label: "static_content.donors", path: :admin_donors_path},
+      {id: "static_content.help_page", label: "static_content.help_page.help_page", items: [
+        {label: "static_content.help_page.faqs", path: :admin_faqs_path},
+        {label: "static_content.help_page.how_tos", path: :admin_how_tos_path},
+        {label: "static_content.help_page.tools", path: :admin_tools_path},
+        {label: "static_content.help_page.tutorials", path: :admin_tutorials_path},
+        {label: "static_content.help_page.uploaded_documents", path: :admin_uploaded_documents_path}
+      ]}
+    ]},
+    {id: "user_management", label: "user_management.user_management", icon: :users, items: [
+      {label: "user_management.users", path: :admin_users_path},
+      {label: "user_management.access_control", path: :admin_access_control_path},
+      {id: "user_management.notifications", label: "user_management.notifications.notifications", items: [
+        {label: "user_management.notifications.notification_groups", path: :admin_notification_groups_path},
+        {label: "user_management.notifications.notifications", path: :admin_notifications_path}
+      ]}
+    ]}
+  ].freeze
 
-        ul do
-          li do
-            text_node content_tag "a", t("active_admin.menu.private_sector.private_sector")
-            ul do
-              li { link_to t("active_admin.menu.private_sector.holdings"), admin_holdings_path }
-              li { link_to t("active_admin.menu.private_sector.producers"), admin_producers_path }
-              li { link_to t("active_admin.menu.private_sector.sawmills"), admin_sawmills_path }
-              li { link_to t("active_admin.menu.private_sector.document_categories"), admin_required_operator_document_groups_path }
-              li { link_to t("active_admin.menu.private_sector.required_documents"), admin_required_operator_documents_path }
-              li do
-                text_node content_tag "a", t("active_admin.menu.private_sector.producer_documents.producer_documents"), class: "-with-children"
-                ul do
-                  li { link_to t("active_admin.menu.private_sector.producer_documents.producer_documents"), admin_operator_documents_path }
-                  li { link_to t("active_admin.menu.private_sector.producer_documents.producer_documents_history"), admin_operator_document_histories_path }
-                end
-              end
-              li { link_to t("active_admin.menu.private_sector.annexes"), admin_operator_document_annexes_path }
-              li do
-                text_node content_tag "a", t("active_admin.menu.private_sector.settings.settings"), class: "-with-children"
-                ul do
-                  li { link_to t("active_admin.menu.private_sector.settings.countries"), admin_countries_path }
-                  li { link_to t("active_admin.menu.private_sector.settings.protected_areas"), admin_protected_areas_path }
-                  li { link_to t("active_admin.menu.private_sector.settings.fmus"), admin_fmus_path }
-                  li { link_to t("active_admin.menu.private_sector.settings.fmu_allocations"), admin_fmu_operators_path }
-                end
-              end
-            end
-          end
-        end
+  ICONS = {
+    dashboard: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+    monitoring: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    private_sector: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+    government: '<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M12 3 3 8h18z"/>',
+    static_content: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>',
+    users: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-5-6.7"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
+  }.freeze
 
-        ul do
-          li do
-            text_node content_tag "a", t("active_admin.menu.government_sector.government_sector")
-            ul do
-              li { link_to t("active_admin.menu.government_sector.required_document_group"), admin_required_gov_document_groups_path }
-              li { link_to t("active_admin.menu.government_sector.required_documents"), admin_required_gov_documents_path }
-              li { link_to t("active_admin.menu.government_sector.documents"), admin_gov_documents_path }
-              li { link_to t("active_admin.menu.government_sector.links"), admin_country_links_path }
-              li { link_to t("active_admin.menu.government_sector.vpas"), admin_country_vpas_path }
-            end
-          end
-        end
+  def build(_namespace, _menu)
+    add_class("is-nav-collapsed") if collapsed?
+    @current_path = current_menu_path
 
-        ul do
-          li do
-            text_node content_tag "a", t("active_admin.menu.static_content.static_content")
-            ul do
-              li { link_to t("active_admin.menu.static_content.newsletters"), admin_newsletters_path }
-              li { link_to t("active_admin.menu.static_content.pages"), admin_pages_path }
-              li { link_to t("active_admin.menu.static_content.partners"), admin_partners_path }
-              li { link_to t("active_admin.menu.static_content.donors"), admin_donors_path }
-              li do
-                text_node content_tag "a", t("active_admin.menu.static_content.help_page.help_page"), class: "-with-children"
-                ul do
-                  li { link_to t("active_admin.menu.static_content.help_page.faqs"), admin_faqs_path }
-                  li { link_to t("active_admin.menu.static_content.help_page.how_tos"), admin_how_tos_path }
-                  li { link_to t("active_admin.menu.static_content.help_page.tools"), admin_tools_path }
-                  li { link_to t("active_admin.menu.static_content.help_page.tutorials"), admin_tutorials_path }
-                  li { link_to t("active_admin.menu.static_content.help_page.uploaded_documents"), admin_uploaded_documents_path }
-                end
-              end
-            end
-          end
-        end
-
-        ul do
-          li do
-            text_node content_tag "a", t("active_admin.menu.user_management.user_management")
-            ul do
-              li { link_to t("active_admin.menu.user_management.users"), admin_users_path }
-              li { link_to t("active_admin.menu.user_management.access_control"), admin_access_control_path }
-              li do
-                text_node content_tag "a", t("active_admin.menu.user_management.notifications.notifications"), class: "-with-children"
-                ul do
-                  li { link_to t("active_admin.menu.user_management.notifications.notification_groups"), admin_notification_groups_path }
-                  li { link_to t("active_admin.menu.user_management.notifications.notifications"), admin_notifications_path }
-                end
-              end
-            end
-          end
-        end
+    build_top_bar
+    aside id: "side-nav", class: "side-nav", "aria-label": t("active_admin.shared.menu") do
+      nav class: "side-nav__menu" do
+        MENU.each { |group| build_group(group) }
       end
     end
-
-    current_user = @arbre_context.assigns[:current_user]
-    div class: "c-nav user-nav" do
-      div class: "list" do
-        ul class: "global-search-trigger" do
-          li do
-            button type: "button", class: "global-search-open", "aria-label": t("active_admin.global_search.button") do
-              text_node '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'.html_safe
-              span t("active_admin.global_search.button"), class: "global-search-open__label"
-              kbd "#{shortcut_modifier} K", class: "global-search-open__shortcut"
-            end
-          end
-        end
-        ul do
-          li do
-            a class: "user-menu-toggle", title: current_user.email do
-              span current_user.email.first.upcase, class: "avatar"
-            end
-            ul do
-              li class: "menu-section" do
-                link_to current_user.email, admin_user_path(current_user.id), class: "menu-user"
-              end
-              li class: "menu-label" do
-                text_node t("active_admin.menu.language.language")
-              end
-              %i[en fr es].each do |locale|
-                li do
-                  link_to t("locales.#{locale}"), admin_dashboard_change_language_path(locale: locale), method: :post,
-                    class: (I18n.locale == locale) ? "current" : nil
-                end
-              end
-              li class: "menu-section" do
-                link_to t("active_admin.menu.logout"), destroy_user_session_path, class: "logout"
-              end
-            end
-          end
-        end
-      end
-    end
-
-    menu_label = I18n.t("active_admin.shared.menu")
-    button type: "button", class: "nav-toggle", title: menu_label, "aria-label": menu_label, "aria-expanded": "false" do
-      text_node <<~SVG.html_safe
-        <svg class="nav-toggle__open" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <svg class="nav-toggle__close" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      SVG
-    end
-
+    div class: "side-nav__backdrop"
     global_search_dialog
     text_node helpers.render("active_admin/confirm_dialog")
   end
 
   private
+
+  def build_top_bar
+    div class: "top-bar" do
+      label = t("active_admin.shared.menu")
+      button type: "button", class: "nav-toggle", title: label, "aria-label": label, "aria-controls": "side-nav", "aria-expanded": (!collapsed?).to_s do
+        text_node icon(:menu)
+      end
+      build_logo
+      div class: "top-bar__actions" do
+        build_global_search_trigger
+        build_user_menu
+        build_logout_link
+      end
+    end
+  end
+
+  def build_global_search_trigger
+    button type: "button", class: "global-search-open", "aria-label": t("active_admin.global_search.button") do
+      text_node '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'.html_safe
+      span t("active_admin.global_search.button"), class: "global-search-open__label"
+      kbd "#{shortcut_modifier} K", class: "global-search-open__shortcut"
+    end
+  end
 
   def global_search_dialog
     dialog id: "global-search", class: "global-search", title: t("active_admin.global_search.button"), "data-url": admin_global_search_path do
@@ -202,5 +143,89 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
 
   def shortcut_modifier
     helpers.request.user_agent.to_s.match?(/Mac|iPhone|iPad/) ? "⌘" : "Ctrl"
+  end
+
+  def build_logo
+    a href: admin_dashboard_path, class: "nav-logo" do
+      text_node image_tag(image_url("logo.svg"), alt: "Open Timber Portal")
+      span Rails.env.humanize, class: "env env-#{Rails.env}"
+    end
+  end
+
+  def build_group(group)
+    details class: "nav-group", "data-group": group[:id], open: group_open?(group) do
+      summary do
+        text_node icon(group[:icon]) if group[:icon]
+        span t("active_admin.menu.#{group[:label]}"), class: "nav-group__label"
+      end
+      ul do
+        group[:items].each do |item|
+          li { item[:items] ? build_group(item) : build_link(item) }
+        end
+      end
+    end
+  end
+
+  def build_link(item)
+    path = helpers.public_send(item[:path])
+    current = path == @current_path
+    a t("active_admin.menu.#{item[:label]}"), href: path, class: ("is-current" if current), "aria-current": ("page" if current)
+  end
+
+  def build_user_menu
+    user = @arbre_context.assigns[:current_user]
+    details class: "user-nav" do
+      summary title: user.email, "aria-label": user.email do
+        span user.email.first.upcase, class: "avatar"
+        span user.email, class: "user-nav__email"
+      end
+      div class: "user-menu" do
+        text_node link_to(user.email, admin_user_path(user.id), class: "user-menu__email")
+        div t("active_admin.menu.language.language"), class: "user-menu__label"
+        %i[en fr es].each do |locale|
+          current = I18n.locale == locale
+          text_node link_to(t("locales.#{locale}"), admin_dashboard_change_language_path(locale: locale), method: :post,
+            class: ("is-current" if current), "aria-current": ("true" if current))
+        end
+        text_node link_to(icon(:logout) + t("active_admin.menu.logout"), destroy_user_session_path, class: "logout")
+      end
+    end
+  end
+
+  # Wide screens only; narrow ones keep it in the user menu alone
+  def build_logout_link
+    label = t("active_admin.menu.logout")
+    text_node link_to(icon(:logout), destroy_user_session_path, class: "top-bar-logout", title: label, "aria-label": label)
+  end
+
+  def icon(name)
+    %(<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">#{ICONS.fetch(name)}</svg>).html_safe # rubocop:disable Rails/OutputSafety -- only the static ICONS markup
+  end
+
+  def collapsed?
+    helpers.cookies[COLLAPSED_COOKIE] == "1"
+  end
+
+  # The current group, plus any group the user left open (side_nav.js keeps the cookie)
+  def group_open?(group)
+    contains_current?(group) || helpers.cookies[OPEN_GROUPS_COOKIE].to_s.split(",").include?(group[:id])
+  end
+
+  def contains_current?(group)
+    group[:items].any? { |item| item[:items] ? contains_current?(item) : helpers.public_send(item[:path]) == @current_path }
+  end
+
+  # The menu path the current page belongs to: the longest one the request path starts with
+  def current_menu_path
+    request_path = helpers.request.path
+    return admin_dashboard_path if request_path == admin_root_path
+
+    menu_paths(MENU).map { helpers.public_send(it) }
+      .select { |path| request_path == path || request_path.start_with?("#{path}/") }
+      .max_by(&:length)
+  end
+
+  def menu_paths(items)
+    items.flat_map { |item| item[:items] ? menu_paths(item[:items]) : [item[:path]] }
   end
 end
