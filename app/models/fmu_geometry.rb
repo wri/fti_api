@@ -4,10 +4,10 @@
 #
 # Table name: fmu_geometries
 #
-#  id         :bigint           not null, primary key
-#  fmu_id     :integer          not null
-#  geojson    :jsonb
-#  geometry   :geometry         geometry, 0
+#  id                :bigint           not null, primary key
+#  fmu_id            :integer          not null
+#  geojson           :jsonb
+#  geometry          :geometry         geometry, 0
 #  centroid          :geometry         geometry, 0
 #  source_properties :jsonb
 #  created_at        :datetime         not null

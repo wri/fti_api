@@ -4,7 +4,6 @@
 #
 #  id                   :integer          not null, primary key
 #  country_id           :integer
-#  geojson              :jsonb
 #  created_at           :datetime         not null
 #  updated_at           :datetime         not null
 #  certification_fsc    :boolean          default(FALSE), not null
@@ -14,7 +13,6 @@
 #  certification_fsc_cw :boolean          default(FALSE), not null
 #  certification_tlv    :boolean          default(FALSE), not null
 #  forest_type          :integer          default("fmu"), not null
-#  geometry             :geometry         geometry, 0
 #  deleted_at           :datetime
 #  certification_ls     :boolean          default(FALSE), not null
 #  name                 :string           not null

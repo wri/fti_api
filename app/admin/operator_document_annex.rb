@@ -132,7 +132,7 @@ ActiveAdmin.register OperatorDocumentAnnex do
     as: :select,
     label: -> { I18n.t("activerecord.models.fmu.one") },
     collection: -> { Fmu.by_name_asc.pluck(:name) }
-  filter :status, as: :select, collection: OperatorDocumentAnnex.statuses.transform_keys(&:humanize)
+  filter :status, as: :select, collection: -> { OperatorDocumentAnnex.human_enum_options(:status, database_values: true) }
   filter :updated_at
 
   dependent_filters do

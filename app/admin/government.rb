@@ -52,7 +52,7 @@ ActiveAdmin.register Government do
     }
   end
 
-  sidebar I18n.t("activerecord.models.observation.other"), only: :show do
+  sidebar :observations, only: :show do
     attributes_table_for resource do
       ul do
         resource.observations.collect do |obs|

@@ -4,23 +4,25 @@
 #
 # Table name: operators
 #
-#  id                :integer          not null, primary key
-#  operator_type     :string
-#  country_id        :integer
-#  created_at        :datetime         not null
-#  updated_at        :datetime         not null
-#  is_active         :boolean          default(TRUE), not null
-#  logo              :string
-#  operator_id       :string
-#  fa_id             :string
-#  address           :string
-#  website           :string
-#  approved          :boolean          default(TRUE), not null
-#  holding_id        :integer
-#  country_doc_rank  :integer
-#  country_operators :integer
-#  name              :string
-#  slug              :string
+#  id                      :integer          not null, primary key
+#  operator_type           :string
+#  country_id              :integer
+#  created_at              :datetime         not null
+#  updated_at              :datetime         not null
+#  is_active               :boolean          default(TRUE), not null
+#  logo                    :string
+#  operator_id             :string
+#  fa_id                   :string
+#  address                 :string
+#  website                 :string
+#  approved                :boolean          default(TRUE), not null
+#  holding_id              :integer
+#  country_doc_rank        :integer
+#  country_operators       :integer
+#  name                    :string
+#  slug                    :string
+#  details                 :string
+#  details_translated_from :string
 #
 
 class Operator < ApplicationRecord
@@ -128,7 +130,11 @@ class Operator < ApplicationRecord
     end
 
     def translated_types
-      types.map { |t| [I18n.t("operator_types.#{t}", default: t), t.camelize] }
+      types.map { |t| [translated_type(t), t] }
+    end
+
+    def translated_type(type)
+      type.presence && I18n.t("operator_types.#{type}", default: type)
     end
   end
 

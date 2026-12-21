@@ -30,6 +30,10 @@ class RequiredOperatorDocument < ApplicationRecord
 
   normalizes :name, with: -> { it.strip }
 
+  include CountryOrFmuType
+
+  STI_TYPES = %w[RequiredOperatorDocumentCountry RequiredOperatorDocumentFmu].freeze
+
   include Translatable
   translates_with_versions :explanation, paranoia: true, touch: true
   active_admin_translates :explanation

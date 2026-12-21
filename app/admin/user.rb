@@ -28,7 +28,7 @@ ActiveAdmin.register User do
   filter :user_permission_user_role_eq,
     label: proc { I18n.t("shared.role") },
     as: :select,
-    collection: -> { UserPermission.user_roles }
+    collection: -> { UserPermission.human_enum_options(:user_role, database_values: true) }
   filter :name_in, label: -> { User.human_attribute_name(:name) }, as: :select, collection: -> { User.includes(:user_permission, :operator, :observer, country: :translations).map(&:name).uniq.compact.sort_by(&:downcase) }
   filter :email, as: :select
   filter :created_at
@@ -74,14 +74,14 @@ ActiveAdmin.register User do
   end
 
   index do
-    column("Activation") do |user|
+    column(I18n.t("active_admin.users_page.activation")) do |user|
       if user.id != current_user.id
         if user.is_active
-          a "Deactivate", href: deactivate_admin_user_path(user), "data-method": :put,
-            "data-confirm": "Are you sure you want to DEACTIVATE user #{user.name}"
+          a I18n.t("shared.deactivate"), href: deactivate_admin_user_path(user), "data-method": :put,
+            "data-confirm": I18n.t("active_admin.users_page.confirm_deactivate", name: user.name)
         else
-          a "Activate", href: activate_admin_user_path(user), "data-method": :put,
-            "data-confirm": "Are you sure you want to ACTIVATE user #{user.name}"
+          a I18n.t("shared.activate"), href: activate_admin_user_path(user), "data-method": :put,
+            "data-confirm": I18n.t("active_admin.users_page.confirm_activate", name: user.name)
         end
       end
     end
@@ -132,7 +132,7 @@ ActiveAdmin.register User do
         status_tag user.access_locked?
       end
       row :locked_at if resource.locked_at.present?
-      row :locale
+      row(:locale) { |u| I18n.t("locales.#{u.locale}", default: u.locale) if u.locale.present? }
       row :country
       row :web_url
       row :current_sign_in_at
@@ -150,7 +150,7 @@ ActiveAdmin.register User do
       if can_change_access
         f.object.build_user_permission if f.object.user_permission.nil?
         f.semantic_fields_for :user_permission do |p|
-          p.input :user_role, as: :select, collection: UserPermission.user_roles.keys, include_blank: false
+          p.input :user_role, as: :select, collection: UserPermission.human_enum_options(:user_role), include_blank: false
         end
       end
       if editor_is_admin
@@ -159,11 +159,11 @@ ActiveAdmin.register User do
         # f.input :managed_observers
         f.input :qc1_observers,
           as: :select,
-          hint: "You can see the current QC person in parentheses. Setting a new QC person will replace the current one",
+          hint: I18n.t("active_admin.users_page.qc_observers_hint"),
           collection: Observer.includes(:responsible_qc1).by_name_asc.map { |o| [o.responsible_qc1.present? ? "#{o.name} (QC: #{o.responsible_qc1.name})" : o.name, o.id] }
         f.input :qc2_observers,
           as: :select,
-          hint: "You can see the current QC person in parentheses. Setting a new QC person will replace the current one",
+          hint: I18n.t("active_admin.users_page.qc_observers_hint"),
           collection: Observer.includes(:responsible_qc2).by_name_asc.map { |o| [o.responsible_qc2.present? ? "#{o.name} (QC: #{o.responsible_qc2.name})" : o.name, o.id] }
         f.input :operator
         f.input :holding
