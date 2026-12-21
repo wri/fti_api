@@ -3,10 +3,13 @@
 module ActiveAdmin
   # Index filters: the main ones in a row above the table, the rest in a "More filters" drawer of the same form
   # (filters_bar.js). Mark the main ones with `filter :name, primary: true`, else the first ones are main.
+  # The classic design (AdminDesignHelper) keeps ActiveAdmin's filters sidebar.
   module FiltersBarExtension
     DEFAULT_PRIMARY_COUNT = 3
 
     def active_admin_filters_form_for(search, filters, options = {})
+      return super(search, filters.transform_values { |opts| opts.except(:primary) }, options) if admin_design_classic?
+
       options = {builder: ActiveAdmin::Filters::FormBuilder, url: collection_path, html: {class: "filter_form"}}
         .deep_merge(options)
         .deep_merge(html: {method: :get, "aria-label": I18n.t("active_admin.sidebars.filters")}, as: :q)

@@ -6,6 +6,7 @@
 //= require confirm_dialog
 //= require batch_action_modal
 //= require toasts
+//= require admin_design_switch
 //= require side_nav
 //= require light_dismiss
 //= require scope_overflow
