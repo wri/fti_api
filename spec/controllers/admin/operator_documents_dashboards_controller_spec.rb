@@ -33,11 +33,11 @@ RSpec.describe Admin::ProducerDocumentsDashboardsController, type: :controller d
   describe "GET index with all countries filter" do
     before { get :index, params: {q: {by_country: "null"}} }
 
-    it "keeps the option selected and shows it in current filters" do
+    it "keeps the all countries option selected" do
       doc = response.parsed_body
-      expect(doc.css("#q_by_country option[selected]").pluck("value")).to eq(["null"])
-      current_filters = doc.css("#search_status_sidebar_section li").map { |li| li.text.squish }
-      expect(current_filters).to include("Country equals All Countries")
+      selected = doc.css("#q_by_country option[selected]")
+      expect(selected.pluck("value")).to eq(["null"])
+      expect(selected.map { |option| option.text.squish }).to eq(["All Countries"])
     end
   end
 

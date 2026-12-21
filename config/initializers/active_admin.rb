@@ -371,10 +371,15 @@ ActiveAdmin.before_load do |app|
   ActiveAdmin::DSL.include ActiveAdmin::Paranoia::DSLExtension
   ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::Paranoia::IndexTableForExtension
   ActiveAdmin::Views::AttributesTable.prepend ActiveAdmin::Translations::TranslatedRowExtension
-  ActiveAdmin::Views::ActiveFiltersSidebarContent.prepend ActiveAdmin::ActiveFiltersSidebarExtension
   ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FontPreloadExtension
   ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::FlashToastsExtension
+  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::AdminDesignExtension
   ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::CollapsibleSidebarExtension
+  ActiveAdmin::Views::Pages::Base.prepend ActiveAdmin::SidebarFirstExtension
+  ActiveAdmin::Filters::ViewHelper.prepend ActiveAdmin::FiltersBarExtension
+  ActiveAdmin::Filters::ActiveSidebar.prepend ActiveAdmin::ClassicActiveSidebarExtension
+  ActiveAdmin::Views::ActiveFiltersSidebarContent.prepend ActiveAdmin::ActiveFiltersSidebarExtension
+  ActiveAdmin::Inputs::Filters::Base.prepend ActiveAdmin::FilterPlaceholdersExtension
   ActiveAdmin::Views::IndexAsTable::IndexTableFor.prepend ActiveAdmin::CellClampExtension
   ActiveAdmin::ViewHelpers::DisplayHelper.prepend ActiveAdmin::EnumFormatExtension
   ActiveAdminAddons::TagBuilder.prepend ActiveAdmin::TagLabelExtension

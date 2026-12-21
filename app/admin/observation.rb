@@ -155,12 +155,12 @@ ActiveAdmin.register Observation do
 
   # region filters
   filter :id, as: :numeric_range_filter
-  filter :validation_status,
+  filter :validation_status, primary: true,
     as: :select,
     input_html: {multiple: true},
     collection: -> { Observation.human_enum_options(:validation_status, database_values: true) }
-  filter :country, as: :select, collection: -> { limit_to_access_countries(Country.with_observations.by_name_asc) }
-  filter :operator, as: :select, collection: -> { limit_to_access_countries(Operator.by_name_asc) }
+  filter :country, primary: true, as: :select, collection: -> { limit_to_access_countries(Country.with_observations.by_name_asc) }
+  filter :operator, primary: true, as: :select, collection: -> { limit_to_access_countries(Operator.by_name_asc) }
   filter :fmu, as: :select, collection: -> { limit_to_access_countries(Fmu.by_name_asc) }
   filter :governments, as: :select, label: -> { Government.human_attribute_name(:government_entity) }, collection: -> { limit_to_access_countries(Government.by_entity_asc) }
   filter :subcategory_category_id, label: -> { I18n.t("activerecord.models.category") }, as: :select, collection: -> { Category.by_name_asc }
@@ -168,7 +168,7 @@ ActiveAdmin.register Observation do
   filter :severity_level, as: :select, collection: -> {
     [[I18n.t("filters.unknown"), 0], [I18n.t("filters.low"), 1], [I18n.t("filters.medium"), 2], [I18n.t("filters.high"), 3]]
   }
-  filter :observers, as: :select, label: -> { I18n.t("activerecord.models.observer") }, collection: -> { limit_to_access_countries(Observer.by_name_asc) }
+  filter :observers, primary: true, as: :select, label: -> { I18n.t("activerecord.models.observer") }, collection: -> { limit_to_access_countries(Observer.by_name_asc) }
   filter :observation_report,
     label: -> { I18n.t("activerecord.models.observation_report") }, as: :select,
     collection: -> { limit_to_access_countries(ObservationReport.order(:title)) }

@@ -72,6 +72,8 @@ en:
     move: "Move"
     data: 'Data'
     filters:
+      more_filters: "More filters"
+      remove_filter: "Remove filter"
       buttons:
         filter: "Filter"
         clear: "Clear Filters"
@@ -104,6 +106,9 @@ en:
     main_content: "Please implement %{model}#main_content to display content."
     logout: "Logout"
     toggle_sidebar: "Show or hide the sidebar"
+    admin_design:
+      use_classic: "Use the classic design"
+      use_sidebar: "Use the new design"
     sidebars:
       filters: "Filters"
       search_status: "Search Status"

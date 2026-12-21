@@ -47,14 +47,14 @@ ActiveAdmin.register RequiredOperatorDocument do
   filter :contract_signature,
     label: proc { I18n.t("active_admin.required_operator_document_page.publication_authorization") },
     as: :select, collection: [[I18n.t("active_admin.true"), true], [I18n.t("active_admin.false"), false]]
-  filter :required_operator_document_group
-  filter :country, collection: -> { limit_to_access_countries(Country.joins(:required_operator_documents).by_name_asc.distinct) }
+  filter :required_operator_document_group, primary: true
+  filter :country, primary: true, collection: -> { limit_to_access_countries(Country.joins(:required_operator_documents).by_name_asc.distinct) }
   filter :type, as: :select, collection: -> { RequiredOperatorDocument.type_options }
   filter "forest_types_contains_array",
     as: :select,
     label: proc { Fmu.human_attribute_name(:forest_type) },
     collection: -> { ForestType.select_collection }
-  filter :name, as: :select, collection: -> { limit_to_access_countries(RequiredOperatorDocument.order(:name)).pluck(:name).uniq }
+  filter :name, primary: true, as: :select, collection: -> { limit_to_access_countries(RequiredOperatorDocument.order(:name)).pluck(:name).uniq }
   filter :updated_at
 
   form do |f|

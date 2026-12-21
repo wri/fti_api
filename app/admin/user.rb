@@ -18,19 +18,19 @@ ActiveAdmin.register User do
     permitted + [:is_active, {user_permission_attributes: [:id, :user_role, {permission_sets: []}, {access_country_ids: []}]}]
   end
 
-  filter :country, as: :select, collection: -> { Country.joins(:users).by_name_asc.distinct }
+  filter :country, primary: true, as: :select, collection: -> { Country.joins(:users).by_name_asc.distinct }
   filter :holding_id_or_operator_holding_id,
     label: User.human_attribute_name(:holding),
     as: :select,
     collection: -> { Holding.order(:name) }
-  filter :operator
+  filter :operator, primary: true
   filter :observer
   filter :user_permission_user_role_eq,
     label: proc { I18n.t("shared.role") },
     as: :select,
     collection: -> { UserPermission.human_enum_options(:user_role, database_values: true) }
   filter :name_in, label: -> { User.human_attribute_name(:name) }, as: :select, collection: -> { User.includes(:user_permission, :operator, :observer, country: :translations).map(&:name).uniq.compact.sort_by(&:downcase) }
-  filter :email, as: :select
+  filter :email, primary: true, as: :select
   filter :created_at
 
   scope -> { I18n.t("active_admin.all") }, :all, default: true

@@ -119,6 +119,8 @@ fr:
     has_many_remove: "Enlever"
     data: 'Données'
     filters:
+      more_filters: "Plus de filtres"
+      remove_filter: "Retirer le filtre"
       buttons:
         filter: "Filtrer"
         clear: "Supprimer les filtres"
@@ -151,6 +153,9 @@ fr:
     main_content: "Veuillez implémenter %{model}#main_content pour afficher le contenu."
     logout: "Déconnexion"
     toggle_sidebar: "Afficher ou masquer le panneau latéral"
+    admin_design:
+      use_classic: "Utiliser l’ancien design"
+      use_sidebar: "Utiliser le nouveau design"
     sidebars:
       filters: "Filtres"
       search_status: "Statut de la recherche"

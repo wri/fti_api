@@ -5,7 +5,8 @@
 //= require confirm_dialog
 //= require batch_action_modal
 //= require toasts
-//= require header_nav
+//= require admin_design_switch
+//= require side_nav
 //= require light_dismiss
 //= require scope_overflow
 //= require global_search
@@ -16,8 +17,8 @@
 //= require translated_attributes
 //= require version_history
 //= require index-filters
-//= require collapsible_sidebar
 //= require sidebar_sections
+//= require filters_bar
 //= require table_cells
 //= require sticky_scrollbar
 //= require column_picker

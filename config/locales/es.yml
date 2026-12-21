@@ -117,6 +117,8 @@ es:
     move: "Mover"
     data: 'Datos'
     filters:
+      more_filters: "Más filtros"
+      remove_filter: "Quitar filtro"
       buttons:
         filter: "Filtrar"
         clear: "Limpiar filtros"
@@ -149,6 +151,9 @@ es:
     main_content: "Por favor implemente %{model}#main_content para mostrar contenido."
     logout: "Cerrar sesión"
     toggle_sidebar: "Mostrar u ocultar el panel lateral"
+    admin_design:
+      use_classic: "Usar el diseño clásico"
+      use_sidebar: "Usar el nuevo diseño"
     sidebars:
       filters: "Filtros"
       search_status: "Estado de búsqueda"
