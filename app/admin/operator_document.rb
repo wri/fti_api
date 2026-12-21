@@ -229,15 +229,15 @@ ActiveAdmin.register OperatorDocument do
 
   filter :public
   filter :id
-  filter :required_operator_document_country_id,
+  filter :required_operator_document_country_id, primary: true,
     label: proc { I18n.t("activerecord.models.country.one") },
     as: :select,
     collection: -> { Country.joins(:required_operator_documents).by_name_asc.distinct }
-  filter :required_operator_document,
+  filter :required_operator_document, primary: true,
     collection: -> { RequiredOperatorDocument.with_generic.includes(country: :translations).order(:country_id, :name).map { |r| [r.name_with_country, r.id] } }
-  filter :operator, as: :select, collection: -> { Operator.by_name_asc }
+  filter :operator, primary: true, as: :select, collection: -> { Operator.by_name_asc }
   filter :fmu, as: :select, label: -> { I18n.t("activerecord.models.fmu.other") }, collection: -> { Fmu.by_name_asc }
-  filter :status, as: :select, collection: -> { OperatorDocument.human_enum_options(:status, database_values: true) }
+  filter :status, primary: true, as: :select, collection: -> { OperatorDocument.human_enum_options(:status, database_values: true) }
   filter :type, as: :select, collection: -> { OperatorDocument.type_options }
   filter :source, as: :select, collection: -> { OperatorDocument.human_enum_options(:source, database_values: true) }
   filter :updated_at

@@ -40,13 +40,12 @@ RSpec.describe Admin::ObservationReportsDashboardsController, type: :controller 
       get :index, params: {q: {by_country: "null"}}
     end
 
-    it "keeps the option selected, shows it in current filters and returns only all countries rows" do
+    it "keeps the all countries option selected and returns only all countries rows" do
       doc = response.parsed_body
 
-      expect(doc.css("#q_by_country option[selected]").pluck("value")).to eq(["null"])
-
-      current_filters = doc.css("#search_status_sidebar_section li").map { |li| li.text.squish }
-      expect(current_filters).to include("Country equals All Countries")
+      selected = doc.css("#q_by_country option[selected]")
+      expect(selected.pluck("value")).to eq(["null"])
+      expect(selected.map { |option| option.text.squish }).to eq(["All Countries"])
 
       rows = doc.css(".index_table tbody tr")
       expect(rows).to be_present
