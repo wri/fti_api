@@ -214,9 +214,10 @@ RSpec.describe UploadsController, type: :request do
 
     context "special paper trail history handling" do
       # gov document keeps history of changed attachments - not removing files after update
-      let(:gov_document) { create(:gov_document, :file) }
+      let(:gov_document) { create(:gov_document, :file, force_status: "doc_valid") }
 
       before do
+        allow(GovDocument).to receive(:country_pages_enabled?).and_return(true)
         @previous_url = gov_document.attachment.url
 
         gov_document.attachment = Rack::Test::UploadedFile.new(File.join(Rails.root, "spec", "support", "files", "doc.pdf"))
@@ -244,9 +245,12 @@ RSpec.describe UploadsController, type: :request do
     end
 
     context "soft deleted records handling" do
-      let(:gov_document) { create(:gov_document, :file) }
+      let(:gov_document) { create(:gov_document, :file, force_status: "doc_valid") }
 
-      before { gov_document.destroy! }
+      before do
+        allow(GovDocument).to receive(:country_pages_enabled?).and_return(true)
+        gov_document.destroy!
+      end
 
       it "returns 404 for soft deleted records" do
         get gov_document.attachment.url
@@ -262,6 +266,74 @@ RSpec.describe UploadsController, type: :request do
 
           expect(response).to have_http_status(:ok)
           expect(response.headers["Content-Disposition"]).to include("inline")
+        end
+      end
+    end
+
+    context "gov document files" do
+      let(:country) { create(:country) }
+      let(:valid_document) { create(:gov_document, :file, force_status: "doc_valid", country: country) }
+      let(:pending_document) { create(:gov_document, :file, force_status: "doc_pending", country: country) }
+      let(:government_user) { create(:government_user, country: country) }
+
+      context "when country pages are disabled" do
+        before { allow(GovDocument).to receive(:country_pages_enabled?).and_return(false) }
+
+        it "returns 404 for a valid document without logging in" do
+          get valid_document.attachment.url
+
+          expect(response).to have_http_status(:not_found)
+        end
+
+        it "returns 404 for a valid document to the country's government user" do
+          initialize_download_session(authorize_headers(government_user.id))
+          get valid_document.attachment.url
+
+          expect(response).to have_http_status(:not_found)
+        end
+
+        it "returns the file to a signed in admin" do
+          sign_in admin
+          get pending_document.attachment.url
+
+          expect(response).to have_http_status(:ok)
+        end
+
+        it "returns the file to an admin with download session" do
+          initialize_download_session(admin_headers)
+          get valid_document.attachment.url
+
+          expect(response).to have_http_status(:ok)
+        end
+      end
+
+      context "when country pages are enabled" do
+        before { allow(GovDocument).to receive(:country_pages_enabled?).and_return(true) }
+
+        it "returns a valid document without logging in" do
+          get valid_document.attachment.url
+
+          expect(response).to have_http_status(:ok)
+        end
+
+        it "returns 404 for a pending document without logging in" do
+          get pending_document.attachment.url
+
+          expect(response).to have_http_status(:not_found)
+        end
+
+        it "returns 404 for a pending document to another country's government user" do
+          initialize_download_session(authorize_headers(create(:government_user).id))
+          get pending_document.attachment.url
+
+          expect(response).to have_http_status(:not_found)
+        end
+
+        it "returns a pending document to the country's government user" do
+          initialize_download_session(authorize_headers(government_user.id))
+          get pending_document.attachment.url
+
+          expect(response).to have_http_status(:ok)
         end
       end
     end
