@@ -128,12 +128,16 @@ ActiveAdmin.register Observation do
   end
 
   sidebar :documents, only: [:show] do
-    attributes_table_for resource do
-      ul do
-        resource.observation_documents.collect do |od|
-          li link_to(od.name, admin_evidence_path(od.id))
+    if resource.observation_documents.any?
+      attributes_table_for resource do
+        ul do
+          resource.observation_documents.collect do |od|
+            li link_to(od.name, admin_evidence_path(od.id))
+          end
         end
       end
+    else
+      span I18n.t("active_admin.shared.none"), class: "empty"
     end
   end
 
