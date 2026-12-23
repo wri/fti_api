@@ -166,7 +166,8 @@ body.active_admin {
   box-sizing: border-box !important;
 }
 
-#producer_documents .panel_contents {
+#producer_documents .panel_contents,
+#producer_score_history .panel_contents {
   overflow-x: auto;
 }
 

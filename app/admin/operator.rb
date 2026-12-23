@@ -233,6 +233,9 @@ ActiveAdmin.register Operator, as: "Producer" do
   end
 
   show do
+    # same format as on the portal: 97.22%, 100%
+    percentage = ->(value) { "#{format("%.2f", value * 100).delete_suffix(".00")}%" if value }
+
     attributes_table do
       row :id
       row :is_active
@@ -250,7 +253,7 @@ ActiveAdmin.register Operator, as: "Producer" do
       row :website
       row :fmus
       row :percentage_valid_documents_all do |operator|
-        operator.score_operator_document&.all
+        percentage.call(operator.score_operator_document&.all)
       end
       row :obs_per_visit do |operator|
         operator.score_operator_observation&.obs_per_visit
@@ -298,28 +301,29 @@ ActiveAdmin.register Operator, as: "Producer" do
               ]
             }
           end
+        end
+      end
 
-          row I18n.t("active_admin.operator_page.score_history_table") do
-            scores = ScoreOperatorDocument.where(operator_id: resource.id).order(date: :desc).to_a
-            table_for ScoreOperatorDocumentDecorator.decorate_collection(scores, self) do
-              column ScoreOperatorDocument.human_attribute_name(:date), :date
-              column ScoreOperatorDocument.human_attribute_name(:all), :all
-              column ScoreOperatorDocument.human_attribute_name(:fmu), :fmu
-              column ScoreOperatorDocument.human_attribute_name(:country), :country
-              column ScoreOperatorDocument.human_attribute_name(:total), :total
-              column ScoreOperatorDocument.human_attribute_name(:public_summary_diff) do |score|
-                idx = scores.index(score.model)
-                prev_score = scores[idx + 1]
-                score.public_summary_diff(prev_score)
-              end
-              column ScoreOperatorDocument.human_attribute_name(:private_summary_diff) do |score|
-                idx = scores.index(score.model)
-                prev_score = scores[idx + 1]
-                score.private_summary_diff(prev_score)
-              end
-              column I18n.t("active_admin.operator_page.documents"), &:document_history_link
-            end
-          end
+      panel I18n.t("active_admin.operator_page.score_history_table"), id: "producer_score_history" do
+        history = ScoreOperatorDocument.where(operator_id: resource.id).order(date: :desc)
+        total = history.count
+        visible = (params[:scores] == "all") ? total : 10
+        scores = history.limit(visible + 1).to_a # one more to compare the last visible one with
+        previous_scores = scores.each_cons(2).to_h { |score, previous| [score.id, previous] }
+
+        table_for ScoreOperatorDocumentDecorator.decorate_collection(scores.first(visible), self) do
+          column ScoreOperatorDocument.human_attribute_name(:date), :date
+          column(ScoreOperatorDocument.human_attribute_name(:all)) { |score| percentage.call(score.all) }
+          column(ScoreOperatorDocument.human_attribute_name(:fmu)) { |score| percentage.call(score.fmu) }
+          column(ScoreOperatorDocument.human_attribute_name(:country)) { |score| percentage.call(score.country) }
+          column ScoreOperatorDocument.human_attribute_name(:total), :total
+          column(ScoreOperatorDocument.human_attribute_name(:public_summary_diff)) { |score| score.public_summary_diff(previous_scores[score.id]) }
+          column(ScoreOperatorDocument.human_attribute_name(:private_summary_diff)) { |score| score.private_summary_diff(previous_scores[score.id]) }
+          column I18n.t("active_admin.operator_page.documents"), &:document_history_link
+        end
+        if total > visible
+          text_node link_to(I18n.t("active_admin.operator_page.show_all_scores", count: total),
+            admin_producer_path(resource, scores: "all", anchor: "producer_score_history"))
         end
       end
     end
