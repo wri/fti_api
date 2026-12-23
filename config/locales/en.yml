@@ -437,6 +437,7 @@ en:
       documents: 'Documents'
       marked_as_relevant: 'Marked as relevant'
       view_all_documents: 'View all'
+      show_all_scores: 'Show all (%{count})'
       scores: 'Scores'
     required_operator_document_page:
       exists: 'Exists'

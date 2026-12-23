@@ -28,5 +28,13 @@ RSpec.describe ScoreOperatorDocumentDecorator do
     it "shows valid public diff" do
       expect(subject.public_summary_diff(prev_score)).to match_snapshot("decorators/sod_decorator_public_diff", format: :text)
     end
+
+    it "shows all statuses when there is no previous score" do
+      expect(subject.public_summary_diff(nil)).to eq("Valid 1, Expired 0, Not provided 2, Not required 0")
+    end
+
+    it "shows a dash when nothing changed" do
+      expect(subject.public_summary_diff(last_score)).to eq("–")
+    end
   end
 end
