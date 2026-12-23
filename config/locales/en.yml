@@ -116,9 +116,6 @@ en:
       fmus: "FMUs"
       observations: "Observations"
       sawmills: "Sawmills"
-      valid_documents: "Valid documents"
-      pending_documents: "Pending documents"
-      invalid_documents: "Invalid documents"
       documents: "Documents"
       version_info: "Version info"
       dependent_filters: "Dependent filters"
@@ -433,15 +430,14 @@ en:
       obs_visit: 'Obs/Visit'
       with_fa_uuid: 'With FA UUID'
       fmus_id_null: 'Without active FMUs'
-      valid_documents: 'Valid Documents'
-      pending_documents: 'Pending Documents'
-      invalid_documents: 'Invalid Documents'
       operator_details: 'Producer Details'
       fa_id: 'Forest Atlas UUID'
       score_history_table: 'Score History Table'
       remove_logo: 'Remove logo'
       documents: 'Documents'
       marked_as_relevant: 'Marked as relevant'
+      view_all_documents: 'View all'
+      scores: 'Scores'
     required_operator_document_page:
       exists: 'Exists'
       publication_authorization: 'Publication Authorization'

@@ -21,6 +21,16 @@ RSpec.describe Admin::ProducersController, type: :controller do
       expect(response.body).not_to include("fmus_sidebar_section", "observations_sidebar_section")
     end
 
+    it "lists the documents with their status, the ones needing action first" do
+      operator.operator_documents.first.update_columns(status: "doc_not_provided")
+      create(:operator_document_fmu, operator: operator, force_status: "doc_pending")
+      subject
+      statuses = Capybara.string(response.body).all("#producer_documents tbody .status_tag").map(&:text)
+      expect(statuses.size).to eq(operator.operator_documents.count)
+      expect(statuses.first).to eq("Pending")
+      expect(statuses.last).to eq("Not provided")
+    end
+
     it "shows the observations list when all of them are deleted" do
       create(:observation, operator: operator, country: operator.country).destroy
       subject
