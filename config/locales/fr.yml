@@ -477,6 +477,7 @@ fr:
       documents: 'Documents'
       marked_as_relevant: 'Marqué comme exploitant concerné'
       view_all_documents: 'Voir tout'
+      show_all_scores: 'Tout afficher (%{count})'
       scores: 'Scores'
     fmus_page:
       certification: Certification
