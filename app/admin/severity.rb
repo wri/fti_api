@@ -24,7 +24,7 @@ ActiveAdmin.register Severity do
   filter :created_at
   filter :updated_at
 
-  sidebar :observations, only: :show do
+  sidebar :observations, only: :show, if: proc { Observation.where(law: resource).any? } do
     sidebar = Observation.where(law: resource).collect do |obs|
       auto_link(obs, obs.id)
     end

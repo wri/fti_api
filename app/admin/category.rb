@@ -16,7 +16,7 @@ ActiveAdmin.register Category do
 
   permit_params :category_type, translations_attributes: [:id, :locale, :name, :_destroy]
 
-  sidebar :subcategories, only: :show do
+  sidebar :subcategories, only: :show, if: proc { resource.subcategories.with_translations(I18n.locale).any? } do
     sidebar = Subcategory.with_translations(I18n.locale).where(category: resource).collect do |s|
       auto_link(s, s.name.camelize)
     end
