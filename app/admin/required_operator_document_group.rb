@@ -8,7 +8,7 @@ ActiveAdmin.register RequiredOperatorDocumentGroup do
   actions :all, except: :destroy
   permit_params :position, translations_attributes: [:id, :locale, :name]
 
-  sidebar :required_operator_documents, only: :show do
+  sidebar :required_operator_documents, only: :show, if: proc { resource.required_operator_documents.any? } do
     sidebar = RequiredOperatorDocument.where(required_operator_document_group: resource).collect do |rod|
       auto_link(rod, rod.name.camelize)
     end

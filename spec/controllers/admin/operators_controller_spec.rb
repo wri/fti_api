@@ -14,6 +14,18 @@ RSpec.describe Admin::ProducersController, type: :controller do
     subject { get :show, params: {id: operator.id} }
 
     it { is_expected.to be_successful }
+
+    it "hides the sidebar lists that are empty" do
+      subject
+      expect(response.body).to include("sawmills_sidebar_section")
+      expect(response.body).not_to include("fmus_sidebar_section", "observations_sidebar_section")
+    end
+
+    it "shows the observations list when all of them are deleted" do
+      create(:observation, operator: operator, country: operator.country).destroy
+      subject
+      expect(response.body).to include("observations_sidebar_section")
+    end
   end
 
   describe "PUT activate" do

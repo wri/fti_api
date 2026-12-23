@@ -215,6 +215,7 @@ en:
       error: "Error"
       display_error: "There is a problem with displaying this version."
     shared:
+      none: "None"
       more: "More"
       close: "Close"
       menu: "Menu"

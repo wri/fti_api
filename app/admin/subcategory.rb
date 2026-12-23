@@ -37,14 +37,14 @@ ActiveAdmin.register Subcategory do
     }
   end
 
-  sidebar :laws, only: :show do
+  sidebar :laws, only: :show, if: proc { resource.laws.any? } do
     sidebar = Law.where(subcategory: resource).collect do |law|
       auto_link(law, law.written_infraction&.camelize)
     end
     safe_join(sidebar, content_tag("br"))
   end
 
-  sidebar :severities, only: :show do
+  sidebar :severities, only: :show, if: proc { resource.severities.any? } do
     sidebar = Severity.where(subcategory: resource).collect do |sev|
       auto_link(sev, sev.level)
     end

@@ -152,7 +152,7 @@ ActiveAdmin.register Operator, as: "Producer" do
     }
   end
 
-  sidebar :fmus, only: :show do
+  sidebar :fmus, only: :show, if: proc { resource.fmus.any? } do
     ul do
       resource.fmus.collect do |fmu|
         li link_to(fmu.name, admin_fmu_path(fmu.id))
@@ -160,7 +160,8 @@ ActiveAdmin.register Operator, as: "Producer" do
     end
   end
 
-  sidebar :observations, only: :show do
+  sidebar :observations, only: :show,
+    if: proc { resource.all_observations.with_deleted.any? || resource.relevant_observations.with_deleted.any? } do
     get_observation_list = proc do |scope|
       parts = []
       observation_links = scope.order(:id).collect do |observation|
@@ -182,7 +183,7 @@ ActiveAdmin.register Operator, as: "Producer" do
     end
   end
 
-  sidebar :sawmills, only: :show do
+  sidebar :sawmills, only: :show, if: proc { resource.sawmills.any? } do
     ul do
       resource.sawmills.collect do |sawmill|
         li link_to(sawmill.name, admin_sawmill_path(sawmill.id))

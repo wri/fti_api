@@ -261,6 +261,7 @@ fr:
       error: "Erreur"
       display_error: "Un problème empêche l'affichage de cette version."
     shared:
+      none: "Aucun"
       more: "Plus"
       close: "Fermer"
       menu: "Menu"

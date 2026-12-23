@@ -52,7 +52,7 @@ ActiveAdmin.register Government do
     }
   end
 
-  sidebar :observations, only: :show do
+  sidebar :observations, only: :show, if: proc { resource.observations.any? } do
     attributes_table_for resource do
       ul do
         resource.observations.collect do |obs|
