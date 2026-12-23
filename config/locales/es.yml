@@ -161,9 +161,6 @@ es:
       fmus: "UGF"
       observations: "Observaciones"
       sawmills: "Aserraderos"
-      valid_documents: "Documentos válidos"
-      pending_documents: "Documentos pendientes"
-      invalid_documents: "Documentos inválidos"
       documents: "Documentos"
       version_info: "Información de versión"
       dependent_filters: "Filtros dependientes"
@@ -276,6 +273,7 @@ es:
       error: "Error"
       display_error: "Hay un problema al mostrar esta versión."
     shared:
+      none: "Ninguno"
       more: "Más"
       close: "Cerrar"
       menu: "Menú"
@@ -492,15 +490,14 @@ es:
       obs_visit: 'Obs/Visita'
       with_fa_uuid: 'Con UUID FA'
       fmus_id_null: 'Sin FMUs activos'
-      valid_documents: 'Documentos Válidos'
-      pending_documents: 'Documentos Pendientes'
-      invalid_documents: 'Documentos Inválidos'
       operator_details: 'Detalles del Productor'
       fa_id: 'UUID de Forest Atlas'
       score_history_table: 'Tabla de Historial de Puntuación'
       remove_logo: 'Eliminar logo'
       documents: 'Documentos'
       marked_as_relevant: 'Marcado como relevante'
+      view_all_documents: 'Ver todo'
+      scores: 'Puntuaciones'
     required_operator_document_page:
       exists: 'Existe'
       publication_authorization: 'Autorización de Publicación'

@@ -163,9 +163,6 @@ fr:
       fmus: "UGF"
       observations: "Observations"
       sawmills: "Scieries"
-      valid_documents: "Documents valides"
-      pending_documents: "Documents en attente"
-      invalid_documents: "Documents non valides"
       documents: "Documents"
       version_info: "Informations sur la version"
       dependent_filters: "Filtres dépendants"
@@ -261,6 +258,7 @@ fr:
       error: "Erreur"
       display_error: "Un problème empêche l'affichage de cette version."
     shared:
+      none: "Aucun"
       more: "Plus"
       close: "Fermer"
       menu: "Menu"
@@ -470,15 +468,14 @@ fr:
       obs_visit: 'Obs/Visite'
       with_fa_uuid: 'Avec FA UUID'
       fmus_id_null: "Sans UGF actives"
-      valid_documents: 'Documents valides'
-      pending_documents: 'Documents en attente'
-      invalid_documents: 'Documents invalides'
       operator_details: "Détails de l'exploitant"
       fa_id: "UUID de l'Atlas forestier"
       score_history_table: "Tableau d'historique des scores"
       remove_logo: 'Supprimer le logo'
       documents: 'Documents'
       marked_as_relevant: 'Marqué comme exploitant concerné'
+      view_all_documents: 'Voir tout'
+      scores: 'Scores'
     fmus_page:
       certification: Certification
       download_shapefile: 'Télécharger shapefile'

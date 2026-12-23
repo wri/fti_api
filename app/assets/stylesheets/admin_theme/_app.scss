@@ -166,6 +166,14 @@ body.active_admin {
   box-sizing: border-box !important;
 }
 
+#producer_documents .panel_contents {
+  overflow-x: auto;
+}
+
+.sidebar_section .empty {
+  color: $gray-400;
+}
+
 .fmu_certificates_sidebar {
   .attributes_table table {
     th {

@@ -152,7 +152,7 @@ ActiveAdmin.register Operator, as: "Producer" do
     }
   end
 
-  sidebar :fmus, only: :show do
+  sidebar :fmus, only: :show, if: proc { resource.fmus.any? } do
     ul do
       resource.fmus.collect do |fmu|
         li link_to(fmu.name, admin_fmu_path(fmu.id))
@@ -160,7 +160,8 @@ ActiveAdmin.register Operator, as: "Producer" do
     end
   end
 
-  sidebar :observations, only: :show do
+  sidebar :observations, only: :show,
+    if: proc { resource.all_observations.with_deleted.any? || resource.relevant_observations.with_deleted.any? } do
     get_observation_list = proc do |scope|
       parts = []
       observation_links = scope.order(:id).collect do |observation|
@@ -182,30 +183,11 @@ ActiveAdmin.register Operator, as: "Producer" do
     end
   end
 
-  sidebar :sawmills, only: :show, if: proc { authorized?(:read, Sawmill) } do
+  sidebar :sawmills, only: :show, if: proc { authorized?(:read, Sawmill) && resource.sawmills.any? } do
     ul do
       resource.sawmills.collect do |sawmill|
         li link_to(sawmill.name, admin_sawmill_path(sawmill.id))
       end
-    end
-  end
-
-  sidebar :valid_documents, only: :show, if: proc { resource.operator_documents.where(status: "doc_valid").any? } do
-    table_for resource.operator_documents.where(status: "doc_valid").includes(:required_operator_document).collect do |od|
-      column("") { |od| link_to od.required_operator_document.name, admin_operator_document_path(od.id) }
-    end
-  end
-
-  sidebar :pending_documents, only: :show, if: proc { resource.operator_documents.where(status: "doc_pending").any? } do
-    table_for resource.operator_documents.where(status: "doc_pending").includes(:required_operator_document).collect do |od|
-      column("") { |od| link_to od.required_operator_document.name, admin_operator_document_path(od.id) }
-    end
-  end
-
-  sidebar :invalid_documents, only: :show,
-    if: proc { resource.operator_documents.where(status: %w[doc_not_provided doc_invalid doc_expired]).any? } do
-    table_for resource.operator_documents.where(status: %w[doc_not_provided doc_invalid doc_expired]).includes(:required_operator_document).collect do |od|
-      column("") { |od| link_to od.required_operator_document.name, admin_operator_document_path(od.id) }
     end
   end
 
@@ -278,42 +260,65 @@ ActiveAdmin.register Operator, as: "Producer" do
       end
       row :created_at
       row :updated_at
-      if resource.fa_id.present?
-        grouped_sod = ScoreOperatorDocument.where(operator_id: resource.id).group(:date).order(:date)
-        row :total_documents do
-          render partial: "score_evolution", locals: {
-            scores: grouped_sod.maximum("total")
-          }
-        end
-        row :percentage_by_type do
-          render partial: "score_evolution", locals: {
-            scores: [
-              {name: "all", data: grouped_sod.maximum("all")},
-              {name: "per_country", data: grouped_sod.maximum("country")},
-              {name: "per_fmus", data: grouped_sod.maximum("fmu")}
-            ]
-          }
-        end
+    end
 
-        row I18n.t("active_admin.operator_page.score_history_table") do
-          scores = ScoreOperatorDocument.where(operator_id: resource.id).order(date: :desc).to_a
-          table_for ScoreOperatorDocumentDecorator.decorate_collection(scores, self) do
-            column ScoreOperatorDocument.human_attribute_name(:date), :date
-            column ScoreOperatorDocument.human_attribute_name(:all), :all
-            column ScoreOperatorDocument.human_attribute_name(:fmu), :fmu
-            column ScoreOperatorDocument.human_attribute_name(:country), :country
-            column ScoreOperatorDocument.human_attribute_name(:total), :total
-            column ScoreOperatorDocument.human_attribute_name(:public_summary_diff) do |score|
-              idx = scores.index(score.model)
-              prev_score = scores[idx + 1]
-              score.public_summary_diff(prev_score)
+    # What needs action first, what the producer never sent last
+    status_order = %w[doc_pending doc_invalid doc_expired doc_valid doc_not_required doc_not_provided]
+    documents = resource.operator_documents.includes(:required_operator_document, :fmu).sort_by do |od|
+      [status_order.index(od.status), od.required_operator_document.name, od.fmu&.name.to_s]
+    end
+    if documents.any?
+      documents_panel = panel I18n.t("active_admin.operator_page.documents"), id: "producer_documents" do
+        table_for documents do
+          column(OperatorDocument.model_name.human) { |od| link_to od.required_operator_document.name, admin_operator_document_path(od) }
+          column(OperatorDocument.human_attribute_name(:fmu)) { |od| link_to od.fmu.name, admin_fmu_path(od.fmu) if od.fmu }
+          tag_column OperatorDocument.human_attribute_name(:status), :status, &:detailed_status
+          column OperatorDocument.human_attribute_name(:expire_date), :expire_date
+        end
+      end
+      documents_panel.header_action link_to(I18n.t("active_admin.operator_page.view_all_documents"),
+        admin_operator_documents_path(q: {operator_id_eq: resource.id}))
+    end
+
+    if resource.fa_id.present?
+      panel I18n.t("active_admin.operator_page.scores"), id: "producer_scores" do
+        grouped_sod = ScoreOperatorDocument.where(operator_id: resource.id).group(:date).order(:date)
+        attributes_table_for resource do
+          row :total_documents do
+            render partial: "score_evolution", locals: {
+              scores: grouped_sod.maximum("total")
+            }
+          end
+          row :percentage_by_type do
+            render partial: "score_evolution", locals: {
+              scores: [
+                {name: "all", data: grouped_sod.maximum("all")},
+                {name: "per_country", data: grouped_sod.maximum("country")},
+                {name: "per_fmus", data: grouped_sod.maximum("fmu")}
+              ]
+            }
+          end
+
+          row I18n.t("active_admin.operator_page.score_history_table") do
+            scores = ScoreOperatorDocument.where(operator_id: resource.id).order(date: :desc).to_a
+            table_for ScoreOperatorDocumentDecorator.decorate_collection(scores, self) do
+              column ScoreOperatorDocument.human_attribute_name(:date), :date
+              column ScoreOperatorDocument.human_attribute_name(:all), :all
+              column ScoreOperatorDocument.human_attribute_name(:fmu), :fmu
+              column ScoreOperatorDocument.human_attribute_name(:country), :country
+              column ScoreOperatorDocument.human_attribute_name(:total), :total
+              column ScoreOperatorDocument.human_attribute_name(:public_summary_diff) do |score|
+                idx = scores.index(score.model)
+                prev_score = scores[idx + 1]
+                score.public_summary_diff(prev_score)
+              end
+              column ScoreOperatorDocument.human_attribute_name(:private_summary_diff) do |score|
+                idx = scores.index(score.model)
+                prev_score = scores[idx + 1]
+                score.private_summary_diff(prev_score)
+              end
+              column I18n.t("active_admin.operator_page.documents"), &:document_history_link
             end
-            column ScoreOperatorDocument.human_attribute_name(:private_summary_diff) do |score|
-              idx = scores.index(score.model)
-              prev_score = scores[idx + 1]
-              score.private_summary_diff(prev_score)
-            end
-            column I18n.t("active_admin.operator_page.documents"), &:document_history_link
           end
         end
       end
