@@ -10,7 +10,7 @@ ActiveAdmin.register RequiredGovDocumentGroup do
   actions :all
   permit_params :position, :parent_id, translations_attributes: [:id, :locale, :name, :description]
 
-  sidebar :required_gov_documents, only: :show do
+  sidebar :required_gov_documents, only: :show, if: proc { resource.required_gov_documents.any? } do
     sidebar = RequiredGovDocument.where(required_gov_document_group: resource).collect do |rd|
       auto_link(rd, rd.name.camelize)
     end
