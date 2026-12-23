@@ -124,7 +124,7 @@ a.table_tools_button:hover,
     }
   }
 
-  // Tablets and phones: compact (the side padding follows the content's, see $sidebar-stack-breakpoint)
+  // Tablets and phones: compact (the side padding follows the content's below 900px)
   @media (max-width: 1024px) {
     gap: 8px 16px;
     padding-top: 12px;
@@ -306,19 +306,20 @@ body.active_admin .sidebar_section {
 
 }
 
-// Sidebar left of the content (sidebar_first_extension.rb)
+// Sidebar right of the content, away from the navigation (sidebar_first_extension.rb)
 $sidebar-gutter: 32px;
 
 body.active_admin #active_admin_content.with_sidebar {
   #sidebar {
     display: block;
+    float: right;
     margin-left: 0;
     position: relative;
   }
 
   #main_content_wrapper {
     float: inherit;
-    margin-left: $sidebar-width + $sidebar-gutter;
+    margin-right: $sidebar-width + $sidebar-gutter;
     width: auto;
 
     #main_content {
@@ -352,10 +353,8 @@ body.active_admin #active_admin_content.with_sidebar {
   }
 }
 
-// Narrow screens: the sidebar of other pages stacks above the content and its sections open on tap (sidebar_sections.js)
-$sidebar-stack-breakpoint: 900px;
-
-@media (max-width: $sidebar-stack-breakpoint) {
+// Phones and small tablets: tighter page padding
+@media (max-width: 900px) {
   body.active_admin #active_admin_content {
     padding: 16px;
   }
@@ -364,15 +363,30 @@ $sidebar-stack-breakpoint: 900px;
     padding-left: 16px;
     padding-right: 16px;
   }
+}
 
+// No room for a second column next to the navigation: the sidebar of other pages stacks above the content, its
+// sections closed in a grid and opened on tap (sidebar_sections.js)
+$sidebar-stack-breakpoint: 1279px;
+
+@media (max-width: $sidebar-stack-breakpoint) {
   body.active_admin:not(.index) #active_admin_content.with_sidebar {
     #sidebar {
+      align-items: start;
+      display: grid;
       float: none;
+      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       margin: 0 0 16px;
       width: auto;
 
       .sidebar_section {
-        margin-bottom: 8px;
+        margin-bottom: 0;
+        min-width: 0;
+
+        &.is-open {
+          grid-column: 1 / -1;
+        }
 
         > h3 {
           align-items: center;
@@ -410,7 +424,7 @@ $sidebar-stack-breakpoint: 900px;
     }
 
     #main_content_wrapper {
-      margin-left: 0;
+      margin-right: 0;
     }
   }
 }
@@ -434,7 +448,7 @@ body.active_admin.index #active_admin_content.with_sidebar {
   }
 
   #main_content_wrapper {
-    margin-left: 0;
+    margin-right: 0;
   }
 
   #filters_sidebar_section {
