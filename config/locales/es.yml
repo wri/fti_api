@@ -497,6 +497,7 @@ es:
       documents: 'Documentos'
       marked_as_relevant: 'Marcado como relevante'
       view_all_documents: 'Ver todo'
+      show_all_scores: 'Mostrar todo (%{count})'
       scores: 'Puntuaciones'
     required_operator_document_page:
       exists: 'Existe'

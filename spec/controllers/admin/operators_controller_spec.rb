@@ -38,6 +38,45 @@ RSpec.describe Admin::ProducersController, type: :controller do
     end
   end
 
+  describe "GET show score history" do
+    let(:operator) { create(:operator, fa_id: "FA_ID") }
+
+    # valid documents by day, the latest one with the same values as two days before
+    before do
+      ScoreOperatorDocument.where(operator: operator).delete_all
+      [*1..10, 9, 10].each_with_index do |valid, i|
+        summary = {doc_valid: valid, doc_expired: 0}
+        ScoreOperatorDocument.insert!({
+          operator_id: operator.id, date: Date.new(2026, 1, 1) + i, current: false, all: valid / 12.0, total: 12,
+          summary_public: summary, summary_private: summary
+        })
+      end
+    end
+
+    def score_rows(params = {})
+      get :show, params: {id: operator.id, **params}
+      Capybara.string(response.body).all("#producer_score_history tbody tr").map(&:text)
+    end
+
+    it "lists the latest scores with a link to all of them" do
+      rows = score_rows
+      expect(rows.size).to eq(10)
+      expect(rows.first).to include("83.33%", "Valid 10 (+1)")
+      expect(rows.last).to include("Valid 3 (+1)")
+      expect(response.body).to include("Show all (12)")
+    end
+
+    it "lists all scores, each compared with the one before it" do
+      rows = score_rows(scores: "all")
+      expect(rows.size).to eq(12)
+      expect(rows[1]).to include("75%", "Valid 9 (-1)")
+      expect(rows[2]).to include("Valid 10 (+1)")
+      expect(rows[3]).to include("Valid 9 (+1)")
+      expect(rows.last).to include("Valid 1, Expired 0")
+      expect(response.body).not_to include("Show all (12)")
+    end
+  end
+
   describe "PUT activate" do
     let!(:operator) { create(:operator, is_active: false) }
 
