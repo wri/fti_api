@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module ActiveAdmin
-  # Renders the sidebar before the content: left of it, and above the table on index pages.
+  # Renders the sidebar before the content: right of it or, on narrow screens and index pages, above it.
   # The classic design (AdminDesignHelper) keeps its collapsible sidebar (CollapsibleSidebarExtension).
   module SidebarFirstExtension
     def build_page_content
