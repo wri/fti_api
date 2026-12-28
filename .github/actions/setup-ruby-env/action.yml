@@ -11,7 +11,7 @@ runs:
     - uses: awalsh128/cache-apt-pkgs-action@v1
       id: apt-pkgs
       with:
-        packages: gdal-bin imagemagick libgdal-dev
+        packages: gdal-bin imagemagick libgeos-dev
         version: 2.1
         # required: the cache cannot capture update-alternatives symlinks (libblas.so.3)
         execute_install_scripts: true

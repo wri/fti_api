@@ -38,7 +38,6 @@ gem "pg"
 gem "rails", "~> 8.1.4"
 gem "rgeo"
 gem "rgeo-geojson"
-gem "gdal"
 
 # API
 # patches are on that branch and they seem not to release new versions to rubygems
