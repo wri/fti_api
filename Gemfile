@@ -80,9 +80,6 @@ gem "rubyzip", "~> 3.6"
 gem "paper_trail"
 gem "diff-lcs"
 
-# Translations
-gem "google-cloud-translate"
-
 # Error Management
 gem "sentry-rails"
 
@@ -114,7 +111,7 @@ group :development do
 
   # Display performance information such as SQL time and flame graphs for each request in your browser.
   # Can be configured to work on production as well see: https://github.com/MiniProfiler/rack-mini-profiler/blob/master/README.md
-  gem "rack-mini-profiler", "~> 2.0"
+  gem "rack-mini-profiler", "~> 5.0"
   gem "web-console", ">= 4.1.0"
 end
 
