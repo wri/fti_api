@@ -25,7 +25,10 @@ set :nvm_map_bins, %w[node npm yarn rake rails]
 set :keep_releases, 5
 
 set :linked_files, %w[.env]
-set :linked_dirs, %w[log db/dumps tmp/pids tmp/cache tmp/sockets vendor/bundle public/system public/uploads uploads private]
+set :linked_dirs, %w[log db/dumps db/maxmind tmp/pids tmp/cache tmp/sockets vendor/bundle public/system public/uploads uploads private]
+
+# One rake call, as each starts Rails
+set :migration_command, "db:migrate db:import_maxmind_db"
 
 append :rvm_map_bins, "rvmsudo", "rails"
 
@@ -83,8 +86,11 @@ namespace :db do
   before :download, "nvm:map_bins"
 end
 
+# Creates the database on the first deploy to a server
 task "deploy:db:load" do
   on primary :db do
+    next if test "[ -L #{current_path} ]"
+
     within release_path do
       with rails_env: fetch(:rails_env) do
         execute :rake, "db:version"
@@ -130,13 +136,18 @@ task "deploy:fix_permissions" do
   end
 end
 
-task "deploy:import_maxmind_db" do
-  on roles(:db) do
-    within release_path do
-      with rails_env: fetch(:rails_env) do
-        execute :rake, "db:import_maxmind_db"
-      end
+# Same as Capistrano's task, but in one command: it runs up to four per directory, each taking two round trips to the server
+Rake::Task["deploy:symlink:linked_dirs"].clear
+task "deploy:symlink:linked_dirs" do
+  on release_roles(:all) do
+    commands = ["mkdir -p #{linked_dir_parents(release_path).join(" ")}"]
+    fetch(:linked_dirs).each do |dir|
+      target = release_path.join(dir)
+      source = shared_path.join(dir)
+      commands << "if [ -d #{target} ] && [ ! -L #{target} ]; then rm -rf #{target}; fi"
+      commands << "if [ ! -L #{target} ]; then ln -s #{source} #{target}; fi"
     end
+    execute commands.join(" && ")
   end
 end
 
@@ -144,7 +155,6 @@ namespace :deploy do
   before :check, "nvm:map_bins"
   before :migrate, "deploy:db:load"
   before :cleanup, "deploy:fix_permissions"
-  after :migrate, "deploy:import_maxmind_db"
   after :starting, "sidekiq:quiet"
   after :reverted, "sidekiq:restart"
   after :published, "sidekiq:restart"

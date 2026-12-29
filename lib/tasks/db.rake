@@ -110,7 +110,8 @@ namespace :db do
   desc "Import Maxmind GeoIP database (requires MAXMIND_LICENSE_KEY env variable)"
   task import_maxmind_db: :environment do
     edition_id = "GeoLite2-City"
-    db_path = Rails.root.join("db", "#{edition_id}.mmdb")
+    # shared between releases (linked_dirs in config/deploy.rb)
+    db_path = Rails.root.join("db", "maxmind", "#{edition_id}.mmdb")
     tmp_file = Rails.root.join("tmp", "tmp.mmdb.tar.gz")
 
     # check if db_path file exists and is not yet 30 days old
@@ -126,6 +127,7 @@ namespace :db do
     abort "NO MAXMIND LICENSE KEY" unless key.present?
 
     puts "DOWNLOADING MAXMIND DB..."
+    db_path.dirname.mkpath
     abort "Maxmind download error" unless system "wget -q -c --tries=3 --user=#{account_id} --password=#{key} '#{url}' -O #{tmp_file}"
     abort "Maxmind unzip error" unless system "cd tmp && tar -xvf #{tmp_file} --wildcards --strip-components 1 '*.mmdb' && mv #{edition_id}.mmdb #{db_path}"
 
