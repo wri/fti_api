@@ -51,6 +51,17 @@ RSpec.describe "Admin: Turbo navigation", type: :system do
     expect(page).to have_css(".ql-toolbar", minimum: 1)
   end
 
+  it "keeps the browser in its loading state during a Turbo visit" do
+    expect(page.evaluate_script("(Turbo.visit('/admin/tools'), navigation.transition !== null)")).to be(true)
+
+    expect(page).to have_css("html:not([aria-busy]) body.admin_tools")
+    expect(page.evaluate_script("navigation.transition")).to be_nil
+
+    page.go_back
+    expect(page).to have_css("html:not([aria-busy]) body.admin_monitors")
+    expect(page.evaluate_script("navigation.transition")).to be_nil
+  end
+
   it "keeps form submissions as full page loads" do
     expect(page.evaluate_script("Turbo.config.forms.mode")).to eq("off")
   end
