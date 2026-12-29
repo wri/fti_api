@@ -1,0 +1,18 @@
+<%# locals: (registrations:) %>
+<%= dashboard_panel dashboard_t("registrations.title"), css: "dashboard-registrations" do %>
+  <% if registrations.any? %>
+    <ul class="dashboard-list">
+      <% registrations.each do |record| %>
+        <li>
+          <div>
+            <%= auto_link record %>
+            <small><%= [registration_type(record), registration_country(record)].compact_blank.join(" · ") %></small>
+          </div>
+          <%= dashboard_time(record.created_at) %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="dashboard__empty"><%= dashboard_t("tiles.none") %></p>
+  <% end %>
+<% end %>

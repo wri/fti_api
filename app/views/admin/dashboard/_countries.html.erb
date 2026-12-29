@@ -1,0 +1,38 @@
+<%# locals: (countries:) %>
+<%= dashboard_panel dashboard_t("countries.title"), link: admin_producer_documents_dashboards_path, css: "dashboard-countries" do %>
+  <% if countries.any? %>
+    <ul class="dashboard-legend">
+      <% AdminDashboard::DOCUMENT_STATUSES.each do |status| %>
+        <li><i class="dashboard-status--<%= status %>"></i><%= OperatorDocument.human_enum_name(:status, "doc_#{status}") %></li>
+      <% end %>
+    </ul>
+    <ul class="dashboard-countries__list">
+      <% countries.each do |row| %>
+        <li tabindex="0">
+          <div class="dashboard-countries__heading">
+            <%= link_to row.country.name, admin_producer_documents_dashboards_path(q: {by_country: row.country.id}) %>
+            <span>
+              <strong><%= number_to_percentage(row.counts["valid"] * 100.0 / row.total.clamp(1..), precision: 0) %></strong> <%= dashboard_t("countries.valid") %>
+              <% unless row.valid_change.zero? %>
+                <small><%= dashboard_t("countries.change", change: format("%+d", row.valid_change)) %></small>
+              <% end %>
+            </span>
+          </div>
+          <div class="dashboard-countries__bar" aria-hidden="true">
+            <% row.counts.each do |status, count| %>
+              <% next if count.zero? %>
+              <span class="dashboard-status--<%= status %>" style="flex-grow: <%= count %>"></span>
+            <% end %>
+          </div>
+          <dl class="dashboard-countries__details">
+            <% row.counts.each do |status, count| %>
+              <div><dt><i class="dashboard-status--<%= status %>"></i><%= OperatorDocument.human_enum_name(:status, "doc_#{status}") %></dt><dd><%= number_with_delimiter(count) %></dd></div>
+            <% end %>
+          </dl>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="dashboard__empty"><%= dashboard_t("countries.none") %></p>
+  <% end %>
+<% end %>

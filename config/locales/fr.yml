@@ -402,16 +402,7 @@ fr:
         operator: 'Exploitant'
         name: 'Nom'
         country: 'Pays'
-        countries: 'Pays'
-        date: 'Date'
-        subcategory: 'Sous-catégorie'
-        role: 'Rôle'
-        creation_date: 'Date de Création'
-        item: 'Article'
-        type: 'Type'
-        modified_at: 'Modifié le'
-        admin: 'Administrateur'
-        publication_date: 'Date de publication'
+        modified_at: 'Mis à jour'
       change_language:
         language_changed: 'La langue a changé'
         language_unchanged: 'Langue inchangée'
@@ -429,17 +420,41 @@ fr:
         error: 'Erreur lors du déploiement de IM Backoffice'
         disable_with: 'Déploiement du backoffice IM...'
         confirm: 'Êtes-vous sûr de vouloir déployer le BACKOFFICE IM?'
-      new_producers:
-        new_producers: "Nouveaux exploitants"
-        no_country: 'Aucun pays'
-      new_ims: 'Nouveaux IMs'
-      new_user_accounts: "Nouveaux comptes d'utilisateurs"
-      pending_observations: '20 premières observations en attente sur %{count}'
-      pending_documents: '20 premiers documents en attente sur %{count}'
       recently_updated_content: 'Contenu récemment mis à jour'
-      email_tools: "Réglages e-mail"
       email_previews: "Voir les aperçus des e-mails"
       sent_emails: "Afficher tous les e-mails envoyés"
+      greeting: "Bonjour, %{name}"
+      see_all: "Tout voir"
+      ago: "il y a %{time}"
+      tools: "Outils"
+      tiles:
+        documents: "Documents à vérifier"
+        annexes: "Annexes à vérifier"
+        observations: "Observations en attente de CQ"
+        expiring: "Documents expirant sous 30 jours"
+        recent: "%{count} au cours des 30 derniers jours"
+        in_progress: "%{count} autres en cours"
+        expiring_peak: "dont %{count} le %{date}"
+        none: "Rien en attente"
+      documents:
+        title: "Derniers documents à vérifier"
+      registrations:
+        title: "Nouvelles inscriptions"
+      observations:
+        title: "Observations en cours de contrôle"
+        reviewers: "Chez l'équipe CQ"
+        monitors: "Chez les observateurs"
+        drafts: "Brouillons pas encore soumis : %{count}"
+      countries:
+        title: "Documents des exploitants par pays"
+        valid: "valides"
+        change: "%{change} en 30 jours"
+        none: "Aucune statistique pour les 30 derniers jours"
+      activity:
+        create: "Création"
+        update: "Modification"
+        destroy: "Suppression"
+        system: "Système"
     producer_documents_dashboard_page:
       name: "Tableau de bord des documents des exploitants"
       visible_columns: 'Colonnes visibles'

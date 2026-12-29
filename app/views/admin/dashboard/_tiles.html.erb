@@ -1,0 +1,35 @@
+<%# locals: (dashboard:) %>
+<%
+  tiles = []
+  if authorized?(:read, OperatorDocument)
+    queue = dashboard.documents_queue
+    tiles << {key: :documents, icon: :document, count: queue.count, hint: dashboard_t("tiles.recent", count: queue.recent),
+              url: admin_operator_documents_path(scope: :doc_pending)}
+  end
+  if authorized?(:read, OperatorDocumentAnnex)
+    queue = dashboard.annexes_queue
+    tiles << {key: :annexes, icon: :annex, count: queue.count, hint: dashboard_t("tiles.recent", count: queue.recent),
+              url: admin_operator_document_annexes_path(scope: :doc_pending)}
+  end
+  if authorized?(:read, Observation)
+    waiting, in_progress = [AdminDashboard::QC_WAITING, AdminDashboard::QC_IN_PROGRESS].map { |statuses| statuses.sum { dashboard.observation_counts[it] } }
+    tiles << {key: :observations, icon: :observation, count: waiting, hint: dashboard_t("tiles.in_progress", count: in_progress),
+              url: admin_observations_path(q: {validation_status_in: AdminDashboard::QC_WAITING.map { Observation.validation_statuses[it] }})}
+  end
+  if authorized?(:read, OperatorDocument)
+    expiring = dashboard.expiring_documents
+    tiles << {key: :expiring, icon: :expiring, count: expiring.count, tone: "warning",
+              hint: (dashboard_t("tiles.expiring_peak", count: expiring.peak_count, date: l(expiring.peak_date, format: :short).strip) if expiring.peak_date),
+              url: admin_operator_documents_path(q: {status_eq: OperatorDocument.statuses[:doc_valid], expire_date_gteq: expiring.from, expire_date_lteq: expiring.to})}
+  end
+%>
+<div class="dashboard__tiles">
+  <% tiles.each do |tile| %>
+    <%= link_to tile[:url], class: ["dashboard-tile", ("dashboard-tile--#{tile[:tone]}" if tile[:tone]), ("dashboard-tile--done" if tile[:count].zero?)] do %>
+      <span class="dashboard-tile__icon"><%= dashboard_icon(tile[:icon]) %></span>
+      <span class="dashboard-tile__label"><%= dashboard_t("tiles.#{tile[:key]}") %></span>
+      <strong class="dashboard-tile__count"><%= number_with_delimiter(tile[:count]) %></strong>
+      <span class="dashboard-tile__hint"><%= tile[:count].zero? ? dashboard_t("tiles.none") : tile[:hint] %></span>
+    <% end %>
+  <% end %>
+</div>

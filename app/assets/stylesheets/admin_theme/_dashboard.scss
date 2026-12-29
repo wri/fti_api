@@ -1,0 +1,464 @@
+// Admin dashboard (admin/dashboard views), shared by the sidebar and the classic design
+
+.dashboard {
+  display: grid;
+  gap: 20px;
+
+  h2, h3, h4, p, ul, dl, dd {
+    margin: 0;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  small {
+    color: $gray-500;
+    font-size: 12px;
+  }
+
+  time {
+    color: $gray-500;
+    flex-shrink: 0;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .panel {
+    margin: 0;
+    min-width: 0;
+  }
+}
+
+.dashboard__greeting {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+
+  h2 {
+    color: $gray-900;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  p {
+    color: $gray-500;
+  }
+}
+
+.dashboard__row {
+  align-items: start;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  > :only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.dashboard__row--wide-first {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.dashboard .dashboard__empty,
+.dashboard .dashboard__note {
+  color: $gray-500;
+}
+
+.dashboard .dashboard__note {
+  border-top: 1px solid $gray-100;
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+// ---------------------------------------------------------------- Tiles
+
+.dashboard__tiles {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.dashboard .dashboard-tile {
+  background: $surface;
+  border: 1px solid $border-color;
+  border-radius: $radius;
+  box-shadow: $shadow-xs;
+  color: $gray-700;
+  column-gap: 12px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  padding: 16px;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    border-color: $brand;
+    box-shadow: $shadow-md;
+  }
+
+  &:focus-visible {
+    box-shadow: $focus-ring;
+    outline: none;
+  }
+}
+
+.dashboard-tile__icon {
+  align-items: center;
+  background: $brand-50;
+  border-radius: $radius;
+  color: $brand;
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+
+  .dashboard-tile--warning & {
+    background: $warning-50;
+    color: $warning;
+  }
+
+  .dashboard-tile--done & {
+    background: $gray-100;
+    color: $gray-500;
+  }
+}
+
+.dashboard-tile__label {
+  align-self: center;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.dashboard-tile__count {
+  color: $gray-900;
+  font-size: 30px;
+  font-weight: 600;
+  grid-column: 1 / -1;
+  line-height: 1.2;
+  margin-top: 12px;
+
+  .dashboard-tile--done & {
+    color: $gray-400;
+  }
+}
+
+.dashboard-tile__hint {
+  color: $gray-500;
+  font-size: 12px;
+  grid-column: 1 / -1;
+}
+
+// ---------------------------------------------------------------- Panels
+
+.dashboard .dashboard-panel {
+  > h3 {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  .panel_contents h4 {
+    color: $gray-500;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+
+    &:not(:first-child) {
+      margin-top: 16px;
+    }
+  }
+}
+
+.dashboard .dashboard-panel__link {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dashboard-documents {
+  .panel_contents {
+    overflow-x: auto;
+  }
+
+  table {
+    margin-bottom: 0;
+  }
+
+  td small {
+    display: block;
+  }
+}
+
+.dashboard-list li {
+  align-items: baseline;
+  border-bottom: 1px solid $gray-100;
+  display: flex;
+  gap: 12px;
+  padding: 9px 0;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    display: block;
+  }
+}
+
+.dashboard-activity__avatar {
+  align-self: flex-start;
+  background: $brand-50;
+  border-radius: 50%;
+  color: $brand-700;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+  width: 28px;
+}
+
+.dashboard-activity {
+  strong {
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  b {
+    color: $gray-900;
+    font-weight: 600;
+  }
+}
+
+// ---------------------------------------------------------------- Observations in review
+
+.dashboard-bars a {
+  align-items: center;
+  border-radius: $radius-sm;
+  color: $gray-700;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 150px minmax(0, 1fr);
+  margin: 0 -8px;
+  padding: 5px 8px;
+  text-decoration: none;
+
+  &:hover {
+    background: $gray-50;
+    color: $gray-900;
+  }
+}
+
+.dashboard-bars__track {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  padding-right: 48px;
+}
+
+.dashboard-bars__bar {
+  background: $brand;
+  border-radius: 0 4px 4px 0;
+  flex-shrink: 0;
+  height: 14px;
+  min-width: 2px;
+}
+
+.dashboard-bars__value {
+  color: $gray-900;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+// ---------------------------------------------------------------- Producer documents by country
+
+.dashboard-status--valid { background: $approved-color; }
+.dashboard-status--expired { background: $expired-color; }
+.dashboard-status--pending { background: $pending-color; }
+.dashboard-status--invalid { background: $rejected-color; }
+.dashboard-status--not_provided { background: $gray-300; }
+
+.dashboard-legend,
+.dashboard-countries__details {
+  i {
+    border-radius: 2px;
+    display: inline-block;
+    height: 10px;
+    margin-right: 6px;
+    width: 10px;
+  }
+}
+
+.dashboard-legend {
+  color: $gray-600;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 4px 14px;
+}
+
+.dashboard-countries__list {
+  > li {
+    border-radius: $radius-sm;
+    margin: 0 -8px;
+    padding: 9px 8px;
+    position: relative;
+
+    &:hover {
+      background: $gray-50;
+    }
+
+    &:focus-visible {
+      box-shadow: $focus-ring;
+      outline: none;
+    }
+  }
+
+  .dashboard .dashboard-countries & {
+    margin-top: 8px;
+  }
+}
+
+.dashboard-countries__heading {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  justify-content: space-between;
+
+  strong {
+    color: $gray-900;
+    font-weight: 600;
+  }
+
+  small {
+    margin-left: 6px;
+  }
+}
+
+.dashboard-countries__bar {
+  border-radius: 4px;
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+
+  span {
+    flex-basis: 0;
+    min-width: 2px;
+  }
+}
+
+// All numbers of a country: a tooltip on hover and focus, always there for screen readers
+.dashboard-countries__details {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+
+  li:hover > &,
+  li:focus > & {
+    background: $surface;
+    border: 1px solid $border-color;
+    border-radius: $radius;
+    box-shadow: $shadow-lg;
+    clip-path: none;
+    height: auto;
+    padding: 10px 12px;
+    right: 8px;
+    top: calc(100% - 4px);
+    width: 190px;
+    z-index: 2;
+  }
+
+  div {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    line-height: 1.7;
+  }
+
+  dt {
+    color: $gray-600;
+  }
+
+  dd {
+    color: $gray-900;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+}
+
+// ---------------------------------------------------------------- Tools
+
+.dashboard-tools {
+  .panel_contents {
+    display: grid;
+    gap: 10px;
+  }
+
+  form button.deploy-button,
+  form input.deploy-button {
+    font-size: 13px;
+    margin: 0;
+    width: 100%;
+  }
+
+  li {
+    line-height: 1.9;
+  }
+}
+
+// ---------------------------------------------------------------- Narrow screens
+
+@media (max-width: 1100px) {
+  .dashboard__row,
+  .dashboard__row--wide-first {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard,
+  .dashboard__row {
+    gap: 14px;
+  }
+
+  .dashboard__tiles {
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard .dashboard-tile {
+    padding: 12px;
+  }
+
+  .dashboard-bars a {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .dashboard-documents th:nth-child(3),
+  .dashboard-documents td:nth-child(3) {
+    display: none;
+  }
+}

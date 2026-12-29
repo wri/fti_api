@@ -1,0 +1,25 @@
+<%# locals: (counts:) %>
+<% max = AdminDashboard::OBSERVATION_STAGES.values.flatten.map { counts[it] }.max.clamp(1..) %>
+<%= dashboard_panel dashboard_t("observations.title"), link: admin_observations_path, css: "dashboard-observations" do %>
+  <% AdminDashboard::OBSERVATION_STAGES.each do |owner, statuses| %>
+    <h4><%= dashboard_t("observations.#{owner}") %></h4>
+    <ul class="dashboard-bars">
+      <% statuses.each do |status| %>
+        <li>
+          <%= link_to admin_observations_path(q: {validation_status_in: [Observation.validation_statuses[status]]}) do %>
+            <span class="dashboard-bars__label"><%= Observation.human_enum_name(:validation_status, status) %></span>
+            <span class="dashboard-bars__track">
+              <% if counts[status].positive? %>
+                <span class="dashboard-bars__bar" style="width: <%= (counts[status] * 100.0 / max).round(1) %>%"></span>
+              <% end %>
+              <span class="dashboard-bars__value"><%= number_with_delimiter(counts[status]) %></span>
+            </span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+  <p class="dashboard__note">
+    <%= link_to dashboard_t("observations.drafts", count: counts["Created"]), admin_observations_path(q: {validation_status_in: [Observation.validation_statuses["Created"]]}) %>
+  </p>
+<% end %>
