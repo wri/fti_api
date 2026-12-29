@@ -22,6 +22,8 @@ set :rvm_roles, [:app, :web, :db]
 set :nvm_node, "default"
 set :nvm_map_bins, %w[node npm yarn rake rails]
 
+set :bundle_version, 4 # `bundle config set`, the form without set is deprecated
+
 set :keep_releases, 5
 
 set :linked_files, %w[.env]
