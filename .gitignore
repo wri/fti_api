@@ -34,6 +34,7 @@ spec/.DS_Store
 
 # maxmind db
 db/*.mmdb
+db/maxmind
 !db/*-Test.mmdb
 
 # Ignore environment variables

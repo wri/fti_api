@@ -3,7 +3,7 @@
 
 # Copy data from production to another server (separate from the Capistrano db tasks).
 #
-#   bin/sync db <target> [db]   # production DB      -> target
+#   bin/sync db <target> [db]   # production DB      -> target, then migrates it to the release deployed there
 #   bin/sync files <target>     # production uploads -> target
 #
 # <target> is either "staging" (a convenience alias for STAGING_HOST + fti_api_staging)
@@ -41,9 +41,23 @@ def target_host(target)
   host
 end
 
-def sync_db(target, db)
+# The next deploy would not do it: it skips migrations when db/ has not changed (conditionally_migrate)
+def migrate(target, host)
+  unless system("#{SSH} #{user}@#{host} test -L /var/www/otp-api/current")
+    puts "No release on #{host}, the first deploy will run the migrations."
+    return
+  end
+
+  if target == "staging"
+    run "bundle exec cap staging deploy:migrating"
+  else
+    run "PRODUCTION_HOST=#{host} bundle exec cap production deploy:migrating"
+  end
+end
+
+def sync_db(target, custom_db)
   host = target_host(target)
-  db ||= (target == "staging" ? "fti_api_staging" : "fti_api_production")
+  db = custom_db || (target == "staging" ? "fti_api_staging" : "fti_api_production")
   confirm "Drop and recreate #{db} on #{host} from production?"
   # Restore runs as the postgres superuser (needed to create the PostGIS extension). The dump
   # keeps ownership, so pg_restore assigns every object to the deploy user recorded in it (that
@@ -55,6 +69,7 @@ def sync_db(target, db)
     "sudo -u postgres pg_restore --no-acl -d #{db}",
   ].join(" && ")
   run "#{SSH} -A #{user}@#{prod} #{q("#{dump} | #{SSH} #{user}@#{host} #{q(restore)}")}"
+  migrate(target, host) unless custom_db # the app there does not use it
 end
 
 def sync_files(target)

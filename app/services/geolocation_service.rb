@@ -21,7 +21,7 @@ class GeolocationService
     # Test and dev DB taken from https://github.com/maxmind/MaxMind-DB/tree/main/test-data
     return Rails.root.join("db", "#{edition_id}-Test.mmdb") if Rails.env.test? || Rails.env.e2e?
 
-    Rails.root.join("db", "#{edition_id}.mmdb")
+    Rails.root.join("db", "maxmind", "#{edition_id}.mmdb")
   end
 
   def edition_id
