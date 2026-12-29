@@ -420,16 +420,7 @@ es:
         operator: 'Productor'
         name: 'Nombre'
         country: 'País'
-        countries: 'Países'
-        date: 'Fecha'
-        subcategory: 'Subcategoría'
-        role: 'Rol'
-        creation_date: 'Fecha de creación'
-        item: 'Elemento'
-        type: 'Tipo'
-        modified_at: 'Modificado en'
-        admin: 'Administrador'
-        publication_date: 'Fecha de publicación'
+        modified_at: 'Actualizado'
       change_language:
         language_changed: 'Idioma cambiado'
         language_unchanged: 'Idioma sin cambios'
@@ -447,17 +438,41 @@ es:
         error: 'Error al desplegar el Backoffice de MI'
         disable_with: 'Desplegando Backoffice de MI...'
         confirm: '¿Estás seguro de que quieres desplegar el BACKOFFICE de MI?'
-      new_producers:
-        new_producers: 'Nuevos Productores'
-        no_country: 'Sin país'
-      new_ims:  'Nuevos MI'
-      new_user_accounts: 'Nuevas Cuentas de Usuario'
-      pending_observations: 'Primeras 20 Observaciones Pendientes de %{count}'
-      pending_documents:  'Primeros 20 Documentos Pendientes de %{count}'
       recently_updated_content: 'Contenido actualizado recientemente'
-      email_tools: "Herramientas de correo"
       email_previews: "Ver vistas previas de correos"
       sent_emails: "Mostrar todos los correos enviados"
+      greeting: "Hola, %{name}"
+      see_all: "Ver todo"
+      ago: "hace %{time}"
+      tools: "Herramientas"
+      tiles:
+        documents: "Documentos por revisar"
+        annexes: "Anexos por revisar"
+        observations: "Observaciones en espera de QC"
+        expiring: "Documentos que caducan en 30 días"
+        recent: "%{count} de los últimos 30 días"
+        in_progress: "%{count} más en curso"
+        expiring_peak: "%{count} de ellos el %{date}"
+        none: "Nada pendiente"
+      documents:
+        title: "Últimos documentos por revisar"
+      registrations:
+        title: "Nuevos registros"
+      observations:
+        title: "Observaciones en revisión"
+        reviewers: "Con el equipo de QC"
+        monitors: "Con los monitores"
+        drafts: "Borradores aún no enviados: %{count}"
+      countries:
+        title: "Documentos de productores por país"
+        valid: "válidos"
+        change: "%{change} en 30 días"
+        none: "Sin estadísticas de los últimos 30 días"
+      activity:
+        create: "Creación"
+        update: "Actualización"
+        destroy: "Eliminación"
+        system: "Sistema"
     producer_documents_dashboard_page:
       name: 'Tablero de Documentos de Productores'
       visible_columns: 'Columnas Visibles'

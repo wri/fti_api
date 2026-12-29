@@ -1,0 +1,13 @@
+<%# locals: () %>
+<%= dashboard_panel dashboard_t("tools"), css: "dashboard-tools" do %>
+  <% {deploy_portal: admin_dashboard_deploy_portal_path, deploy_ot: admin_dashboard_deploy_ot_path}.each do |tool, path| %>
+    <%= button_to dashboard_t("#{tool}.#{tool}"), path,
+      data: {disable_with: dashboard_t("#{tool}.disable_with"), confirm: dashboard_t("#{tool}.confirm")}, class: "deploy-button" %>
+  <% end %>
+  <% if Rails.env.staging? || Rails.env.development? %>
+    <ul>
+      <li><%= link_to dashboard_t("email_previews"), "/rails/mailers" %></li>
+      <li><%= link_to dashboard_t("sent_emails"), letter_opener_web_path %></li>
+    </ul>
+  <% end %>
+<% end %>

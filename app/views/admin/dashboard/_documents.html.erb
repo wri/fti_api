@@ -1,0 +1,30 @@
+<%# locals: (documents:) %>
+<%= dashboard_panel dashboard_t("documents.title"), link: admin_operator_documents_path(scope: :doc_pending), css: "dashboard-documents" do %>
+  <% if documents.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th><%= dashboard_t("columns.name") %></th>
+          <th><%= dashboard_t("columns.operator") %></th>
+          <th><%= dashboard_t("columns.country") %></th>
+          <th><%= dashboard_t("columns.modified_at") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% documents.each do |document| %>
+          <tr>
+            <td>
+              <%= link_to document.required_operator_document.name, admin_operator_document_path(document) %>
+              <% if document.fmu %><small><%= Fmu.model_name.human %> <%= document.fmu.name %></small><% end %>
+            </td>
+            <td><%= link_to document.operator.name, admin_producer_path(document.operator) %></td>
+            <td><%= document.operator.country&.name %></td>
+            <td class="dashboard__nowrap"><%= dashboard_time(document.updated_at) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="dashboard__empty"><%= dashboard_t("tiles.none") %></p>
+  <% end %>
+<% end %>

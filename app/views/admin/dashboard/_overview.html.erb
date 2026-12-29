@@ -1,0 +1,35 @@
+<%# locals: (dashboard:) %>
+<div class="dashboard">
+  <header class="dashboard__greeting">
+    <h2><%= dashboard_t(:greeting, name: current_user.first_name.presence || current_user.name) %></h2>
+    <p><%= l(Time.zone.today, format: :long).strip %></p>
+  </header>
+
+  <%= render "admin/dashboard/tiles", dashboard: dashboard %>
+
+  <div class="dashboard__row dashboard__row--wide-first">
+    <% if authorized?(:read, OperatorDocument) %>
+      <%= render "admin/dashboard/documents", documents: dashboard.pending_documents %>
+    <% end %>
+    <% registration_classes = [User, Operator, Observer].select { authorized?(:read, it) } %>
+    <% if registration_classes.any? %>
+      <%= render "admin/dashboard/registrations", registrations: dashboard.registrations(registration_classes) %>
+    <% end %>
+  </div>
+
+  <div class="dashboard__row">
+    <% if authorized?(:read, Observation) %>
+      <%= render "admin/dashboard/observations", counts: dashboard.observation_counts %>
+    <% end %>
+    <% if authorized?(:read, OperatorDocumentStatistic) %>
+      <%= render "admin/dashboard/countries", countries: dashboard.documents_by_country %>
+    <% end %>
+  </div>
+
+  <div class="dashboard__row dashboard__row--wide-first">
+    <%= render "admin/dashboard/activity", activities: dashboard.recent_activity %>
+    <% if current_user.admin? %>
+      <%= render "admin/dashboard/tools" %>
+    <% end %>
+  </div>
+</div>

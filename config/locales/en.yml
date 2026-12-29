@@ -358,16 +358,7 @@ en:
         operator: 'Producer'
         name: 'Name'
         country: 'Country'
-        countries: 'Countries'
-        date: 'Date'
-        subcategory: 'Subcategory'
-        role: 'Role'
-        creation_date: 'Creation Date'
-        item: 'Item'
-        type: 'Type'
-        modified_at: 'Modified at'
-        admin: 'Admin'
-        publication_date: 'Publication date'
+        modified_at: 'Updated'
       change_language:
         language_changed: 'Language changed'
         language_unchanged: 'Language unchanged'
@@ -385,17 +376,41 @@ en:
         error: 'Error while deploying IM Backoffice'
         disable_with: 'Deploying IM Backoffice...'
         confirm: 'Are you sure you want to deploy the IM BACKOFFICE?'
-      new_producers:
-        new_producers: 'New Producers'
-        no_country: 'No country'
-      new_ims:  'New IMs'
-      new_user_accounts: 'New User Accounts'
-      pending_observations: 'First 20 Pending Observations out of %{count}'
-      pending_documents:  'First 20 Pending documents out of %{count}'
       recently_updated_content: 'Recently updated content'
-      email_tools: "Email tools"
       email_previews: "Check email previews"
       sent_emails: "Display all sent emails"
+      greeting: "Hello, %{name}"
+      see_all: "See all"
+      ago: "%{time} ago"
+      tools: "Tools"
+      tiles:
+        documents: "Documents to review"
+        annexes: "Annexes to review"
+        observations: "Observations waiting for QC"
+        expiring: "Documents expiring in 30 days"
+        recent: "%{count} from the last 30 days"
+        in_progress: "%{count} more in progress"
+        expiring_peak: "%{count} of them on %{date}"
+        none: "Nothing waiting"
+      documents:
+        title: "Latest documents to review"
+      registrations:
+        title: "New registrations"
+      observations:
+        title: "Observations in review"
+        reviewers: "With the QC team"
+        monitors: "With the monitors"
+        drafts: "Drafts not submitted yet: %{count}"
+      countries:
+        title: "Producer documents by country"
+        valid: "valid"
+        change: "%{change} in 30 days"
+        none: "No statistics from the last 30 days"
+      activity:
+        create: "Created"
+        update: "Updated"
+        destroy: "Deleted"
+        system: "System"
     producer_documents_dashboard_page:
       name: 'Producer Documents Dashboard'
       visible_columns: 'Visible Columns'

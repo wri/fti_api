@@ -1,0 +1,25 @@
+<%# locals: (activities:) %>
+<%= dashboard_panel dashboard_t("recently_updated_content"), css: "dashboard-activity" do %>
+  <ul class="dashboard-list">
+    <% activities.each do |activity| %>
+      <% author = activity_author(activity) %>
+      <li>
+        <span class="dashboard-activity__avatar" aria-hidden="true"><%= author.first.upcase %></span>
+        <div>
+          <strong><%= activity.author.is_a?(User) ? auto_link(activity.author, author) : author %></strong>
+          <span>
+            <%= dashboard_t("activity.#{activity.event}") %> ·
+            <%= activity.item_type.safe_constantize&.model_name&.human || activity.item_type.underscore.humanize %>
+            <% if activity.count > 1 %><b>× <%= activity.count %></b><% end %>
+          </span>
+          <% if activity.items.any? %>
+            <small>
+              <%= safe_join(activity.items.map { auto_link(it) }, ", ") %><%= ", …" if activity.count > activity.items.size %>
+            </small>
+          <% end %>
+        </div>
+        <%= dashboard_time(activity.at) %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
