@@ -1,4 +1,4 @@
-$(document).ready(function() {
+onPageLoad(function() {
   updateFields();
   $('#user_user_permission_attributes_user_role').on('change', updateFields);
   $('#user_user_permission_attributes_permission_sets_input input[type=checkbox]').on('change', updateFields);

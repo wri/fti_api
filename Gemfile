@@ -18,8 +18,9 @@ gem "activeadmin-globalize", github: "tsubik/activeadmin-globalize", branch: "cu
 gem "activeadmin_addons"
 
 gem "sassc-rails"
-gem "uglifier"
+gem "terser"
 gem "sprockets-rails"
+gem "turbo-rails"
 
 # WYSIWYG
 gem "activeadmin_quill_editor", "~> 1.0"
