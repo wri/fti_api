@@ -343,6 +343,15 @@ en:
       language:
         language: 'Language'
       logout: 'Logout'
+      pin: 'Keep menu open'
+      unpin: 'Collapse menu'
+      rail:
+        dashboard: 'Dashboard'
+        independent_monitoring: 'Monitoring'
+        private_sector: 'Private sector'
+        government_sector: 'Government'
+        static_content: 'Content'
+        user_management: 'Users'
     dashboard_page:
       columns:
         operator: 'Producer'
