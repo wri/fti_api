@@ -27,8 +27,8 @@ onPageLoad(function(signal) {
     const links = document.querySelectorAll('#side-nav a[href]');
     return [...links].map(link => {
       const labels = [link.textContent.trim()];
-      for (let group = link.closest('.nav-group'); group; group = group.parentElement.closest('.nav-group')) {
-        labels.unshift(group.querySelector(':scope > summary .nav-group__label').textContent.trim());
+      for (let group = link.closest('[data-nav-label]'); group; group = group.parentElement.closest('[data-nav-label]')) {
+        labels.unshift(group.dataset.navLabel);
       }
       return { title: labels[labels.length - 1], path: labels.join(' › '), href: link.getAttribute('href') };
     });

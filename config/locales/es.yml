@@ -406,6 +406,15 @@ es:
       language:
         language: 'Idioma'
       logout: 'Cerrar sesión'
+      pin: 'Mantener el menú abierto'
+      unpin: 'Contraer el menú'
+      rail:
+        dashboard: 'Tablero'
+        independent_monitoring: 'Monitoreo'
+        private_sector: 'Sector privado'
+        government_sector: 'Gobierno'
+        static_content: 'Contenido'
+        user_management: 'Usuarios'
     dashboard_page:
       columns:
         operator: 'Productor'
