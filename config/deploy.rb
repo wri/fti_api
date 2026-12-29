@@ -22,6 +22,8 @@ set :rvm_roles, [:app, :web, :db]
 set :nvm_node, "default"
 set :nvm_map_bins, %w[node npm yarn rake rails]
 
+set :bundle_version, 4 # `bundle config set`, the form without set is deprecated
+
 set :keep_releases, 5
 
 set :linked_files, %w[.env]
@@ -124,8 +126,25 @@ namespace :nvm do
       fetch(:nvm_map_bins).each do |command|
         SSHKit.config.command_map.prefix[command.to_sym].unshift(nvm_prefix)
       end
-      execute :node, "-v"
     end
+  end
+end
+
+# Prints the versions on the server. Replaces the task of capistrano-rvm, which runs three commands for rvm and Ruby alone
+Rake::Task["rvm:check"].clear
+task "rvm:check" do
+  rvm_path = fetch(:rvm_custom_path)
+  versions = {
+    "Ruby" => "#{rvm_path}/rubies/ruby-#{fetch(:rvm_ruby_version)}/bin/ruby -v",
+    "rvm" => "cat #{rvm_path}/VERSION",
+    "Node" => "NODE_VERSION=#{fetch(:nvm_node)} /home/#{user}/.nvm/nvm-exec node -v",
+    "PostgreSQL" => "psql --version",
+    "Redis" => "redis-server --version",
+    "nginx" => "nginx -v",
+    "System" => ". /etc/os-release && echo $PRETTY_NAME"
+  }
+  on roles(:all) do
+    $stdout.puts capture(versions.map { |name, command| "echo \"#{name}: $(#{command} 2>&1 | head -n 1)\"" }.join("; "))
   end
 end
 
