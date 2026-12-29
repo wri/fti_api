@@ -37,6 +37,10 @@ unless ENV["SKIP_CRON"] == "true"
     rake_with_check "notify_expiration:send", check_in: "notify-about-expired-documents"
   end
 
+  every :sunday, at: "3 am" do
+    rake "db:import_maxmind_db FORCE=true"
+  end
+
   # send every quarter, on the first day of the month at 8:00
   every "0 8 1 */3 *" do
     rake_with_check "scheduler:send_quarterly_newsletters", check_in: "quarterly-newsletter"

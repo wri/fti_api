@@ -29,6 +29,8 @@ set :linked_dirs, %w[log db/dumps db/maxmind tmp/pids tmp/cache tmp/sockets vend
 
 # One rake call, as each starts Rails
 set :migration_command, "db:migrate db:import_maxmind_db"
+# Skipped when db/ is the same as in the current release; `cap <stage> deploy:migrating` runs it anyway
+set :conditionally_migrate, true
 
 append :rvm_map_bins, "rvmsudo", "rails"
 
@@ -154,6 +156,7 @@ end
 namespace :deploy do
   before :check, "nvm:map_bins"
   before :migrate, "deploy:db:load"
+  before :migrating, "nvm:map_bins"
   before :cleanup, "deploy:fix_permissions"
   after :starting, "sidekiq:quiet"
   after :reverted, "sidekiq:restart"
