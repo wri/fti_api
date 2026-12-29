@@ -1,5 +1,5 @@
 // The collapsed resources are kept in a cookie, so the page is rendered collapsed (collapsible_sidebar_extension.rb)
-$(function() {
+onPageLoad(function() {
   const toggle = document.querySelector('.sidebar_toggle_btn');
   if (!toggle) return;
 

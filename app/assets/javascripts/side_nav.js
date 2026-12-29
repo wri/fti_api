@@ -2,7 +2,7 @@
 // Wide screens: a rail of icons, each showing the panel of its group over the page on hover, click or tap. A pinned
 // panel stays open beside the page, remembered in a cookie the header reads.
 // Narrow screens: a drawer with the groups as an accordion.
-$(function() {
+onPageLoad(function(signal) {
   const header = document.querySelector('.custom_admin_header');
   const sideNav = header && header.querySelector('.side-nav');
   if (!sideNav) return;
@@ -114,20 +114,20 @@ $(function() {
   document.addEventListener('click', event => {
     if (userMenu.open && !userMenu.contains(event.target)) userMenu.open = false;
     if (!sideNav.contains(event.target)) show(pinned);
-  });
+  }, { signal });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     if (userMenu.open) userMenu.open = false;
     else if (header.classList.contains('is-nav-open')) setDrawerOpen(false);
     else show(pinned);
-  });
+  }, { signal });
   drawerMedia.addEventListener('change', () => {
     header.classList.remove('is-nav-open');
     syncExpanded();
-  });
+  }, { signal });
   // Going back to a page left through a panel link restores it with the panel still open
   window.addEventListener('pageshow', event => {
     if (event.persisted) show(pinned);
-  });
+  }, { signal });
   syncExpanded();
 });
