@@ -1,6 +1,6 @@
 // Index filters (filters_bar_extension.rb): the "More filters" drawer, and the filters applied from it shown as
 // removable chips under the main ones
-$(function() {
+onPageLoad(function(signal) {
   const form = document.querySelector('#filters_sidebar_section form.filter_form');
   const drawer = form && form.querySelector('.filters-drawer');
   if (!drawer) return;
@@ -47,7 +47,7 @@ $(function() {
         first.focus();
       }
     }
-  }, true);
+  }, { capture: true, signal });
 
   const selectedTexts = select =>
     [...select.selectedOptions].filter(option => option.value !== '').map(option => option.text.trim());
