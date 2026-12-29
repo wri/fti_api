@@ -108,7 +108,7 @@ namespace :db do
   end
 
   desc "Import Maxmind GeoIP database (requires MAXMIND_LICENSE_KEY env variable)"
-  task import_maxmind_db: :environment do
+  task :import_maxmind_db do # rubocop:disable Rails/RakeEnvironment -- only downloads a file, and runs on every deploy
     edition_id = "GeoLite2-City"
     # shared between releases (linked_dirs in config/deploy.rb)
     db_path = Rails.root.join("db", "maxmind", "#{edition_id}.mmdb")

@@ -37,7 +37,7 @@ unless ENV["SKIP_CRON"] == "true"
     rake_with_check "notify_expiration:send", check_in: "notify-about-expired-documents"
   end
 
-  every :sunday, at: "3 am" do
+  every 2.weeks, at: "3 am" do # on the 1st and 15th
     rake "db:import_maxmind_db FORCE=true"
   end
 

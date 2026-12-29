@@ -27,9 +27,7 @@ set :keep_releases, 5
 set :linked_files, %w[.env]
 set :linked_dirs, %w[log db/dumps db/maxmind tmp/pids tmp/cache tmp/sockets vendor/bundle public/system public/uploads uploads private]
 
-# One rake call, as each starts Rails
-set :migration_command, "db:migrate db:import_maxmind_db"
-# Skipped when db/ is the same as in the current release; `cap <stage> deploy:migrating` runs it anyway
+# Migrations are skipped when db/ is the same as in the current release; `cap <stage> deploy:migrating` runs them anyway
 set :conditionally_migrate, true
 
 append :rvm_map_bins, "rvmsudo", "rails"
@@ -138,6 +136,16 @@ task "deploy:fix_permissions" do
   end
 end
 
+task "deploy:import_maxmind_db" do
+  on roles(:db) do
+    within release_path do
+      with rails_env: fetch(:rails_env) do
+        execute :rake, "db:import_maxmind_db"
+      end
+    end
+  end
+end
+
 # Same as Capistrano's task, but in one command: it runs up to four per directory, each taking two round trips to the server
 Rake::Task["deploy:symlink:linked_dirs"].clear
 task "deploy:symlink:linked_dirs" do
@@ -158,6 +166,7 @@ namespace :deploy do
   before :migrate, "deploy:db:load"
   before :migrating, "nvm:map_bins"
   before :cleanup, "deploy:fix_permissions"
+  after :migrate, "deploy:import_maxmind_db"
   after :starting, "sidekiq:quiet"
   after :reverted, "sidekiq:restart"
   after :published, "sidekiq:restart"
