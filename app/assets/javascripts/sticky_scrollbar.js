@@ -1,5 +1,5 @@
 // Wide index tables scroll inside their box; this mirrors that scroll in a bar stuck to the bottom of the window
-$(function() {
+onPageLoad(function() {
   document.querySelectorAll('.index_as_table').forEach(box => {
     const table = box.querySelector('table');
     if (!table) return;

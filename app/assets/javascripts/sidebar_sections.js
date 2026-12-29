@@ -1,6 +1,6 @@
 // On narrow screens the sidebar stacks above the content (admin_theme/_components.scss) and its sections open on tap.
 // Index pages always stack it, with the filters as a bar (filters_bar.js).
-$(function() {
+onPageLoad(function() {
   const sidebar = document.getElementById('sidebar');
   if (!sidebar || document.body.classList.contains('index')) return;
 

@@ -1,5 +1,5 @@
 // On narrow screens the sidebar stacks above the content (admin_theme/_components.scss) and its sections open on tap
-$(function() {
+onPageLoad(function() {
   const sidebar = document.getElementById('sidebar');
   if (!sidebar) return;
 

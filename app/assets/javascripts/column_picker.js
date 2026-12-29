@@ -1,4 +1,4 @@
-$(document).ready(function() {
+onPageLoad(function() {
   const $picker = $('.column-picker').first();
   const $table = $('table.index_table').first();
   if ($picker.length === 0 || $table.length === 0) return;

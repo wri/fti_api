@@ -1,6 +1,6 @@
 // Ctrl/⌘ K search dialog (CustomAdminHeader#global_search_dialog). Menu pages are matched here and built
 // from admin/global_search/_templates; records come from Admin::GlobalSearchController as rendered groups.
-$(document).ready(function() {
+onPageLoad(function(signal) {
   const dialog = document.getElementById('global-search');
   if (!dialog) return;
 
@@ -147,7 +147,7 @@ $(document).ready(function() {
     if (input.value.trim() !== shownQuery) search();
   }
 
-  $(document).on('click', '.global-search-open', open);
+  $('.global-search-open').on('click', open);
 
   document.addEventListener('keydown', event => {
     // already handled, e.g. Quill's link shortcut in the HTML editors
@@ -157,7 +157,8 @@ $(document).ready(function() {
       event.preventDefault();
       open();
     }
-  });
+  }, { signal });
+  signal.addEventListener('abort', cancelSearch);
 
   dialog.addEventListener('close', () => {
     cancelSearch();

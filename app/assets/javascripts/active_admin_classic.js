@@ -1,5 +1,6 @@
 // The classic admin design, top menu and filters in the sidebar (AdminDesignHelper); active_admin.js is the sidebar design
 //= require active_admin/base
+//= require turbo_bridge
 //= require activeadmin_addons/all
 //= require editor
 //= require dialog
