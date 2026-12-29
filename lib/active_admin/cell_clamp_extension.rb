@@ -13,7 +13,8 @@ module ActiveAdmin
       return cell if SKIPPED_COLUMNS.any? { |name| col.html_class.to_s.split.include?(name) }
 
       inner = cell.children.to_s
-      length = helpers.strip_tags(inner).squish.length
+      # only the length is used; strip_tags would run a full HTML parse for every cell
+      length = inner.gsub(/<[^>]*>/, "").squish.length
       return cell if length < 16 || inner.match?(INTERACTIVE_CONTENT)
 
       cell.children.clear
