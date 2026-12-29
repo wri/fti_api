@@ -1,17 +1,26 @@
 // Top bar and sidebar navigation (markup: app/admin/custom_admin_header.rb, behaviour: side_nav.js)
 $top-bar-height: 56px;
-$side-nav-width: 248px;
-// Below this width the sidebar is a drawer opened from the top bar; keep in sync with side_nav.js
+$nav-rail-width: 84px;
+$nav-panel-width: 224px;
+// Up to this width the sidebar is a drawer opened from the top bar; keep in sync with side_nav.js
 $nav-drawer-breakpoint: 1024px;
 
-// Wide screens: the page is offset by the sidebar while it is shown; the top bar still spans the full width
-@media (min-width: $nav-drawer-breakpoint + 1) {
-  body.active_admin #wrapper:has(> .custom_admin_header:not(.is-nav-collapsed)) {
-    padding-left: $side-nav-width;
+// Wide screens: the page is offset by the rail, and by the panel while it is pinned; the top bar still spans the full width
+@mixin nav-offset($width) {
+  padding-left: $width;
 
-    > .custom_admin_header {
-      margin-left: -$side-nav-width;
-    }
+  > .custom_admin_header {
+    margin-left: -$width;
+  }
+}
+
+@media (min-width: $nav-drawer-breakpoint + 1) {
+  body.active_admin #wrapper:has(> .custom_admin_header) {
+    @include nav-offset($nav-rail-width);
+  }
+
+  body.active_admin #wrapper:has(> .custom_admin_header.is-nav-pinned) {
+    @include nav-offset($nav-rail-width + $nav-panel-width);
   }
 }
 
@@ -307,127 +316,208 @@ body.active_admin .custom_admin_header {
     bottom: 0;
     left: 0;
     z-index: 1;
-    width: $side-nav-width;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 14px 10px 16px;
     background: $surface;
     border-right: 1px solid $border-color;
-  }
-
-  &.is-nav-collapsed .side-nav {
-    display: none;
   }
 
   .side-nav__backdrop {
     display: none;
   }
 
-  // Groups and their links; links line up with the group label, past the icon
-  .nav-group {
-    > summary {
+  .nav-group__toggle,
+  .nav-pin {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-radius: $radius-sm;
+    box-shadow: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      box-shadow: $focus-ring;
+      outline: none;
+    }
+  }
+
+  .nav-group__toggle {
+    width: 100%;
+    color: $gray-700;
+
+    svg {
+      flex-shrink: 0;
+      color: $gray-500;
+    }
+
+    &:hover {
+      color: $gray-900;
+    }
+  }
+
+  .nav-group.has-current .nav-group__toggle {
+    color: $gray-900;
+
+    svg {
+      color: $brand;
+    }
+  }
+
+  .nav-group__panel li > a {
+    display: block;
+    padding: 6px 10px;
+    border-radius: $radius-sm;
+    color: $gray-600;
+    font-size: 13px;
+    line-height: 18px;
+
+    &:hover {
+      background: $gray-50;
+      color: $gray-900;
+    }
+
+    &:focus-visible {
+      box-shadow: $focus-ring;
+      outline: none;
+    }
+
+    &.is-current {
+      background: $brand-50;
+      color: $brand-700;
+      font-weight: 600;
+    }
+  }
+
+  // Settings, Help page…
+  .nav-subgroup__label {
+    display: block;
+    padding: 6px 10px 4px;
+    color: $gray-900;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
+  // ------------------------------------------------------------ Wide screens: rail of icons, with the panel of a group beside it
+
+  @media (min-width: $nav-drawer-breakpoint + 1) {
+    .top-bar {
+      padding-left: 24px;
+    }
+
+    .nav-toggle,
+    .nav-group__label {
+      display: none;
+    }
+
+    .side-nav {
+      box-sizing: border-box;
+      width: $nav-rail-width;
+      padding: 10px 2px;
+    }
+
+    .nav-group + .nav-group {
+      margin-top: 6px;
+    }
+
+    .nav-group__toggle {
+      flex-direction: column;
+      gap: 3px;
+      padding: 4px 0;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 14px;
+      text-align: center;
+
+      svg {
+        box-sizing: content-box;
+        width: 20px;
+        height: 20px;
+        padding: 6px;
+        border-radius: $radius;
+      }
+    }
+
+    .nav-group__toggle:hover svg,
+    .nav-group.is-shown .nav-group__toggle svg {
+      background: $gray-100;
+    }
+
+    .nav-group.has-current .nav-group__toggle {
+      color: $brand-700;
+      font-weight: 600;
+
+      svg {
+        background: $brand-50;
+      }
+    }
+
+    .nav-group__panel {
+      display: none;
+      position: fixed;
+      top: $top-bar-height;
+      bottom: 0;
+      left: $nav-rail-width;
+      box-sizing: border-box;
+      width: $nav-panel-width;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0 10px 16px;
+      background: $surface;
+      border-right: 1px solid $border-color;
+    }
+
+    .nav-group.is-shown .nav-group__panel {
+      display: block;
+    }
+
+    // Over the page, unlike a pinned one
+    &:not(.is-nav-pinned) .nav-group__panel {
+      box-shadow: 8px 0 20px -4px rgba($gray-900, 0.12);
+    }
+
+    &:not(.is-nav-pinned):not(.is-nav-switching) .nav-group__panel {
+      animation: nav-panel-in 0.12s ease-out;
+    }
+
+    .nav-group__header {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 10px;
-      border-radius: $radius-sm;
-      color: $gray-700;
-      cursor: pointer;
-      font-size: 13.5px;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 0 8px 10px;
+      color: $gray-900;
+      font-size: 14px;
       font-weight: 600;
       line-height: 20px;
-      list-style: none;
-      user-select: none;
+    }
 
-      &::-webkit-details-marker {
-        display: none;
-      }
-
-      &::after {
-        @include chevron(right);
-        margin-left: auto;
-        opacity: 0.5;
-        transition: transform 0.15s;
-      }
-
-      svg {
-        color: $gray-500;
-        flex-shrink: 0;
-      }
+    .nav-pin {
+      flex-shrink: 0;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      color: $gray-500;
 
       &:hover {
-        background: $gray-50;
+        background: $gray-100;
         color: $gray-900;
       }
-
-      &:focus-visible {
-        box-shadow: $focus-ring;
-        outline: none;
-      }
     }
 
-    &[open] > summary::after {
-      transform: translateY(-2px) rotate(45deg);
+    &.is-nav-pinned .nav-pin svg {
+      transform: scaleX(-1);
     }
 
-    &:has(.is-current) > summary {
-      color: $gray-900;
-
-      svg {
-        color: $brand;
-      }
-    }
-
-    > ul {
-      padding: 2px 0 8px;
-    }
-
-    li > a {
-      display: block;
-      padding: 6px 10px 6px 38px;
-      border-radius: $radius-sm;
-      color: $gray-600;
-      font-size: 13px;
-      line-height: 18px;
-
-      &:hover {
-        background: $gray-50;
-        color: $gray-900;
-      }
-
-      &:focus-visible {
-        box-shadow: $focus-ring;
-        outline: none;
-      }
-
-      &.is-current {
-        background: $brand-50;
-        color: $brand-700;
-        font-weight: 600;
-      }
-    }
-
-    + .nav-group {
-      margin-top: 2px;
-    }
-
-    // Nested groups (Settings, Help page…)
-    .nav-group {
-      > summary {
-        padding: 6px 10px 6px 38px;
-        color: $gray-600;
-        font-size: 13px;
-        font-weight: 500;
-        line-height: 18px;
-      }
-
-      > ul {
-        padding: 0 0 4px;
-      }
-
-      li > a {
-        padding-left: 50px;
-      }
+    // Lines around the subgroups, so the links after one don't read as part of it
+    .nav-group__panel > ul > li:not(:first-child).nav-subgroup,
+    .nav-subgroup + li {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid $gray-100;
     }
   }
 
@@ -438,11 +528,10 @@ body.active_admin .custom_admin_header {
       padding-right: 16px;
     }
 
-    &.is-nav-collapsed .side-nav,
     .side-nav {
-      display: block;
       width: 300px;
       max-width: 85vw;
+      padding: 14px 10px 16px;
       box-shadow: $shadow-lg;
       transform: translateX(-100%);
       visibility: hidden;
@@ -473,6 +562,58 @@ body.active_admin .custom_admin_header {
         pointer-events: auto;
       }
     }
+
+    .nav-group + .nav-group {
+      margin-top: 2px;
+    }
+
+    .nav-group__toggle {
+      gap: 10px;
+      padding: 7px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 20px;
+      text-align: left;
+
+      &::after {
+        @include chevron(right);
+        margin-left: auto;
+        opacity: 0.5;
+        transition: transform 0.15s;
+      }
+
+      &:hover {
+        background: $gray-50;
+      }
+    }
+
+    .nav-group.is-open .nav-group__toggle::after {
+      transform: translateY(-2px) rotate(45deg);
+    }
+
+    .nav-group__rail-label,
+    .nav-group__header {
+      display: none;
+    }
+
+    .nav-group__panel {
+      display: none;
+      padding: 2px 0 8px;
+    }
+
+    .nav-group.is-open .nav-group__panel {
+      display: block;
+    }
+
+    // Links line up with the group label, past the icon
+    .nav-group__panel li > a,
+    .nav-subgroup__label {
+      padding-left: 38px;
+    }
+
+    .nav-subgroup li > a {
+      padding-left: 50px;
+    }
   }
 
   // Phones: only the tree, cropped from the left of the logo, and tighter spacing, so the top bar fits on one row
@@ -499,6 +640,7 @@ body.active_admin .custom_admin_header {
   @media (prefers-reduced-motion: reduce) {
     .side-nav,
     .side-nav__backdrop,
+    &:not(.is-nav-pinned):not(.is-nav-switching) .nav-group__panel,
     .user-menu {
       animation: none;
       transition: none;
@@ -510,5 +652,12 @@ body.active_admin .custom_admin_header {
   from {
     opacity: 0;
     transform: translateY(-4px);
+  }
+}
+
+@keyframes nav-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
   }
 }

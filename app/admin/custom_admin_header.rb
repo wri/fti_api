@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
-# Top bar (menu toggle, logo, user menu) and sidebar navigation below it (behaviour: side_nav.js)
+# Top bar (menu toggle, logo, user menu) and sidebar navigation below it (behaviour: side_nav.js). On wide screens the
+# sidebar is a rail of icons with a panel of links per group, on narrow ones a drawer.
 class CustomAdminHeader < ActiveAdmin::Views::Header
   include Rails.application.routes.url_helpers
 
-  COLLAPSED_COOKIE = "admin_nav_collapsed"
+  PINNED_COOKIE = "admin_nav_pinned"
   OPEN_GROUPS_COOKIE = "admin_nav_groups"
 
   MENU = [
@@ -84,15 +85,17 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
     static_content: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>',
     users: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-5-6.7"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    pin: '<path d="M6 17l5-5-5-5M13 17l5-5-5-5"/>',
     logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
   }.freeze
 
   def build(_namespace, _menu)
-    add_class("is-nav-collapsed") if collapsed?
+    add_class("is-nav-pinned") if pinned?
     @current_path = current_menu_path
 
     build_top_bar
-    aside id: "side-nav", class: "side-nav", "aria-label": t("active_admin.shared.menu") do
+    aside id: "side-nav", class: "side-nav", "aria-label": t("active_admin.shared.menu"),
+      "data-pin-label": pin_label(false), "data-unpin-label": pin_label(true) do
       nav class: "side-nav__menu" do
         MENU.each { |group| build_group(group) }
       end
@@ -107,7 +110,7 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
   def build_top_bar
     div class: "top-bar" do
       label = t("active_admin.shared.menu")
-      button type: "button", class: "nav-toggle", title: label, "aria-label": label, "aria-controls": "side-nav", "aria-expanded": (!collapsed?).to_s do
+      button type: "button", class: "nav-toggle", title: label, "aria-label": label, "aria-controls": "side-nav", "aria-expanded": "false" do
         text_node icon(:menu)
       end
       build_logo
@@ -153,16 +156,40 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
   end
 
   def build_group(group)
-    details class: "nav-group", "data-group": group[:id], open: group_open?(group) do
-      summary do
-        text_node icon(group[:icon]) if group[:icon]
-        span t("active_admin.menu.#{group[:label]}"), class: "nav-group__label"
+    label = t("active_admin.menu.#{group[:label]}")
+    panel_id = "side-nav-#{group[:id]}"
+    div class: group_classes(group), "data-group": group[:id], "data-nav-label": label do
+      button type: "button", class: "nav-group__toggle", "aria-controls": panel_id, "aria-expanded": "false" do
+        text_node icon(group[:icon])
+        span label, class: "nav-group__label"
+        span t("active_admin.menu.rail.#{group[:id]}"), class: "nav-group__rail-label"
       end
-      ul do
-        group[:items].each do |item|
-          li { item[:items] ? build_group(item) : build_link(item) }
+      div id: panel_id, class: "nav-group__panel" do
+        div class: "nav-group__header" do
+          span label
+          build_pin_button
+        end
+        ul do
+          group[:items].each { |item| item[:items] ? build_subgroup(item) : li { build_link(item) } }
         end
       end
+    end
+  end
+
+  def build_subgroup(group)
+    label = t("active_admin.menu.#{group[:label]}")
+    label_id = "side-nav-#{group[:id]}"
+    li class: "nav-subgroup", "data-nav-label": label do
+      span label, id: label_id, class: "nav-subgroup__label"
+      ul "aria-labelledby": label_id do
+        group[:items].each { |item| li { build_link(item) } }
+      end
+    end
+  end
+
+  def build_pin_button
+    button type: "button", class: "nav-pin", title: pin_label(pinned?), "aria-label": pin_label(pinned?) do
+      text_node icon(:pin)
     end
   end
 
@@ -205,13 +232,33 @@ class CustomAdminHeader < ActiveAdmin::Views::Header
     %(<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">#{ICONS.fetch(name)}</svg>).html_safe # rubocop:disable Rails/OutputSafety -- only the static ICONS markup
   end
 
-  def collapsed?
-    helpers.cookies[COLLAPSED_COOKIE] == "1"
+  def pinned?
+    helpers.cookies[PINNED_COOKIE] == "1"
   end
 
-  # The current group, plus any group the user left open (side_nav.js keeps the cookie)
-  def group_open?(group)
-    contains_current?(group) || helpers.cookies[OPEN_GROUPS_COOKIE].to_s.split(",").include?(group[:id])
+  def pin_label(pinned)
+    t(pinned ? "active_admin.menu.unpin" : "active_admin.menu.pin")
+  end
+
+  # is-shown: its panel is beside the rail; is-open: unfolded in the drawer (side_nav.js keeps the cookie)
+  def group_classes(group)
+    current = contains_current?(group)
+    classes = ["nav-group"]
+    classes << "has-current" if current
+    classes << "is-shown" if group == pinned_group
+    classes << "is-open" if current || open_groups.include?(group[:id])
+    classes.join(" ")
+  end
+
+  # Pages outside the menu show the first group
+  def pinned_group
+    return unless pinned?
+
+    @pinned_group ||= MENU.find { contains_current?(it) } || MENU.first
+  end
+
+  def open_groups
+    helpers.cookies[OPEN_GROUPS_COOKIE].to_s.split(",")
   end
 
   def contains_current?(group)

@@ -390,6 +390,15 @@ fr:
       language:
         language: 'Langue'
       logout: 'Se déconnecter'
+      pin: 'Garder le menu ouvert'
+      unpin: 'Réduire le menu'
+      rail:
+        dashboard: 'Tableau de bord'
+        independent_monitoring: 'Observation'
+        private_sector: 'Secteur privé'
+        government_sector: 'Administration'
+        static_content: 'Contenu'
+        user_management: 'Utilisateurs'
     dashboard_page:
       columns:
         operator: 'Exploitant'
