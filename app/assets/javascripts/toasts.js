@@ -1,6 +1,6 @@
 // Flash messages are shown as toasts (positioned in CSS). Success notices fade out on their own;
 // alerts and errors stay until closed.
-$(document).ready(function() {
+onPageLoad(function() {
   const container = document.querySelector('body.logged_in .flashes');
   if (!container) return;
 

@@ -1,4 +1,5 @@
 //= require active_admin/base
+//= require turbo_bridge
 //= require activeadmin_addons/all
 //= require access_control
 //= require editor

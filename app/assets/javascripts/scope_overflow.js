@@ -1,6 +1,6 @@
 // Keeps index scopes on one line: scopes that don't fit move into the "More" dropdown ending the bar
 // (active_admin/resource/_scope_more). The selected scope always stays in the bar.
-$(document).ready(function() {
+onPageLoad(function() {
   document.querySelectorAll('.table_tools .scope-more').forEach(more => {
     const bar = more.parentElement;
     const scopes = [...bar.children].filter(scope => scope !== more);

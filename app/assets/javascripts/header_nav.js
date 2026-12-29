@@ -1,5 +1,5 @@
 // Hamburger menu for narrow screens; the breakpoint lives in admin_theme/_header.scss
-$(function() {
+onPageLoad(function(signal) {
   const header = document.querySelector('.custom_admin_header');
   const toggle = header && header.querySelector('.nav-toggle');
   if (!toggle) return;
@@ -22,11 +22,11 @@ $(function() {
 
   document.addEventListener('click', event => {
     if (!header.contains(event.target)) setOpen(false);
-  });
+  }, { signal });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') setOpen(false);
-  });
+  }, { signal });
   window.addEventListener('resize', () => {
     if (!isCollapsed()) setOpen(false);
-  });
+  }, { signal });
 });
