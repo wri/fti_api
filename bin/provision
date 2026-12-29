@@ -156,7 +156,7 @@ configure_postgres_backups = <<~EOF
 EOF
 
 install_app_dependencies = <<~EOF
-  sudo apt-get install -y libvips gdal-bin libgdal-dev
+  sudo apt-get install -y libvips gdal-bin libgeos-dev
 EOF
 
 install_redis = <<~EOF
