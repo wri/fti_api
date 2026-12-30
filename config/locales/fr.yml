@@ -1726,6 +1726,9 @@ fr:
     precision:
       format:
         delimiter: ''
+  ransack:
+    predicates:
+      lteq_datetime: "inférieur ou égal à"
   support:
     array:
       last_word_connector: " et "

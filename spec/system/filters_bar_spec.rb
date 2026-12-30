@@ -54,6 +54,23 @@ RSpec.describe "Admin: index filters bar", type: :system do
     expect(page).to have_css("table#index_table_users", text: ngo.email)
   end
 
+  it "filters by date with the browser's date fields, including the whole last day" do
+    ngo.update!(created_at: Time.zone.local(2020, 3, 10, 15, 30))
+    visit "/admin/users"
+    click_button "More filters"
+    fill_in "q_created_at_gteq", with: Date.new(2020, 3, 1)
+    fill_in "q_created_at_lteq_datetime", with: Date.new(2020, 3, 10)
+    within(".filters-drawer") { click_button "Filter" }
+
+    expect(page).to have_css(".active-filter", text: "Created at: 2020-03-01 – 2020-03-10")
+    expect(page).to have_css("table#index_table_users", text: ngo.email)
+    expect(page).to have_no_css("table#index_table_users", text: admin.email)
+
+    click_button "More filters"
+    expect(page).to have_css("input[type=date][value='2020-03-01'][aria-label='Created at: From']")
+    expect(page).to have_css("input[type=date][value='2020-03-10'][aria-label='Created at: To']")
+  end
+
   it "shows all filters in the row when there are only a few" do
     visit "/admin/monitors"
     expect(page).to have_css("#filters_sidebar_section label", text: "Country")

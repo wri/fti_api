@@ -1819,6 +1819,9 @@ es:
     precision:
       format:
         delimiter: ''
+  ransack:
+    predicates:
+      lteq_datetime: "menor que o igual a"
   support:
     array:
       last_word_connector: " y "

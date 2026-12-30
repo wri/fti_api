@@ -1719,6 +1719,9 @@ en:
     precision:
       format:
         delimiter: ''
+  ransack:
+    predicates:
+      lteq_datetime: "less than or equal to"
   support:
     array:
       last_word_connector: ", and "

@@ -29,11 +29,11 @@ onPageLoad(function(signal) {
       .filter(el => !el.disabled && !el.classList.contains('select2-hidden-accessible') && el.getClientRects().length > 0);
   }
 
-  // Capture phase, so an Escape that closes a select2 dropdown or a date picker leaves the drawer open
+  // Capture phase, so an Escape that closes a select2 dropdown leaves the drawer open
   document.addEventListener('keydown', event => {
     if (!isOpen()) return;
 
-    if (event.key === 'Escape' && !document.querySelector('.select2-container--open') && !$('#ui-datepicker-div').is(':visible')) {
+    if (event.key === 'Escape' && !document.querySelector('.select2-container--open')) {
       setOpen(false);
     } else if (event.key === 'Tab' && drawer.contains(document.activeElement)) {
       const focusable = focusableIn(drawer);
