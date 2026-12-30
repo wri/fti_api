@@ -20,4 +20,9 @@ Ransack.configure do |config|
     formatter: proc { |v| "{#{v.join(",")}}" },
     validator: proc { |v| v.present? },
     type: :array
+
+  # "Up to a day" for columns with a time: plain lteq compares with the start of that day
+  config.add_predicate "lteq_datetime",
+    arel_predicate: "lteq",
+    formatter: proc { |v| v.end_of_day }
 end

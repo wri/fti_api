@@ -525,6 +525,7 @@ form.filter_form {
       line-height: 20px;
     }
 
+    &.filter_date_range,
     &.filter_numeric_range_filter {
       display: flex;
       flex-wrap: wrap;
@@ -544,6 +545,19 @@ form.filter_form {
         width: 16px;
         text-align: center;
         color: $gray-400;
+      }
+    }
+
+    // As high as the dropdowns, and the icon close to the date, so that two dates fit in a narrow column
+    &.filter_date_range input {
+      font-size: 12px;
+      height: 36px;
+      padding-left: 7px;
+      padding-right: 5px;
+
+      &::-webkit-calendar-picker-indicator {
+        margin-left: 2px;
+        padding: 0;
       }
     }
 
@@ -580,19 +594,6 @@ form.filter_form {
       input[type=text] {
         width: calc(60% - 6px);
         margin-left: 6px;
-      }
-    }
-
-    &.filter_date_range {
-      input[type=text] {
-        width: calc(50% - 8px);
-      }
-
-      .seperator {
-        display: inline-block;
-        width: 16px;
-        text-align: center;
-        color: $gray-400;
       }
     }
   }

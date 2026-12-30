@@ -8,7 +8,7 @@ class BackofficeAbility
   def initialize(user)
     return unless user&.backoffice_user?
 
-    alias_action :version_history, :download_shapefile, to: :read
+    alias_action :version_history, :download_shapefile, :download_filtered_shapefiles, to: :read
 
     if user.admin?
       can :manage, :all

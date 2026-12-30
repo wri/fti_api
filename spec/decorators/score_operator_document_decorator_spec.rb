@@ -18,6 +18,18 @@ RSpec.describe ScoreOperatorDocumentDecorator do
 
   subject { ScoreOperatorDocumentDecorator.new(last_score) }
 
+  describe "#document_history_link" do
+    it "links to the documents of the producer up to the score date" do
+      link = ScoreOperatorDocumentDecorator.new(last_score, ApplicationController.helpers).document_history_link
+      query = Rack::Utils.parse_nested_query(URI(Capybara.string(link).find("a")[:href]).query)["q"]
+      history = OperatorDocumentHistory.ransack(query)
+
+      expect(history.conditions.map(&:key)).to contain_exactly(
+        "operator_document_updated_at_lteq_datetime", "required_operator_document_contract_signature_eq", "operator_id_eq"
+      )
+    end
+  end
+
   describe "#private_summary_diff" do
     it "shows valid private diff" do
       expect(subject.private_summary_diff(prev_score)).to match_snapshot("decorators/sod_decorator_private_diff", format: :text)
