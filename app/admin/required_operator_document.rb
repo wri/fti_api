@@ -35,7 +35,7 @@ ActiveAdmin.register RequiredOperatorDocument do
     column :required_operator_document_group
     column :country, sortable: "country_translations.name"
     column :position
-    column :type
+    column(:type) { |rod| RequiredOperatorDocument.type_label(rod.type) }
     column :forest_types do |rod|
       rod.forest_types.presence || ""
     end
@@ -47,14 +47,14 @@ ActiveAdmin.register RequiredOperatorDocument do
   filter :contract_signature,
     label: proc { I18n.t("active_admin.required_operator_document_page.publication_authorization") },
     as: :select, collection: [[I18n.t("active_admin.true"), true], [I18n.t("active_admin.false"), false]]
-  filter :required_operator_document_group
-  filter :country, collection: -> { Country.joins(:required_operator_documents).by_name_asc.distinct }
-  filter :type, as: :select, collection: %w[RequiredOperatorDocumentCountry RequiredOperatorDocumentFmu]
+  filter :required_operator_document_group, primary: true
+  filter :country, primary: true, collection: -> { Country.joins(:required_operator_documents).by_name_asc.distinct }
+  filter :type, as: :select, collection: -> { RequiredOperatorDocument.type_options }
   filter "forest_types_contains_array",
     as: :select,
     label: proc { Fmu.human_attribute_name(:forest_type) },
     collection: -> { ForestType.select_collection }
-  filter :name, as: :select
+  filter :name, primary: true, as: :select
   filter :updated_at
 
   form do |f|
@@ -67,7 +67,7 @@ ActiveAdmin.register RequiredOperatorDocument do
         input_html: {disabled: editing}
       f.input :country, input_html: {disabled: editing}
       f.input :position
-      f.input :type, as: :select, collection: %w[RequiredOperatorDocumentCountry RequiredOperatorDocumentFmu],
+      f.input :type, as: :select, collection: RequiredOperatorDocument.type_options,
         include_blank: false, input_html: {disabled: editing}
       if editing
         f.input :forest_types, as: :string, input_html: {disabled: editing}

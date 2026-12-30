@@ -41,6 +41,14 @@ RSpec.describe Admin::ObservationsController, type: :controller do
     end
   end
 
+  describe "GET show without evidence" do
+    it "says there are no documents" do
+      get :show, params: {id: create(:observation).id}
+      section = Capybara.string(response.body).find("#documents_sidebar_section")
+      expect(section).to have_css(".empty", text: "None")
+    end
+  end
+
   describe "member actions" do
     describe "reject" do
       describe "GET reject" do

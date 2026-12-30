@@ -38,7 +38,7 @@ module Rack
     end
 
     def redis_connected?
-      Redis.new.ping == "PONG"
+      Sidekiq.redis { |conn| conn.call("PING") } == "PONG"
     rescue
       false
     end

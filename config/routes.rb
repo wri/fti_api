@@ -21,6 +21,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     resources :geometry_previews, only: [:create]
+    get "global_search", to: "global_search#index"
   end
 
   require "sidekiq/web"

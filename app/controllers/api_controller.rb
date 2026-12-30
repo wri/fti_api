@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "oj"
-
 class APIController < ActionController::API
   class UnprocessableContentError < StandardError; end
 

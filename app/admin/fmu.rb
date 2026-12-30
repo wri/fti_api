@@ -70,17 +70,15 @@ ActiveAdmin.register Fmu do
     }
   end
 
-  sidebar :shapefiles, only: :index do
-    div do
-      link_to I18n.t("active_admin.fmus_page.download_filtered_shapefiles"), download_filtered_shapefiles_admin_fmus_path(
-        q: params[:q]&.to_unsafe_h
-      ), class: "button text-center mt-10px"
-    end
+  action_item :download_filtered_shapefiles, only: :index do
+    link_to I18n.t("active_admin.fmus_page.download_filtered_shapefiles"),
+      download_filtered_shapefiles_admin_fmus_path(scope: params[:scope], q: params[:q]&.to_unsafe_h),
+      title: I18n.t("active_admin.fmus_page.download_filtered_shapefiles_hint"), data: {turbo: false}
   end
 
   collection_action :download_filtered_shapefiles, method: :get do
-    fmus = Fmu.ransack(params.dig(:q)).result(distinct: true).includes(:fmu_geometry)
-    download_shapefiles(fmus)
+    authorize! :read, Fmu
+    download_shapefiles(find_collection(except: [:pagination, :collection_decorator]).includes(:fmu_geometry))
   end
 
   csv do

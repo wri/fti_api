@@ -115,11 +115,11 @@ RSpec.describe Observer, type: :model do
     end
 
     describe "#translated_types" do
-      it "return transated types for the observers" do
-        translated_types =
-          Observer.types.map { |t| [I18n.t("observer_types.#{t}", default: t), t.camelize] }
-
-        expect(Observer.translated_types).to eql translated_types
+      it "returns translated labels with the stored values" do
+        I18n.with_locale(:fr) do
+          expect(Observer.translated_types.map(&:last)).to eq(Observer.types)
+          expect(Observer.translated_types).to include(["Mandaté", "Mandated"])
+        end
       end
     end
   end

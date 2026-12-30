@@ -2,6 +2,27 @@
 
 require "rails_helper"
 
+# == Schema Information
+#
+# Table name: observation_statistics
+#
+#  id                :integer          not null, primary key
+#  date              :date             not null
+#  country_id        :integer
+#  operator_id       :integer
+#  subcategory_id    :integer
+#  category_id       :integer
+#  fmu_id            :integer
+#  severity_level    :integer
+#  validation_status :integer
+#  fmu_forest_type   :integer
+#  total_count       :integer          default(0)
+#  created_at        :datetime         not null
+#  updated_at        :datetime         not null
+#  hidden            :boolean          default(FALSE), not null
+#  is_active         :boolean          default(FALSE), not null
+#  observation_type  :integer
+#
 RSpec.describe ObservationStatistic, type: :model do
   describe ".query_dashboard_report without observations" do
     it "falls back to today when there is no observation to start the range at" do

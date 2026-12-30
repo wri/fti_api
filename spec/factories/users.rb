@@ -2,33 +2,38 @@
 #
 # Table name: users
 #
-#  id                     :integer          not null, primary key
-#  email                  :string
-#  created_at             :datetime         not null
-#  updated_at             :datetime         not null
-#  name                   :string
-#  is_active              :boolean          default(TRUE), not null
-#  deactivated_at         :datetime
-#  permissions_request    :integer
-#  permissions_accepted   :datetime
-#  country_id             :integer
-#  reset_password_token   :string
-#  reset_password_sent_at :datetime
-#  sign_in_count          :integer          default(0), not null
-#  current_sign_in_at     :datetime
-#  last_sign_in_at        :datetime
-#  current_sign_in_ip     :inet
-#  last_sign_in_ip        :inet
-#  encrypted_password     :string           default(""), not null
-#  remember_created_at    :datetime
-#  observer_id            :integer
-#  operator_id            :integer
-#  holding_id             :integer
-#  locale                 :string           default("en"), not null
-#  first_name             :string
-#  last_name              :string
-#  organization_account   :boolean          default(FALSE), not null
-#  should_change_password :boolean          default(FALSE), not null
+#  id                              :integer          not null, primary key
+#  email                           :string
+#  created_at                      :datetime         not null
+#  updated_at                      :datetime         not null
+#  name                            :string
+#  is_active                       :boolean          default(TRUE), not null
+#  deactivated_at                  :datetime
+#  permissions_request             :integer
+#  permissions_accepted            :datetime
+#  country_id                      :integer
+#  reset_password_token            :string
+#  reset_password_sent_at          :datetime
+#  sign_in_count                   :integer          default(0), not null
+#  current_sign_in_at              :datetime
+#  last_sign_in_at                 :datetime
+#  current_sign_in_ip              :inet
+#  last_sign_in_ip                 :inet
+#  encrypted_password              :string           default(""), not null
+#  remember_created_at             :datetime
+#  observer_id                     :integer
+#  operator_id                     :integer
+#  holding_id                      :integer
+#  locale                          :string           default("en"), not null
+#  first_name                      :string
+#  last_name                       :string
+#  organization_account            :boolean          default(FALSE), not null
+#  should_change_password          :boolean          default(FALSE), not null
+#  last_inactivity_warning_sent_at :datetime
+#  last_activated_at               :datetime
+#  failed_attempts                 :integer          default(0), not null
+#  unlock_token                    :string
+#  locked_at                       :datetime
 #
 
 FactoryBot.define do

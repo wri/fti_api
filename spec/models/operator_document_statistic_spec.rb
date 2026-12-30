@@ -2,6 +2,25 @@
 
 require "rails_helper"
 
+# == Schema Information
+#
+# Table name: operator_document_statistics
+#
+#  id                                  :integer          not null, primary key
+#  date                                :date             not null
+#  country_id                          :integer
+#  required_operator_document_group_id :integer
+#  fmu_forest_type                     :integer
+#  document_type                       :string
+#  valid_count                         :integer          default(0)
+#  invalid_count                       :integer          default(0)
+#  pending_count                       :integer          default(0)
+#  not_provided_count                  :integer          default(0)
+#  not_required_count                  :integer          default(0)
+#  expired_count                       :integer          default(0)
+#  created_at                          :datetime         not null
+#  updated_at                          :datetime         not null
+#
 RSpec.describe OperatorDocumentStatistic, type: :model do
   let(:country) { create(:country) }
   let(:other_country) { create(:country) }

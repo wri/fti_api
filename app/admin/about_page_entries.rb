@@ -39,9 +39,9 @@ ActiveAdmin.register AboutPageEntry do
 
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
-    f.inputs "About Page Entries" do
-      f.input :position, hint: "leaving empty will assign last position"
-      f.input :code, hint: 'must be "partners" for Partners and "donors" for Donors section'
+    f.inputs I18n.t("active_admin.details", model: f.object.class.model_name.human) do
+      f.input :position, hint: I18n.t("active_admin.cms.position_hint")
+      f.input :code, hint: I18n.t("active_admin.cms.about_code_hint")
     end
     f.translated_inputs "Translations", switch_locale: false do |t|
       t.input :title

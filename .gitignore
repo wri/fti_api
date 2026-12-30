@@ -88,3 +88,6 @@ node_modules
 
 # .tfplan files
 *.tfplan
+
+# overmind control socket
+.overmind.sock

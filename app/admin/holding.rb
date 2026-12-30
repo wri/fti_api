@@ -9,9 +9,9 @@ ActiveAdmin.register Holding do
 
   permit_params :name
 
-  filter :operators, label: I18n.t("activerecord.models.operator"), collection: -> { Operator.joins(:holding).order(:name) }
+  filter :operators, label: proc { I18n.t("activerecord.models.operator") }, collection: -> { Operator.joins(:holding).order(:name) }
 
-  sidebar :producers, only: :show do
+  sidebar :producers, only: :show, if: proc { resource.operators.any? } do
     sidebar = Operator.where(holding: resource).collect do |op|
       auto_link(op, op.name.camelize)
     end

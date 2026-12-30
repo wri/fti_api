@@ -15,6 +15,9 @@ require "super_diff/rspec-rails"
 require "factory_bot_rails"
 require "shoulda/matchers"
 require "devise"
+require "webmock/rspec"
+
+WebMock.disable_net_connect!(allow_localhost: true)
 
 Dir[Rails.root.join("spec/support/**/*.rb")].sort.each { |f| require f }
 Dir[Rails.root.join("spec/models/concerns/**/*.rb")].sort.each { |f| require f }

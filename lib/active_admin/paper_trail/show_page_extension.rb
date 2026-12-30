@@ -8,8 +8,8 @@ module ActiveAdmin
       end
 
       def version_error_message
-        panel "Error" do
-          "There is a problem with displaying this version."
+        panel I18n.t("active_admin.versionate.error") do
+          I18n.t("active_admin.versionate.display_error")
         end
       end
     end

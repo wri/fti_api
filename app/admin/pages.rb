@@ -34,8 +34,8 @@ ActiveAdmin.register Page do
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
     f.inputs do
-      f.input :slug, input_html: {disabled: f.object.protected?}, hint: f.object.protected? ? "The portal links to this page, the slug cannot be changed" : nil
-      f.input :available_in_languages, collection: I18n.available_locales, multiple: true, hint: "Leave empty to make page available in all languages"
+      f.input :slug, input_html: {disabled: f.object.protected?}, hint: f.object.protected? ? I18n.t("active_admin.cms.protected_slug_hint") : nil
+      f.input :available_in_languages, collection: I18n.available_locales, multiple: true, hint: I18n.t("active_admin.cms.available_in_languages_hint")
     end
     f.translated_inputs "Translations", switch_locale: false, available_locales: f.object.available_in_languages&.map(&:to_sym) || I18n.available_locales do |t|
       t.input :title
@@ -54,19 +54,19 @@ ActiveAdmin.register Page do
       row :updated_at
     end
 
-    panel "Sections" do
+    panel PageSection.model_name.human(count: 2) do
       table_for resource.sections.includes(:translations) do
         column :position
         column :title
         column :code
         column("") do |section|
           safe_join([
-            link_to("Edit", edit_admin_page_page_section_path(resource, section)),
-            link_to("Delete", admin_page_page_section_path(resource, section), method: :delete, data: {confirm: "Are you sure?"})
+            link_to(I18n.t("active_admin.edit"), edit_admin_page_page_section_path(resource, section)),
+            link_to(I18n.t("active_admin.delete"), admin_page_page_section_path(resource, section), method: :delete, data: {confirm: I18n.t("active_admin.delete_confirmation")})
           ], " ")
         end
       end
-      div link_to("Add section", new_admin_page_page_section_path(resource))
+      div link_to(I18n.t("active_admin.new_model", model: PageSection.model_name.human), new_admin_page_page_section_path(resource))
     end
   end
 end

@@ -29,6 +29,10 @@
 #  admin_comment                 :text
 #
 class OperatorDocumentHistory < ApplicationRecord
+  include CountryOrFmuType
+
+  STI_TYPES = %w[OperatorDocumentCountryHistory OperatorDocumentFmuHistory].freeze
+
   acts_as_paranoid
 
   belongs_to :operator

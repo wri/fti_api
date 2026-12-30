@@ -11,6 +11,7 @@
 #  metadata        :jsonb
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
+#  decision        :string           not null
 #
 require "rails_helper"
 
@@ -21,17 +22,20 @@ RSpec.describe QualityControl, type: :model do
 
   it "should be invalid without a reviewable" do
     subject.reviewable = nil
-    expect(subject).to have(1).error_on(:reviewable)
+    subject.validate
+    expect(subject.errors[:reviewable].size).to eq(1)
   end
 
   it "should be invalid without a reviewer" do
     subject.reviewer = nil
-    expect(subject).to have(1).error_on(:reviewer)
+    subject.validate
+    expect(subject.errors[:reviewer].size).to eq(1)
   end
 
   it "should be invalid without a comment if not passed" do
     subject = build(:quality_control, :not_passed, comment: nil)
-    expect(subject).to have(1).error_on(:comment)
+    subject.validate
+    expect(subject.errors[:comment].size).to eq(1)
   end
 
   describe "hooks" do

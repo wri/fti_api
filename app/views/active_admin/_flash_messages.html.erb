@@ -1,0 +1,15 @@
+<%# Flash messages shown as toasts (admin_theme/_components.scss); toasts.js handles dismissing %>
+<div class="flashes">
+  <% flash_messages.each do |type, messages| %>
+    <% Array(messages).each do |message| %>
+      <div class="flash flash_<%= type %>" role="<%= (type.to_s == "notice") ? "status" : "alert" %>">
+        <%= message %>
+        <button type="button" class="flash__close" aria-label="<%= t("active_admin.shared.close") %>" title="<%= t("active_admin.shared.close") %>">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    <% end %>
+  <% end %>
+</div>

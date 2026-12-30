@@ -10,7 +10,7 @@ ActiveAdmin.register RequiredGovDocumentGroup do
   actions :all
   permit_params :position, :parent_id, translations_attributes: [:id, :locale, :name, :description]
 
-  sidebar :required_gov_documents, only: :show do
+  sidebar :required_gov_documents, only: :show, if: proc { resource.required_gov_documents.any? } do
     sidebar = RequiredGovDocument.where(required_gov_document_group: resource).collect do |rd|
       auto_link(rd, rd.name.camelize)
     end
@@ -45,7 +45,7 @@ ActiveAdmin.register RequiredGovDocumentGroup do
 
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
-    f.inputs "Required Gov Document Group Details" do
+    f.inputs I18n.t("active_admin.details", model: f.object.class.model_name.human) do
       f.input :position
       f.input :parent, collection: RequiredGovDocumentGroup.top_level
       f.translated_inputs "Translations", switch_locale: false do |t|

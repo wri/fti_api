@@ -46,7 +46,7 @@ ActiveAdmin.register QualityControl do
     f.hidden_field :rejectable_decisions, value: resource.reviewable.qc_rejectable_decisions.join(","), disabled: true
 
     f.inputs do
-      f.input :decision, as: :radio, collection: resource.reviewable.qc_available_decisions, label: I18n.t("operator_documents.qc_form.decision")
+      f.input :decision, as: :radio, collection: resource.reviewable.qc_available_decisions.map { |d| [Observation.human_enum_name(:validation_status, d), d] }, label: I18n.t("operator_documents.qc_form.decision")
 
       resource.reviewable.qc_available_decisions.each do |decision|
         next unless resource.reviewable.qc_decisions_hints[decision].present?

@@ -46,11 +46,12 @@ class Observer < ApplicationRecord
 
   EMAIL_VALIDATOR = /\A([\w+-].?)+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
 
+  ORGANIZATION_TYPES = ["NGO", "Academic", "Research Institute", "Private Company", "Other"].freeze
+
   validates :name, presence: true
   validates :observer_type, presence: true, inclusion: {in: %w[Mandated SemiMandated External Government],
                                                         message: "%{value} is not a valid observer type"}
-  validates :organization_type,
-    inclusion: {in: ["NGO", "Academic", "Research Institute", "Private Company", "Other"]}, if: :organization_type?
+  validates :organization_type, inclusion: {in: ORGANIZATION_TYPES}, if: :organization_type?
 
   validates :information_email, format: {with: EMAIL_VALIDATOR, if: :information_email?}
   validates :data_email, format: {with: EMAIL_VALIDATOR, if: :data_email?}
@@ -74,7 +75,19 @@ class Observer < ApplicationRecord
     end
 
     def translated_types
-      types.map { |t| [I18n.t("observer_types.#{t}", default: t), t.camelize] }
+      types.map { |t| [translated_type(t), t] }
+    end
+
+    def translated_type(type)
+      type.presence && I18n.t("observer_types.#{type}", default: type)
+    end
+
+    def translated_organization_types
+      ORGANIZATION_TYPES.map { |t| [translated_organization_type(t), t] }
+    end
+
+    def translated_organization_type(type)
+      type.presence && I18n.t("organization_types.#{type}", default: type)
     end
   end
 

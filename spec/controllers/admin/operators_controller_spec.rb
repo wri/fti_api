@@ -14,6 +14,67 @@ RSpec.describe Admin::ProducersController, type: :controller do
     subject { get :show, params: {id: operator.id} }
 
     it { is_expected.to be_successful }
+
+    it "hides the sidebar lists that are empty" do
+      subject
+      expect(response.body).to include("sawmills_sidebar_section")
+      expect(response.body).not_to include("fmus_sidebar_section", "observations_sidebar_section")
+    end
+
+    it "lists the documents with their status, the ones needing action first" do
+      operator.operator_documents.first.update_columns(status: "doc_not_provided")
+      create(:operator_document_fmu, operator: operator, force_status: "doc_pending")
+      subject
+      statuses = Capybara.string(response.body).all("#producer_documents tbody .status_tag").map(&:text)
+      expect(statuses.size).to eq(operator.operator_documents.count)
+      expect(statuses.first).to eq("Pending")
+      expect(statuses.last).to eq("Not provided")
+    end
+
+    it "shows the observations list when all of them are deleted" do
+      create(:observation, operator: operator, country: operator.country).destroy
+      subject
+      expect(response.body).to include("observations_sidebar_section")
+    end
+  end
+
+  describe "GET show score history" do
+    let(:operator) { create(:operator, fa_id: "FA_ID") }
+
+    # valid documents by day, the latest one with the same values as two days before
+    before do
+      ScoreOperatorDocument.where(operator: operator).delete_all
+      [*1..10, 9, 10].each_with_index do |valid, i|
+        summary = {doc_valid: valid, doc_expired: 0}
+        ScoreOperatorDocument.insert!({
+          operator_id: operator.id, date: Date.new(2026, 1, 1) + i, current: false, all: valid / 12.0, total: 12,
+          summary_public: summary, summary_private: summary
+        })
+      end
+    end
+
+    def score_rows(params = {})
+      get :show, params: {id: operator.id, **params}
+      Capybara.string(response.body).all("#producer_score_history tbody tr").map(&:text)
+    end
+
+    it "lists the latest scores with a link to all of them" do
+      rows = score_rows
+      expect(rows.size).to eq(10)
+      expect(rows.first).to include("83.33%", "Valid 10 (+1)")
+      expect(rows.last).to include("Valid 3 (+1)")
+      expect(response.body).to include("Show all (12)")
+    end
+
+    it "lists all scores, each compared with the one before it" do
+      rows = score_rows(scores: "all")
+      expect(rows.size).to eq(12)
+      expect(rows[1]).to include("75%", "Valid 9 (-1)")
+      expect(rows[2]).to include("Valid 10 (+1)")
+      expect(rows[3]).to include("Valid 9 (+1)")
+      expect(rows.last).to include("Valid 1, Expired 0")
+      expect(response.body).not_to include("Show all (12)")
+    end
   end
 
   describe "PUT activate" do

@@ -36,13 +36,13 @@ ActiveAdmin.register Donor do
 
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
-    f.inputs "Translated fields" do
+    f.inputs I18n.t("active_admin.shared.translated_fields") do
       f.translated_inputs "Translations", switch_locale: false do |t|
         t.input :name
         t.input :description
       end
     end
-    f.inputs "Donor Details" do
+    f.inputs I18n.t("active_admin.details", model: f.object.class.model_name.human) do
       f.input :website
       f.input :priority
       f.input :logo

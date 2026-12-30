@@ -22,12 +22,12 @@ RSpec.describe SystemMailer, type: :mailer do
     let(:mail) { SystemMailer.operator_created(operator) }
 
     it "renders the headers" do
-      expect(mail.subject).to eq("New operator created")
+      expect(mail.subject).to eq("New producer created")
       expect(mail.to).to eq([ENV["CONTACT_EMAIL"]])
     end
 
     it "renders the body" do
-      expect(mail.text_part.decoded).to match("A new operator has been created through the portal and needs to be approved.")
+      expect(mail.text_part.decoded).to match("A new producer has been created through the portal and needs to be approved.")
     end
   end
 
