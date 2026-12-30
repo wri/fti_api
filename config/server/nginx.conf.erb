@@ -6,6 +6,9 @@ upstream portal {
   server localhost:5000;
 }
 
+# For /gfw-data-api/ below.
+proxy_cache_path /var/cache/nginx_gfw levels=1:2 keys_zone=gfw:5m max_size=200m inactive=7d;
+
 # Only send Connection: upgrade when the client actually asked for an upgrade.
 map $http_upgrade $connection_upgrade {
   default upgrade;
@@ -207,6 +210,19 @@ server {
     expires 7d;
     access_log off;
     log_not_found off;
+  }
+
+  # Global Forest Watch data, the same for every visitor. The portal's Cache-Control sets how
+  # long a copy is fresh; an expired one is still served while GFW is down.
+  location /gfw-data-api/ {
+    proxy_pass http://portal;
+    proxy_redirect off;
+
+    proxy_cache gfw;
+    proxy_cache_lock on;
+    proxy_cache_background_update on;
+    proxy_cache_use_stale updating error timeout http_500 http_502 http_504;
+    add_header X-Cache-Status $upstream_cache_status;
   }
 
   location / {
